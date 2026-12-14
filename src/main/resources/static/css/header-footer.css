@@ -1,0 +1,109 @@
+
+/* ===== Header 기본 배치 ===== */
+.navbar .container {
+    position: relative;
+}
+
+/* ===== 메뉴 hover 배경 (PC/모바일 공통) ===== */
+.navbar .nav-link {
+    padding: 10px 16px;
+    border-radius: 6px;
+    transition: background-color .15s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible {
+    background-color: rgba(169, 155, 184, 0.3);
+}
+
+/* 드롭다운 항목 */
+.navbar .dropdown-menu {
+    padding: 8px;
+}
+
+.navbar .dropdown-item {
+    padding: 10px 16px;
+    border-radius: 6px;
+}
+
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus {
+    background-color: rgba(169, 155, 184, 0.3);
+}
+
+/* 언어 드롭다운 폭 줄이기 */
+.navbar .dropdown-menu {
+    min-width: auto;      /* 기본 10rem 해제 */
+    padding: 6px;
+}
+
+.navbar .dropdown-item {
+    padding: 8px 14px;
+}
+
+/* ===== PC ===== */
+@media (min-width: 992px) {
+    .navbar .main-nav {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        gap: 10px;
+    }
+
+    .navbar .account-nav {
+        margin-left: auto;
+        gap: 8px;
+    }
+}
+
+/* ===== 모바일: 펼친 메뉴 전부 오른쪽 정렬 ===== */
+@media (max-width: 991.98px) {
+    /* 모바일 메뉴를 콘텐츠 위에 겹쳐서 표시 */
+    .navbar {
+        position: relative;
+        z-index: 1000;
+    }
+
+    .navbar .navbar-collapse {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #FFFFFF;
+        z-index: 1000;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    }
+    .navbar .navbar-collapse {
+        text-align: right;
+        padding-right: 10px;
+        padding-bottom: 10px;
+        padding-top: 12px;
+    }
+
+    .navbar .main-nav,
+    .navbar .account-nav {
+        align-items: flex-end;
+        gap: 6px;
+    }
+
+    .navbar .account-nav .btn {
+        margin-top: 8px;
+    }
+
+    /* 로그인 사용자 드롭다운도 오른쪽으로 */
+    .navbar .account-nav .dropdown-menu {
+        text-align: right;
+    }
+
+}
+
+footer {
+    padding: 24px 0;
+}
+
+footer p {
+    margin-bottom: 0;
+    color: #737B89;
+    font-size: 14px;
+}

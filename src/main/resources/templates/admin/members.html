@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{admin.menu.members}">회원 관리</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <div class="admin-container">
+        <th:block th:replace="~{admin/fragments/header :: adminHeader}"></th:block>
+        <div class="admin-body">
+            <th:block th:replace="~{admin/fragments/sidebar :: adminSidebar}"></th:block>
+            <main class="admin-main">
+                <section class="admin-page-title">
+                    <h1 th:text="#{admin.menu.members}">회원 관리</h1>
+                    <p th:text="#{admin.member.description}">가입한 회원을 조회하고 관리합니다.</p>
+                </section>
+
+                <!-- 처리 결과 메시지 -->
+                <div class="admin-alert success" th:if="${successMessage != null}" th:text="#{${successMessage}}"></div>
+                <div class="admin-alert error" th:if="${errorMessage != null}" th:text="#{${errorMessage}}"></div>
+
+                <!-- 회원 검색 -->
+                <section class="admin-member-search">
+                    <form th:action="@{/admin/members}" method="get">
+                        <div class="admin-search-row">
+                            <select name="searchType">
+                                <option value="userId" th:selected="${searchDTO.searchType == 'userId'}" th:text="#{admin.member.search.userId}">
+                                    아이디
+                                </option>
+                                <option value="nickname" th:selected="${searchDTO.searchType == 'nickname'}" th:text="#{admin.member.search.nickname}">
+                                    닉네임
+                                </option>
+                                <option value="email" th:selected="${searchDTO.searchType == 'email'}" th:text="#{admin.member.search.email}">
+                                    이메일
+                                </option>
+                            </select>
+
+                            <input type="text" name="keyword" th:value="${searchDTO.keyword}" th:placeholder="#{admin.member.search.placeholder}">
+                            <button type="submit" class="admin-search-btn" th:text="#{admin.action.search}">
+                                검색
+                            </button>
+                        </div>
+
+                        <div class="admin-member-filter">
+                            <label>
+                                <input type="radio" name="status" value="ALL" th:checked="${searchDTO.status == 'ALL'}">
+                                <span th:text="#{admin.member.filter.all}">전체</span>
+                            </label>
+
+                            <label>
+                                <input type="radio" name="status" value="ACTIVE" th:checked="${searchDTO.status == 'ACTIVE'}">
+                                <span th:text="#{admin.member.filter.active}">활성</span>
+                            </label>
+
+                            <label>
+                                <input type="radio" name="status" value="INACTIVE" th:checked="${searchDTO.status == 'INACTIVE'}">
+                                <span th:text="#{admin.member.filter.inactive}">비활성</span>
+                            </label>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- 회원 목록 -->
+                <section class="admin-member-list">
+                    <div class="admin-list-header">
+                        <h2 th:text="#{admin.member.list.title}">회원 목록</h2>
+                        <span>
+                            <span th:text="#{admin.member.total}">전체</span>
+                            <strong th:text="${searchDTO.totalCount}">0</strong>
+                            <span th:text="#{admin.stats.unit.people}">명</span>
+                        </span>
+                    </div>
+
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                            <tr>
+                                <th th:text="#{admin.member.table.number}">번호</th>
+                                <th th:text="#{admin.member.table.userId}">아이디</th>
+                                <th th:text="#{admin.member.table.nickname}">닉네임</th>
+                                <th th:text="#{admin.member.table.email}">이메일</th>
+                                <th th:text="#{admin.member.table.role}">권한</th>
+                                <th th:text="#{admin.member.table.status}">상태</th>
+                                <th th:text="#{admin.member.table.createdAt}">가입일</th>
+                                <th th:text="#{admin.member.table.manage}">관리</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="member, stat : ${members}">
+                                <td th:text="${searchDTO.getOffset() + stat.count}">1</td>
+                                <td th:text="${member.userId}">user01</td>
+                                <td>
+                                    <a th:href="@{/admin/members/{memberId}(memberId=${member.memberId})}" class="admin-member-detail-link">
+                                        <span th:text="${member.nickname}">닉네임</span>
+                                    </a>
+                                    <span class="admin-self-label"
+                                          th:if="${member.memberId == currentMemberId}"
+                                          th:text="#{admin.member.me}">
+                                        내 계정
+                                    </span>
+                                </td>
+
+                                <td th:text="${member.email}">email@example.com</td>
+                                <td>
+                                    <span th:if="${member.role == 'ADMIN'}" class="admin-role-badge" th:text="#{admin.member.role.admin}">
+                                        관리자
+                                    </span>
+                                    <span th:unless="${member.role == 'ADMIN'}" class="admin-role-badge user" th:text="#{admin.member.role.user}">
+                                        일반 회원
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span th:if="${member.enabled}" class="admin-status-badge active" th:text="#{admin.member.status.active}">
+                                        활성
+                                    </span>
+
+                                    <span th:unless="${member.enabled}" class="admin-status-badge inactive" th:text="#{admin.member.status.inactive}">
+                                        비활성
+                                    </span>
+                                </td>
+
+                                <td th:text="${member.createdAt}">2026-12-08</td>
+                                <td>
+                                    <form th:if="${member.memberId != currentMemberId}"
+                                          th:action="@{/admin/members/{memberId}/enabled(memberId=${member.memberId})}"
+                                          method="post">
+                                        <input type="hidden" name="enabled" th:value="${!member.enabled}">
+                                        <button th:if="${member.enabled}" type="submit" class="admin-member-btn deactivate"
+                                                th:text="#{admin.member.action.deactivate}">
+                                            비활성화
+                                        </button>
+                                        <button th:unless="${member.enabled}" type="submit" class="admin-member-btn activate"
+                                                th:text="#{admin.member.action.activate}">
+                                            활성화
+                                        </button>
+                                    </form>
+                                    <span th:if="${member.memberId == currentMemberId}" class="admin-self-protected" th:text="#{admin.member.protected}">
+                                        보호됨
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(members)}">
+                                <td colspan="8" class="admin-empty" th:text="#{admin.member.empty}">
+                                    조회된 회원이 없습니다.
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 페이지네이션 -->
+                    <div class="admin-pagination" th:if="${searchDTO.totalPages > 0}">
+                        <a th:if="${searchDTO.page > 1}"
+                           th:href="@{/admin/members(page=${searchDTO.page - 1}, keyword=${searchDTO.keyword},
+                                    searchType=${searchDTO.searchType}, status=${searchDTO.status})}"
+                           th:text="#{admin.pagination.previous}">
+                            이전
+                        </a>
+
+                        <a th:each="pageNumber : ${#numbers.sequence(1, searchDTO.totalPages)}"
+                           th:href="@{/admin/members(page=${pageNumber}, keyword=${searchDTO.keyword},
+                                    searchType=${searchDTO.searchType}, status=${searchDTO.status})}"
+                           th:text="${pageNumber}"
+                           th:classappend="${pageNumber == searchDTO.page} ? ' active' : ''">
+                            1
+                        </a>
+
+                        <a th:if="${searchDTO.page < searchDTO.totalPages}"
+                           th:href="@{/admin/members(page=${searchDTO.page + 1}, keyword=${searchDTO.keyword},
+                                    searchType=${searchDTO.searchType}, status=${searchDTO.status})}"
+                           th:text="#{admin.pagination.next}">
+                            다음
+                        </a>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <th:block th:replace="~{admin/fragments/footer :: adminFooter}"></th:block>
+    </div>
+</body>
+</html>

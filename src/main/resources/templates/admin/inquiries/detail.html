@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{admin.inquiry.detail.title}">문의 상세</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <div class="admin-container">
+        <th:block th:replace="~{admin/fragments/header :: adminHeader}"></th:block>
+
+        <div class="admin-body">
+            <th:block th:replace="~{admin/fragments/sidebar :: adminSidebar}"></th:block>
+
+            <main class="admin-main admin-inquiry-main">
+
+                <!-- 페이지 제목 -->
+                <section class="admin-page-title">
+                    <div>
+                        <h1 th:text="#{admin.inquiry.detail.title}">문의 상세</h1>
+                        <p th:text="#{admin.inquiry.detail.subtitle}">
+                            회원 문의를 확인하고 답변을 작성합니다.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 처리 결과 메시지 -->
+                <div th:if="${successMessage != null}" class="admin-alert success" th:text="#{${successMessage}}"></div>
+                <div th:if="${errorMessage != null}" class="admin-alert error" th:text="${errorMessage}"></div>
+                <!-- 문의 내용 -->
+                <section class="admin-inquiry-detail-section">
+                    <div class="admin-inquiry-detail-header">
+                        <h3 th:text="#{admin.inquiry.detail.question}">
+                            문의 내용
+                        </h3>
+
+                        <span class="admin-inquiry-status"
+                              th:classappend="${inquiry.status == 'WAITING'} ? ' waiting' : ' answered'"
+                              th:text="${inquiry.status == 'WAITING'} ? #{admin.inquiry.status.waiting} : #{admin.inquiry.status.answered}">
+                                미답변
+                        </span>
+                    </div>
+
+                    <div class="admin-inquiry-info">
+                        <div>
+                            <span th:text="#{admin.inquiry.detail.writer}">작성자</span>
+                            <strong th:text="${inquiry.nickname}">닉네임</strong>
+                        </div>
+
+                        <div>
+                            <span th:text="#{admin.inquiry.detail.userId}">아이디</span>
+                            <strong th:text="${inquiry.userId}">user01</strong>
+                        </div>
+
+                        <div>
+                            <span th:text="#{admin.inquiry.detail.email}">이메일</span>
+                            <strong th:text="${inquiry.email}">email@example.com</strong>
+                        </div>
+
+                        <div>
+                            <span th:text="#{admin.inquiry.detail.createdAt}">작성일</span>
+                            <strong th:text="${inquiry.createdAt != null ? #temporals.format(inquiry.createdAt, 'yyyy-MM-dd HH:mm') : '-'}">
+                                작성일
+                            </strong>
+                        </div>
+                    </div>
+
+                    <div class="admin-inquiry-question">
+                        <h4 th:text="${inquiry.title}">문의 제목</h4>
+
+                        <div class="admin-inquiry-content" th:text="${inquiry.content}">문의 내용</div>
+                    </div>
+                </section>
+
+                <!-- 관리자 답변 -->
+                <section class="admin-inquiry-reply-section">
+
+                    <div class="admin-inquiry-detail-header">
+                        <h3 th:text="#{admin.inquiry.detail.reply}">관리자 답변</h3>
+                    </div>
+
+                    <!-- 기존 답변 정보 -->
+                    <div th:if="${inquiry.replyId != null}" class="admin-inquiry-reply-info">
+                        <span>
+                            <span th:text="#{admin.inquiry.detail.admin}">답변 관리자</span> :
+                            <strong th:text="${inquiry.adminNickname}">관리자</strong>
+                        </span>
+                        <span>
+                            <span th:text="#{admin.inquiry.detail.replyDate}">답변일</span> :
+                            <strong th:text="${inquiry.replyCreatedAt != null ? #temporals.format(inquiry.replyCreatedAt, 'yyyy-MM-dd HH:mm') : '-'}">
+                                답변일
+                            </strong>
+                        </span>
+                    </div>
+                    <!-- 답변 작성 및 수정 -->
+                    <form th:action="@{/admin/inquiries/{id}/reply(id=${inquiry.inquiryId})}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label" th:text="#{admin.inquiry.detail.replyContent}">
+                                답변 내용
+                            </label>
+
+                            <textarea name="replyContent" class="form-control admin-inquiry-reply-textarea"
+                                      rows="8" maxlength="5000" required
+                                      th:text="${inquiry.replyContent}"
+                                      th:placeholder="#{admin.inquiry.detail.replyPlaceholder}">
+                            </textarea>
+                        </div>
+
+                        <div class="admin-inquiry-detail-actions">
+                            <a th:href="@{/admin/inquiries}" class="btn btn-outline-secondary" th:text="#{common.cancel}">
+                                목록
+                            </a>
+
+                            <button type="submit" class="btn btn-primary"
+                                    th:text="${inquiry.replyId == null} ? #{admin.inquiry.detail.replyAdd} : #{admin.inquiry.detail.replyUpdate}">
+                                답변 등록
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- 문의 숨김 -->
+                <div class="admin-inquiry-hide-area">
+                    <form th:action="@{/admin/inquiries/{id}/enabled(id=${inquiry.inquiryId})}" method="post"
+                          onsubmit="return confirm('문의 내용을 숨기시겠습니까?');">
+                        <input type="hidden" name="enabled" value="false">
+                        <button type="submit" class="admin-inquiry-hide-btn" th:text="#{admin.inquiry.action.hide}">
+                            문의 숨기기
+                        </button>
+                    </form>
+                </div>
+            </main>
+        </div>
+
+        <th:block th:replace="~{admin/fragments/footer :: adminFooter}"></th:block>
+    </div>
+</body>
+</html>

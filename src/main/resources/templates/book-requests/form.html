@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{book.request.title}">도서 등록 신청</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/book-request.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+    <main class="container book-request-container">
+        <div class="book-request-heading">
+            <h2 th:text="#{book.request.title}">도서 등록 신청</h2>
+            <p th:text="#{book.request.description}">
+                등록되지 않은 도서를 신청해 주세요.
+            </p>
+        </div>
+        <form th:action="@{/book-requests}" th:object="${request}" method="post">
+            <p class="request-error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+            <section class="request-section">
+                <h4 th:text="#{book.request.basic}">도서 기본 정보</h4>
+
+                <label th:text="#{book.request.title.label}">도서 제목 *</label>
+                <input type="text" th:field="*{title}" required>
+
+                <label th:text="#{book.request.publisher}">출판사 *</label>
+                <input type="text" th:field="*{publisher}" required>
+
+                <label th:text="#{book.request.isbn}">ISBN</label>
+                <input type="text" th:field="*{isbn}">
+
+                <label th:text="#{book.request.translator}">번역자</label>
+                <input type="text" th:field="*{translator}">
+
+                <label th:text="#{book.request.publishedAt}">출판일</label>
+                <input type="date" th:field="*{publishedAt}">
+
+                <label th:text="#{book.request.format}">도서 형식 *</label>
+                <select th:field="*{format}" required>
+                    <option value="" th:text="#{common.select}">선택해 주세요</option>
+                    <option value="PAPER" th:text="#{book.format.paper}">종이책</option>
+                    <option value="EBOOK" th:text="#{book.format.ebook}">전자책</option>
+                </select>
+
+                <label th:text="#{book.request.description.label}">책 설명</label>
+                <textarea th:field="*{description}" rows="4"></textarea>
+
+                <label th:text="#{book.request.coverImage}">표지 이미지 주소</label>
+                <input type="text" th:field="*{coverImage}">
+            </section>
+
+            <section class="request-section">
+                <h4 th:text="#{book.request.author}">저자</h4>
+
+                <label th:text="#{book.request.existingAuthor}">기존 저자 선택</label>
+                <select th:field="*{authorIds}" multiple>
+                    <option th:each="author : ${authors}" th:value="${author.authorId}" th:text="${author.authorName}">
+                    </option>
+                </select>
+
+                <small th:text="#{book.request.author.help}">
+                    여러 명을 선택할 수 있습니다.
+                </small>
+
+                <label th:text="#{book.request.newAuthor}">신규 저자 이름</label>
+                <div id="newAuthorContainer">
+                    <input type="text" name="newAuthorNames" th:placeholder="#{book.request.newAuthor.placeholder}">
+                </div>
+
+                <button type="button" class="request-add-button" onclick="addAuthorInput()" th:text="#{book.request.addAuthor}">
+                    저자 추가
+                </button>
+            </section>
+
+            <section class="request-section">
+                <h4 th:text="#{book.request.tag}">태그</h4>
+                <!-- 태그 검색 -->
+                <div class="request-tag-search">
+                    <input type="text" id="tagSearchInput" th:placeholder="#{book.request.tag.search}" autocomplete="off">
+                </div>
+                <!-- 선택 개수 -->
+                <p class="request-tag-count">
+                    <span th:text="#{book.request.tag.selected}">선택한 태그</span>:
+                    <strong id="selectedTagCount">0</strong>
+                </p>
+                <!-- 태그 목록 -->
+                <div class="request-tag-list" id="requestTagList">
+                    <label th:each="tag : ${tags}" class="request-tag">
+                        <input type="checkbox" name="tagIds" th:value="${tag.tagId}">
+                        <span th:text="${tag.tagName}"></span>
+                    </label>
+                </div>
+                <!-- 검색 결과 없음 -->
+                <p id="noTagResult" class="request-tag-empty" style="display:none;" th:text="#{book.request.tag.noResult}">
+                    검색 결과가 없습니다.
+                </p>
+            </section>
+
+            <div class="request-actions">
+                <a th:href="@{/books}" class="request-cancel" th:text="#{common.cancel}">취소</a>
+
+                <button type="submit" class="request-submit" th:text="#{book.request.submit}">
+                    신청하기
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+    <script>
+        function addAuthorInput() {
+            const container = document.getElementById('newAuthorContainer');
+
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.name = 'newAuthorNames';
+            input.placeholder = container.querySelector('input').placeholder;
+            input.className = 'request-author-input';
+
+            container.appendChild(input);
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.getElementById('tagSearchInput');
+            const tagList = document.getElementById('requestTagList');
+            const countElement = document.getElementById('selectedTagCount');
+            const noResult = document.getElementById('noTagResult');
+
+            if (!searchInput || !tagList) return;
+
+            const tagItems = Array.from(tagList.querySelectorAll('.request-tag'));
+
+            // 태그 검색
+            searchInput.addEventListener('input', function () {
+                const keyword = this.value.trim().toLowerCase();
+                let visibleCount = 0;
+
+                tagItems.forEach(function (item) {
+                    const tagName = item.querySelector('span').textContent.trim().toLowerCase();
+                    const isVisible = tagName.includes(keyword);
+                    item.style.display = isVisible ? 'flex' : 'none';
+
+                    if (isVisible) {
+                        visibleCount++;
+                    }
+                });
+
+                noResult.style.display = visibleCount === 0 ? 'block' : 'none';
+            });
+
+            // 선택한 태그 개수 표시
+            function updateSelectedTagCount() {
+                const checkedCount = tagList.querySelectorAll('input[name="tagIds"]:checked').length;
+                countElement.textContent = checkedCount;
+            }
+
+            tagList.addEventListener('change', function (event) {
+                if (event.target.matches('input[name="tagIds"]')) {
+                    updateSelectedTagCount();
+                }
+            });
+            // 페이지 최초 진입 시 개수 표시
+            updateSelectedTagCount();
+        });
+    </script>
+
+</body>
+</html>

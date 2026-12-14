@@ -1,0 +1,137 @@
+
+/* ===== 공개 독서 기록 상세 페이지 ===== */
+
+/* 작성자 정보 */
+
+.reading-detail-session-title img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid #E8E3DE;
+}
+
+.reading-detail-session-title strong {
+    color: #514B45;
+}
+
+/* 작성자 닉네임 */
+
+.record-detail-writer {
+    color: #A38A58;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* 공개 기록 본문 */
+
+.reading-detail-post-content {
+    min-height: 80px;
+}
+
+/* 공개된 인상 깊은 문장 */
+
+.reading-detail-quote-list > p,
+.reading-detail-scene-list > p {
+    color: #99918A;
+    font-size: 14px;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* 공개 장면 사진 */
+
+.reading-detail-scene-photo img {
+    background-color: #F9F7F4;
+}
+
+/* 공개 기록 목록 버튼 */
+
+.reading-detail-list-btn {
+    min-width: 150px;
+    text-align: center;
+}
+
+/* ===== 반응형 ===== */
+
+@media (max-width: 480px) {
+
+    .reading-detail-session-title img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .reading-detail-list-btn {
+        width: 100%;
+    }
+}
+/* ===== 공개 독서 기록 공감 ===== */
+
+.record-reaction-area {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #E8E3DE;
+}
+
+.record-reaction-area h3 {
+    margin-bottom: 14px;
+    color: #514B45;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.record-reaction-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.record-reaction-form {
+    margin: 0;
+}
+
+.record-reaction-button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border: 1px solid #E8E3DE;
+    border-radius: 20px;
+    background-color: #FFFFFF;
+    color: #6F6861;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.record-reaction-button.active {
+    border-color: #B47C72;
+    background-color: #F8EFED;
+    color: #A5685E;
+}
+
+.record-reaction-login {
+    margin: 0;
+    color: #8C847D;
+    font-size: 13px;
+}
+
+.record-reaction-login a {
+    color: #A38A58;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .record-reaction-list {
+        gap: 7px;
+    }
+
+    .record-reaction-button {
+        padding: 7px 10px;
+    }
+}
+.record-reaction-area {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #E8E3DE;
+}

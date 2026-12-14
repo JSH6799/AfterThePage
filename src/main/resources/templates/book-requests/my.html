@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{book.request.my.title}">내 신청 내역</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/book-request.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+    <main class="container book-request-container">
+        <div class="book-request-heading">
+            <h2 th:text="#{book.request.my.title}">내 신청 내역</h2>
+            <p th:text="#{book.request.my.description}">
+                신청한 도서와 처리 상태를 확인할 수 있습니다.
+            </p>
+        </div>
+
+        <div class="my-request-list" th:if="${not #lists.isEmpty(requests)}">
+            <article class="my-request-card" th:each="request : ${requests}">
+                <div class="my-request-top">
+                    <div>
+                        <h4 th:text="${request.title}">도서 제목</h4>
+                        <p class="my-request-publisher" th:text="${request.publisher}">
+                            출판사
+                        </p>
+                    </div>
+
+                    <span class="request-status"
+                          th:classappend="${request.status == 'PENDING'} ? ' pending'
+                           : (${request.status == 'APPROVED'} ? ' approved' : ' rejected')"
+                          th:text="${request.status == 'PENDING'} ? #{book.request.status.pending}
+                              : (${request.status == 'APPROVED'} ? #{book.request.status.approved}
+                              : #{book.request.status.rejected})">
+                        검토 중
+                    </span>
+                </div>
+
+                <div class="my-request-info">
+                    <div>
+                        <span th:text="#{book.request.my.format}">도서 형식</span>
+                        <strong th:text="${request.format == 'PAPER'} ? #{book.format.paper} : #{book.format.ebook}">
+                            종이책
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span th:text="#{book.request.my.createdAt}">신청일</span>
+                        <strong th:text="${#temporals.format(request.createdAt, 'yyyy-MM-dd')}">2026-12-10</strong>
+                    </div>
+
+                    <div th:if="${request.reviewedAt != null}">
+                        <span th:text="#{book.request.my.reviewedAt}">처리일</span>
+                        <strong th:text="${#temporals.format(request.reviewedAt, 'yyyy-MM-dd')}">2026-12-10</strong>
+                    </div>
+                </div>
+
+                <div class="my-request-reject" th:if="${request.status == 'REJECTED'}">
+                    <strong th:text="#{book.request.my.rejectReason}">반려 사유</strong>
+                    <p th:text="${request.rejectReason}">반려 사유가 표시됩니다.</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="my-request-empty" th:if="${#lists.isEmpty(requests)}">
+            <p th:text="#{book.request.my.empty}">
+                신청한 도서가 없습니다.
+            </p>
+
+            <a th:href="@{/book-requests/new}" class="request-submit" th:text="#{book.request.my.write}">
+                도서 신청하기
+            </a>
+        </div>
+
+        <div class="my-request-actions" th:if="${not #lists.isEmpty(requests)}">
+            <a th:href="@{/book-requests/new}" class="request-submit" th:text="#{book.request.my.write}">
+                도서 신청하기
+            </a>
+
+            <a th:href="@{/books}" class="request-cancel" th:text="#{book.request.my.bookList}">
+                도서 목록
+            </a>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>

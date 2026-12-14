@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="${notice.title}">공지사항 상세</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/notice.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+    <main class="notice-container">
+        <div class="notice-detail">
+            <div class="notice-detail-header">
+                <div class="notice-detail-title">
+                    <span th:if="${notice.isPinned}" class="notice-pinned" th:text="#{notice.pinned}">
+                        고정
+                    </span>
+                    <h2 th:text="${notice.title}">공지사항 제목</h2>
+                </div>
+
+                <div class="notice-detail-date">
+                    <span th:text="#{notice.detail.date}">등록일</span>
+                    <span th:text="${#temporals.format(notice.createdAt, 'yyyy-MM-dd')}">
+                        2026-12-10
+                    </span>
+                </div>
+            </div>
+            <div class="notice-detail-content" th:text="${notice.content}">
+                공지사항 내용
+            </div>
+
+            <div class="notice-detail-footer">
+                <a th:href="@{/notices}" class="btn btn-outline-secondary" th:text="#{notice.action.list}">
+                    목록으로
+                </a>
+            </div>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>

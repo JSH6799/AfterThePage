@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.afterthepage.mapper.AdminBookRequestMapper">
+
+    <!-- 도서 신청 등록 -->
+    <insert id="insertRequest" parameterType="com.afterthepage.dto.BookRequestDTO"
+            useGeneratedKeys="true" keyProperty="requestId" keyColumn="request_id">
+        insert into book_request (
+            member_id, title, publisher, isbn, translator, published_at, format, description, cover_image, status
+        )
+        values (
+            #{memberId}, #{title}, #{publisher}, #{isbn}, #{translator},
+            #{publishedAt}, #{format}, #{description}, #{coverImage}, #{status}
+        )
+    </insert>
+
+    <!-- 전체 신청 목록 조회 -->
+    <select id="findAllRequests" resultType="com.afterthepage.dto.BookRequestDTO">
+        select request_id, member_id, title, publisher, isbn, translator, published_at, format, description,
+               cover_image, status, reject_reason, reviewed_by, reviewed_at, created_at
+        from book_request
+        order by created_at desc
+    </select>
+
+    <!-- 신청 상세 조회 -->
+    <select id="findRequestById" resultType="com.afterthepage.dto.BookRequestDTO">
+        select request_id, member_id, title, publisher, isbn, translator, published_at, format, description,
+               cover_image, status, reject_reason, reviewed_by, reviewed_at, created_at
+        from book_request
+        where request_id = #{requestId}
+    </select>
+
+    <!-- 신청 저자 등록 -->
+    <insert id="insertRequestAuthor">
+        insert into book_request_author (request_id, author_name, sort_order)
+        values (#{requestId}, #{authorName}, #{sortOrder})
+    </insert>
+
+    <!-- 기존 저자 ID로 저자명 조회 -->
+    <select id="findAuthorNameById" resultType="string">
+        select author_name from author where author_id = #{authorId}
+    </select>
+
+    <!-- 신청 태그 등록 -->
+    <insert id="insertRequestTag">
+         insert into book_request_tag (request_id, tag_id)
+         select #{requestId}, tag_id
+         from tag
+         where tag_id = #{tagId} and enabled = 1
+    </insert>
+
+    <!-- 신청에 등록된 저자명 조회 -->
+    <select id="findRequestAuthorNames" resultType="string">
+        select author_name
+        from book_request_author
+        where request_id = #{requestId}
+        order by sort_order
+    </select>
+
+    <!-- 신청에 등록된 태그명 조회 -->
+    <select id="findRequestTagNames" resultType="string">
+        select t.tag_name
+        from book_request_tag brt
+        join tag t on brt.tag_id = t.tag_id
+        where brt.request_id = #{requestId}
+        order by t.category, t.tag_name
+    </select>
+
+    <!-- 신청 승인 처리 -->
+    <update id="updateRequestApproval">
+        update book_request
+        set status = 'APPROVED',
+            reviewed_by = #{reviewedBy},
+            reviewed_at = now()
+        where request_id = #{requestId}
+          and status = 'PENDING'
+    </update>
+
+    <!-- 신청 반려 처리 -->
+    <update id="updateRequestRejection">
+        update book_request
+        set status = 'REJECTED',
+            reject_reason = #{rejectReason},
+            reviewed_by = #{reviewedBy},
+            reviewed_at = now()
+        where request_id = #{requestId}
+          and status = 'PENDING'
+    </update>
+
+    <!-- 도서 등록 -->
+    <insert id="insertBook" parameterType="com.afterthepage.dto.BookRequestDTO"
+            useGeneratedKeys="true" keyProperty="bookId" keyColumn="book_id">
+        insert into book (title, original_title)
+        values (#{title}, #{originalTitle})
+    </insert>
+
+    <!-- 저자 ID 조회 -->
+    <select id="findAuthorIdByName" resultType="long">
+        select author_id from author where author_name = #{authorName} limit 1
+    </select>
+
+    <!-- 신규 저자 등록 -->
+    <insert id="insertAuthor" parameterType="com.afterthepage.dto.AuthorDTO"
+            useGeneratedKeys="true" keyProperty="authorId" keyColumn="author_id">
+        insert into author (author_name) values (#{authorName})
+    </insert>
+
+    <!-- 도서와 저자 연결 -->
+    <insert id="insertBookAuthor">
+        insert into book_author (book_id, author_id, sort_order)
+        values (#{bookId}, #{authorId}, #{sortOrder})
+    </insert>
+
+    <!-- 도서와 태그 연결 -->
+    <insert id="insertBookTag">
+        insert into book_tag (book_id, tag_id)
+        select #{bookId}, tag_id
+        from tag
+        where tag_id = #{tagId}
+          and enabled = 1
+    </insert>
+
+    <!-- 도서 판본 등록 -->
+    <insert id="insertEdition" parameterType="com.afterthepage.dto.BookRequestDTO"
+            useGeneratedKeys="true" keyProperty="editionId" keyColumn="edition_id">
+        insert into book_edition (book_id, isbn, publisher, translator, published_at, format, description, cover_image)
+        values (#{bookId}, nullif(trim(#{isbn}), ''), #{publisher}, #{translator},
+                #{publishedAt}, #{format}, #{description}, #{coverImage})
+    </insert>
+
+    <!-- 구매 링크 등록 (기존 기능 유지) -->
+    <insert id="insertPurchaseLink" parameterType="com.afterthepage.dto.BookRequestDTO">
+        insert into book_purchase_link (edition_id, store_name, book_type, purchase_url)
+        values (#{editionId}, #{storeName}, #{bookType}, #{purchaseUrl})
+    </insert>
+
+    <!-- 신청에 등록된 태그 ID 조회 -->
+    <select id="findRequestTagIds" resultType="long">
+        select tag_id from book_request_tag where request_id = #{requestId}
+    </select>
+
+    <!-- 회원별 도서 신청 내역 조회 -->
+    <select id="findMyRequests" resultType="com.afterthepage.dto.BookRequestDTO">
+        select request_id, member_id, title, publisher, isbn, translator, published_at, format,
+               status, reject_reason, reviewed_at, created_at
+        from book_request
+        where member_id = #{memberId}
+        order by created_at desc
+    </select>
+
+</mapper>

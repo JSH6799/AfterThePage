@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.afterthepage.mapper.InquiryMapper">
+
+    <!-- 회원 문의 등록 -->
+    <insert id="insertInquiry" parameterType="com.afterthepage.dto.InquiryDTO"
+            useGeneratedKeys="true" keyProperty="inquiryId">
+        insert into inquiry (member_id, title, content, status)
+        values (#{memberId}, #{title}, #{content}, 'WAITING')
+    </insert>
+
+    <!-- 회원 본인의 문의 목록 -->
+    <select id="findMyInquiries" resultType="com.afterthepage.dto.InquiryDTO">
+        select i.inquiry_id as inquiryId, i.member_id as memberId, i.title, i.content,
+               i.status, i.enabled, i.created_at as createdAt, i.updated_at as updatedAt,
+               r.reply_id as replyId, r.content as replyContent, r.created_at as replyCreatedAt, a.nickname as adminNickname
+        from inquiry i
+        left join inquiry_reply r on i.inquiry_id = r.inquiry_id and r.enabled = true
+        left join member a on r.admin_id = a.member_id
+        where i.member_id = #{memberId} and i.enabled = true
+        order by i.created_at desc
+    </select>
+
+    <!-- 회원 본인의 문의 상세 -->
+    <select id="findMyInquiryById" resultType="com.afterthepage.dto.InquiryDTO">
+        select i.inquiry_id as inquiryId, i.member_id as memberId, i.title, i.content, i.status,
+               i.enabled, i.created_at as createdAt, i.updated_at as updatedAt,
+               m.user_id as userId, m.nickname, m.email,
+               r.reply_id as replyId, r.admin_id as adminId, r.content as replyContent,
+               r.created_at as replyCreatedAt, r.updated_at as replyUpdatedAt, a.nickname as adminNickname
+        from inquiry i
+        join member m on i.member_id = m.member_id
+        left join inquiry_reply r on i.inquiry_id = r.inquiry_id and r.enabled = true
+        left join member a on r.admin_id = a.member_id
+        where i.inquiry_id = #{inquiryId} and i.member_id = #{memberId} and i.enabled = true
+    </select>
+
+</mapper>

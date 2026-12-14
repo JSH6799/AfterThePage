@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{inquiry.new.title}">문의하기</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/inquiry.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+    <main class="inquiry-container">
+        <div class="inquiry-page-title">
+            <h2 th:text="#{inquiry.new.title}">문의하기</h2>
+            <p th:text="#{inquiry.new.subtitle}">궁금한 점이나 불편한 사항을 남겨주세요.</p>
+        </div>
+
+        <div th:if="${errorMessage != null}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <section class="inquiry-form-section">
+            <form th:action="@{/inquiries/new}" method="post">
+                <div class="mb-4">
+                    <label for="title" class="form-label" th:text="#{inquiry.form.title}">문의 제목</label>
+                    <input type="text" id="title" name="title" class="form-control" maxlength="255" required
+                           th:placeholder="#{inquiry.form.titlePlaceholder}">
+                </div>
+                <div class="mb-4">
+                    <label for="content" class="form-label" th:text="#{inquiry.form.content}">문의 내용</label>
+                    <textarea id="content" name="content" class="form-control inquiry-textarea" rows="10" required
+                              th:placeholder="#{inquiry.form.contentPlaceholder}">
+                    </textarea>
+                </div>
+
+                <div class="inquiry-form-actions">
+                    <a th:href="@{/inquiries/my}" class="btn btn-outline-secondary" th:text="#{inquiry.action.myList}">
+                        내 문의 내역
+                    </a>
+                    <button type="submit" class="btn btn-primary" th:text="#{inquiry.action.submit}">
+                        문의 등록
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>

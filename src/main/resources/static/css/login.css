@@ -1,0 +1,166 @@
+
+/* ===== 로그인 페이지 ===== */
+
+.login-main {
+    background-color: #F7F6F4;
+    padding: 60px 20px;
+    min-height: 80vh;
+}
+
+.login-section {
+    width: 100%;
+}
+
+.login-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 40px;
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 16px;
+}
+
+
+/* ===== 로그인 제목 ===== */
+
+.login-header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.login-header h1 {
+    color: #454545;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.login-header p {
+    color: #777777;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+
+/* ===== 로그인 폼 ===== */
+
+#loginForm {
+    width: 100%;
+}
+
+.login-form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.login-form-row label {
+    color: #454545;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-form-row input {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #DED9D4;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #454545;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-form-row input:focus {
+    border-color: #B47C72;
+    box-shadow: 0 0 0 3px rgba(180, 124, 114, 0.12);
+}
+
+
+/* ===== 로그인 버튼 ===== */
+
+.login-submit-btn {
+    display: block;
+    width: 100%;
+    margin-top: 32px;
+    padding: 12px 20px;
+    border: 1px solid #B47C72;
+    border-radius: 8px;
+    background-color: #B47C72;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.login-submit-btn:hover {
+    background-color: #98645C;
+    border-color: #98645C;
+}
+
+
+/* ===== 로그인 하단 회원가입 링크 ===== */
+
+.login-signup-link {
+    margin-top: 28px;
+    text-align: center;
+    color: #777777;
+    font-size: 13px;
+}
+
+.login-signup-link a {
+    margin-left: 5px;
+    color: #A68A59;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-signup-link a:hover {
+    color: #8F7448;
+    text-decoration: underline;
+}
+
+
+/* ===== 작은 화면 대응 ===== */
+
+@media (max-width: 575px) {
+
+    .login-container {
+        padding: 30px 20px;
+    }
+
+}
+
+/* ===== 로그인 메시지 영역 ===== */
+.login-message-area {
+    height: 42px;
+    margin-top: -12px;
+    margin-bottom: 16px;
+}
+
+.login-error,
+.login-success {
+    box-sizing: border-box;
+    height: 42px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+/* 로그인 실패 */
+.login-error {
+    color: #98645C;
+    background-color: #F8EFED;
+    border: 1px solid #E8CFCB;
+}
+
+/* 로그아웃 성공 */
+.login-success {
+    color: #6F9475;
+    background-color: #F0F5EF;
+    border: 1px solid #D7E5D5;
+}

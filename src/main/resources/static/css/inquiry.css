@@ -1,0 +1,293 @@
+
+/* 회원 문의 공통 */
+
+.inquiry-container {
+    max-width: 1080px;
+    margin: 45px auto 70px;
+    padding: 0 20px;
+}
+
+.inquiry-page-title {
+    margin-bottom: 28px;
+}
+
+.inquiry-page-title h2 {
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.inquiry-page-title p {
+    color: #888;
+    font-size: 14px;
+    margin: 0;
+}
+
+.inquiry-form-section,
+.inquiry-list-section,
+.inquiry-detail-section,
+.inquiry-answer-section {
+    background: #fff;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.inquiry-form-section .form-label {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.inquiry-form-section .form-control {
+    border-color: #E8E3DE;
+    border-radius: 8px;
+    padding: 11px 13px;
+}
+
+.inquiry-form-section .form-control:focus {
+    border-color: #B49A65;
+    box-shadow: 0 0 0 0.2rem rgba(180, 154, 101, 0.15);
+}
+
+.inquiry-textarea {
+    min-height: 230px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.inquiry-form-actions,
+.inquiry-detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.inquiry-form-actions .btn,
+.inquiry-detail-actions .btn {
+    border-radius: 8px;
+    padding: 10px 18px;
+}
+
+.inquiry-form-actions .btn-primary,
+.inquiry-list-header .btn-primary {
+    background: #B49A65;
+    border-color: #B49A65;
+    color: #fff;
+}
+
+.inquiry-form-actions .btn-primary:hover,
+.inquiry-list-header .btn-primary:hover {
+    background: #9F8755;
+    border-color: #9F8755;
+}
+
+.inquiry-form-actions .btn-outline-secondary,
+.inquiry-detail-actions .btn-outline-secondary {
+    background: #fff;
+    border-color: #E8E3DE;
+    color: #666;
+}
+
+/* 문의 목록 */
+
+.inquiry-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.inquiry-list-header > span {
+    color: #777;
+    font-size: 14px;
+}
+
+.inquiry-list-header strong {
+    color: #444;
+}
+
+.inquiry-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.inquiry-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 5px;
+    border-bottom: 1px solid #E8E3DE;
+    color: #444;
+    text-decoration: none;
+}
+
+.inquiry-list-item:last-child {
+    border-bottom: none;
+}
+
+.inquiry-list-item:hover .inquiry-list-content strong {
+    color: #B49A65;
+}
+
+.inquiry-list-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.inquiry-list-content strong {
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.inquiry-list-content span {
+    color: #999;
+    font-size: 12px;
+}
+
+.inquiry-status {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.inquiry-status.waiting {
+    background: #F3F0E8;
+    color: #947D4E;
+}
+
+.inquiry-status.answered {
+    background: #EAF2EA;
+    color: #628363;
+}
+
+.inquiry-empty {
+    padding: 55px 15px;
+    text-align: center;
+    color: #999;
+}
+
+.inquiry-empty a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #B49A65;
+    text-decoration: none;
+}
+
+/* 문의 상세 */
+
+.inquiry-detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.inquiry-detail-header h3 {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.inquiry-detail-date {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #E8E3DE;
+    color: #999;
+    font-size: 13px;
+}
+
+.inquiry-detail-content {
+    min-height: 120px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.inquiry-answer-section {
+    margin-top: 22px;
+}
+
+.inquiry-answer-section h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.inquiry-no-answer {
+    background: #F7F6F4;
+    border-radius: 8px;
+    padding: 25px;
+    color: #999;
+    text-align: center;
+}
+
+.inquiry-no-answer p {
+    margin: 0;
+}
+
+.inquiry-answer-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: #888;
+    font-size: 13px;
+}
+
+.inquiry-answer-info strong {
+    color: #B49A65;
+}
+
+.inquiry-answer-content {
+    background: #F7F6F4;
+    border-radius: 8px;
+    padding: 20px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .inquiry-container {
+        margin-top: 30px;
+        padding: 0 15px;
+    }
+
+    .inquiry-form-section,
+    .inquiry-list-section,
+    .inquiry-detail-section,
+    .inquiry-answer-section {
+        padding: 20px 16px;
+    }
+
+    .inquiry-detail-header {
+        align-items: flex-start;
+    }
+
+    .inquiry-list-item {
+        align-items: flex-start;
+    }
+}
+
+
+/* ===== 배경색·본문 폭·글씨 크기 통일 ===== */
+main.inquiry-container { width:100%; max-width:1080px; min-height:calc(100vh - 150px); margin:0 auto; padding:48px 12px 65px;
+    background-color:#F7F6F4; border-image:linear-gradient(#F7F6F4 0 0) fill 0 // 0 100vmax; }
+@media (max-width:575.98px) { main.inquiry-container { padding:35px 12px 50px; } }
+main .inquiry-page-title h2 { font-size:28px; font-weight:600; margin-bottom:8px; }
+main .inquiry-page-title p { font-size:14px; }
+@media (max-width:575.98px) { main .inquiry-page-title h2 { font-size:23px; } }
+main .inquiry-detail-header h3, main .inquiry-answer-section h3 { font-size:19px; }
+main .inquiry-list-content strong { font-size:15px; }
+main .inquiry-form-section :is(.form-label,.form-control), main .inquiry-detail-content, main .inquiry-answer-content, main .inquiry-no-answer, main .inquiry-empty, main .inquiry-list-header > span, main :is(.inquiry-form-actions,.inquiry-detail-actions,.inquiry-list-header) .btn { font-size:14px; }
+main .inquiry-status, main .inquiry-list-content span, main .inquiry-detail-date, main .inquiry-answer-info { font-size:12px; }

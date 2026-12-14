@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{inquiry.detail.title}">문의 상세</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/inquiry.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+    <main class="inquiry-container">
+        <div class="inquiry-page-title">
+            <h2 th:text="#{inquiry.detail.title}">문의 상세</h2>
+        </div>
+        <section class="inquiry-detail-section">
+            <div class="inquiry-detail-header">
+                <h3 th:text="${inquiry.title}">문의 제목</h3>
+                <span class="inquiry-status"
+                      th:classappend="${inquiry.status == 'WAITING'} ? ' waiting' : ' answered'"
+                      th:text="${inquiry.status == 'WAITING'} ? #{inquiry.status.waiting} : #{inquiry.status.answered}">
+                        미답변
+                </span>
+            </div>
+
+            <div class="inquiry-detail-date">
+                <span th:text="#{inquiry.detail.createdAt}">작성일</span>
+                <span th:text="${#temporals.format(inquiry.createdAt, 'yyyy-MM-dd HH:mm')}">작성일</span>
+            </div>
+
+            <div class="inquiry-detail-content" th:text="${inquiry.content}">문의 내용</div>
+        </section>
+
+        <section class="inquiry-answer-section">
+            <h3 th:text="#{inquiry.detail.answer}">관리자 답변</h3>
+            <div th:if="${inquiry.replyId == null}" class="inquiry-no-answer">
+                <p th:text="#{inquiry.detail.noAnswer}">아직 답변이 등록되지 않았습니다.</p>
+            </div>
+
+            <div th:if="${inquiry.replyId != null}" class="inquiry-answer">
+                <div class="inquiry-answer-info">
+                    <strong th:text="${inquiry.adminNickname}">관리자</strong>
+                    <span th:text="${inquiry.replyCreatedAt != null ? #temporals.format(inquiry.replyCreatedAt, 'yyyy-MM-dd HH:mm') : '-'}">
+                            답변일
+                    </span>
+                </div>
+                <div class="inquiry-answer-content" th:text="${inquiry.replyContent}">관리자 답변 내용</div>
+            </div>
+        </section>
+        <div class="inquiry-detail-actions">
+            <a th:href="@{/inquiries/my}" class="btn btn-outline-secondary" th:text="#{inquiry.action.myList}">
+                내 문의 내역
+            </a>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>

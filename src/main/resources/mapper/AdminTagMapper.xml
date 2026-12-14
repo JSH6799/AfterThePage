@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.afterthepage.mapper.AdminTagMapper">
+
+    <!-- 승인된 태그 목록 -->
+    <select id="findAllTags" resultType="com.afterthepage.dto.TagDTO">
+        select tag_id as tagId, tag_name as tagName, category, enabled, proposal_status as proposalStatus,
+               proposed_by as proposedBy, reject_reason as rejectReason, created_at as createdAt, updated_at as updatedAt
+        from tag
+        where proposal_status = 'APPROVED'
+        order by category asc, tag_name asc
+    </select>
+
+    <!-- 관리자: 승인 대기 중인 제안 -->
+    <select id="findPendingTagProposals" resultType="com.afterthepage.dto.TagDTO">
+        select t.tag_id as tagId, t.tag_name as tagName, t.category, t.enabled, t.proposal_status as proposalStatus,
+               t.proposed_by as proposedBy, t.reject_reason as rejectReason, t.created_at as createdAt, t.updated_at as updatedAt
+        from tag t
+        where t.proposal_status = 'PENDING'
+        order by t.created_at asc
+    </select>
+
+    <!-- 회원: 내가 제안한 태그 -->
+    <select id="findMyTagProposals" resultType="com.afterthepage.dto.TagDTO">
+        select tag_id as tagId, tag_name as tagName, category, enabled, proposal_status as proposalStatus,
+               proposed_by as proposedBy, reject_reason as rejectReason, created_at as createdAt, updated_at as updatedAt
+        from tag
+        where proposed_by = #{memberId}
+          and proposal_status in ('PENDING', 'APPROVED', 'REJECTED')
+        order by created_at desc
+    </select>
+
+    <!-- 반려된 태그 재신청 -->
+    <update id="updateRejectedTagProposal">
+        update tag
+        set category = #{category},
+            enabled = 0,
+            proposal_status = 'PENDING',
+            proposed_by = #{proposedBy},
+            reject_reason = null,
+            updated_at = current_timestamp
+        where tag_name = #{tagName} and proposal_status = 'REJECTED'
+    </update>
+
+    <!-- 회원 태그 제안 등록 -->
+    <insert id="insertTagProposal">
+        insert into tag (tag_name, category, enabled, proposal_status, proposed_by)
+        values (#{tagName}, #{category}, 0, 'PENDING', #{proposedBy})
+    </insert>
+
+    <!-- 제안 승인 및 반려 -->
+    <update id="updateTagProposalStatus">
+        update tag
+        set
+            proposal_status = #{status},
+            enabled = case
+                when #{status} = 'APPROVED' then 1
+                else 0
+            end,
+            reject_reason = #{rejectReason},
+            updated_at = current_timestamp
+        where tag_id = #{tagId}
+          and proposal_status = 'PENDING'
+    </update>
+
+    <!-- 태그명 중복 확인 -->
+    <select id="countTagName" resultType="int">
+        select count(*)
+        from tag
+        where tag_name = #{tagName}
+        <if test="excludeTagId != null">
+            and tag_id != #{excludeTagId}
+        </if>
+    </select>
+
+    <!-- 관리자 직접 태그 등록 -->
+    <insert id="insertTag">
+        insert into tag (tag_name, category, enabled, proposal_status)
+        values (#{tagName}, #{category}, #{enabled}, 'APPROVED')
+    </insert>
+
+    <!-- 태그 수정 -->
+    <update id="updateTag">
+        update tag
+        set
+            tag_name = #{tagName},
+            category = #{category},
+            updated_at = current_timestamp
+        where tag_id = #{tagId}
+          and proposal_status = 'APPROVED'
+    </update>
+
+    <!-- 태그 활성화 및 비활성화 -->
+    <update id="updateTagEnabled">
+        update tag
+        set
+            enabled = #{enabled},
+            updated_at = current_timestamp
+        where tag_id = #{tagId}
+          and proposal_status = 'APPROVED'
+    </update>
+
+</mapper>

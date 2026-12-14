@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{reading.note.form.title}">최종 감상 작성</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/reading-note.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="note-form-main">
+        <div class="note-form-container">
+            <!-- 페이지 제목 -->
+            <div class="note-form-header">
+                <h1 th:text="${readingNote == null ? #messages.msg('reading.note.form.add') : #messages.msg('reading.note.form.edit')}">최종 감상 작성</h1>
+                <p th:text="#{reading.note.form.description}">이번 독서를 마치며 느낀 점을 기록해 보세요.</p>
+            </div>
+            <!-- 도서 정보 -->
+            <section class="note-form-book">
+            <span class="note-form-label" th:text="#{reading.note.form.book}">도서</span>
+                <h2 th:text="${readingSession.title}">도서 제목</h2>
+                <p>
+                    <span th:text="#{reading.note.form.session}">독서 세션</span>
+                    <span th:text="${readingSession.startedAt}">2026-12-01</span>
+                </p>
+            </section>
+            <!-- 오류 메시지 -->
+            <div class="note-form-error" th:if="${param.error != null}">
+                <p th:if="${param.error[0] == 'empty'}" th:text="#{reading.note.form.error.empty}">감상 내용을 입력해 주세요.</p>
+                <p th:if="${param.error[0] == 'visibility'}" th:text="#{reading.note.form.error.visibility}">공개 범위를 확인해 주세요.</p>
+                <p th:if="${param.error[0] == 'save'}" th:text="#{reading.note.form.error.save}">최종 감상을 저장하지 못했습니다.</p>
+            </div>
+            <!-- 감상 작성 폼 -->
+            <form class="note-form" th:action="@{/reading/{readingId}/note(readingId=${readingSession.readingId})}" method="post">
+                <div class="note-form-field">
+                    <label for="content" th:text="#{reading.note.form.content}">최종 감상</label>
+                    <textarea id="content" name="content" rows="12" maxlength="5000"
+                              th:placeholder="#{reading.note.form.placeholder}" th:text="${readingNote != null ? readingNote.content : ''}" required></textarea>
+                </div>
+                <!-- 공개 범위 -->
+                <div class="note-form-field">
+                <span class="note-form-field-title" th:text="#{reading.note.form.visibility}">공개 범위</span>
+                    <div class="note-form-visibility">
+                        <label>
+                            <input type="radio" name="visibility" value="PRIVATE" th:checked="${readingNote == null || readingNote.visibility == 'PRIVATE'}">
+                            <span th:text="#{reading.note.form.private}">비공개</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="visibility" value="PUBLIC" th:checked="${readingNote != null && readingNote.visibility == 'PUBLIC'}">
+                            <span th:text="#{reading.note.form.public}">공개</span>
+                        </label>
+                    </div>
+                    <p class="note-form-help" th:text="#{reading.note.form.visibility.help}">비공개로 설정하면 나만 볼 수 있습니다.</p>
+                </div>
+                <!-- 버튼 -->
+                <div class="note-form-actions">
+                    <a class="note-form-cancel" th:href="@{/reading/{readingId}(readingId=${readingSession.readingId})}" th:text="#{common.cancel}">취소</a>
+                    <button type="submit" class="note-form-submit" th:text="#{common.save}">저장</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{book.detail.title}">도서 상세 정보</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/book.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="book-main book-detail-main">
+        <div class="container">
+            <!-- 도서 기본 정보 -->
+            <section class="book-detail-header">
+                <!-- 도서 표지 -->
+                <div class="book-detail-cover">
+
+                    <img th:if="${!#lists.isEmpty(book.editions) and book.editions[0].coverImage != null and book.editions[0].coverImage != ''}"
+                         th:src="${book.editions[0].coverImage}" th:alt="${book.title}">
+                    <div class="book-cover-empty" th:unless="${!#lists.isEmpty(book.editions) and book.editions[0].coverImage != null and book.editions[0].coverImage != ''}">
+                        <i class="bi bi-book"></i>
+                    </div>
+                </div>
+                <!-- 기본 정보 -->
+                <div class="book-detail-info">
+                    <h1 th:text="${book.title}">도서 제목</h1>
+                    <!-- 저자 -->
+                    <p class="book-detail-author">
+                        <span th:each="author, status : ${book.authors}">
+                            <span th:if="${status.index > 0}">, </span>
+                            <span th:text="${author.authorName}">저자명</span>
+                        </span>
+                    </p>
+                    <!-- 원제 -->
+                    <p class="book-detail-original" th:if="${book.originalTitle != null and book.originalTitle != ''}"
+                       th:text="${book.originalTitle}">원제</p>
+                    <!-- 대표 판본의 출판사 -->
+                    <div class="book-detail-publisher" th:if="${!#lists.isEmpty(book.editions)}">
+                        <p th:if="${book.editions[0].publisher != null and book.editions[0].publisher != ''}">
+                            <span th:text="#{book.detail.publisher}">출판사</span>
+                            <span th:text="${book.editions[0].publisher}">출판사명</span>
+                        </p>
+                        <p th:if="${book.editions[0].translator != null and book.editions[0].translator != ''}">
+                            <span th:text="#{book.detail.translator}">번역자</span>
+                            <span th:text="${book.editions[0].translator}">번역자명</span>
+                        </p>
+                    </div>
+
+                    <!-- 태그 -->
+                    <div class="book-detail-tags">
+                        <span class="book-tag" th:each="tag : ${book.tags}" th:text="'#' + ${tag.tagName}">#태그</span>
+                        <a th:href="@{/tag-proposals}" class="book-tag-proposal-link">
+                            <i class="bi bi-plus-circle"></i>
+                            <span th:text="#{book.detail.tagProposal}">태그 제안하기</span>
+                        </a>
+                    </div>
+
+                    <!-- 내 서재 추가 버튼 -->
+                    <div class="book-detail-library-action" th:if="${!#lists.isEmpty(book.editions)}">
+                        <button type="button" class="btn btn-primary" th:if="${isLoggedIn}" data-bs-toggle="modal"
+                                data-bs-target="#libraryAddModal" th:text="#{library.add.button}">내 서재에 추가</button>
+                        <a th:unless="${isLoggedIn}" th:href="@{/members/login}" class="btn btn-outline-secondary" th:text="#{library.add.login}">
+                            로그인하고 내 서재에 추가</a>
+                    </div>
+                </div>
+            </section>
+            <!-- 판본별 출판 정보 -->
+            <section class="book-detail-section">
+                <h2 th:text="#{book.detail.editionTitle}">판본별 출판 정보</h2>
+                <div class="accordion book-edition-accordion" id="editionAccordion">
+                    <div class="accordion-item" th:each="edition, status : ${book.editions}">
+                        <!-- 판본 제목 -->
+                        <h3 class="accordion-header" th:id="'editionHeading' + ${edition.editionId}">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    th:attr="data-bs-target='#editionCollapse' + ${edition.editionId},
+                                             aria-controls='editionCollapse' + ${edition.editionId}" aria-expanded="false">
+                                <span th:text="${edition.format == 'PAPER'} ? #{book.detail.paper} : #{book.detail.ebook}">종이책</span>
+                                <span class="edition-number" th:text="' · ' + (${status.index + 1})"> · 1</span>
+                            </button>
+                        </h3>
+                        <!-- 판본 상세 정보 -->
+                        <div class="accordion-collapse collapse" th:id="'editionCollapse' + ${edition.editionId}"
+                             th:attr="aria-labelledby='editionHeading' + ${edition.editionId}" data-bs-parent="#editionAccordion">
+                            <div class="accordion-body">
+                                <dl class="book-edition-info">
+                                    <div th:if="${edition.isbn != null and edition.isbn != ''}">
+                                        <dt th:text="#{book.detail.isbn}">ISBN</dt>
+                                        <dd th:text="${edition.isbn}">ISBN 번호</dd>
+                                    </div>
+                                    <div th:if="${edition.publisher != null and edition.publisher != ''}">
+                                        <dt th:text="#{book.detail.publisher}">출판사</dt>
+                                        <dd th:text="${edition.publisher}">출판사명</dd>
+                                    </div>
+                                    <div th:if="${edition.translator != null and edition.translator != ''}">
+                                        <dt th:text="#{book.detail.translator}">번역자</dt>
+                                        <dd th:text="${edition.translator}">번역자명</dd>
+                                    </div>
+                                    <div th:if="${edition.publishedAt != null}">
+                                        <dt th:text="#{book.detail.publishedAt}">출판일</dt>
+                                        <dd th:text="${#temporals.format(edition.publishedAt, 'yyyy.MM.dd')}">
+                                            2026.01.01
+                                        </dd>
+                                    </div>
+                                    <div th:if="${edition.description != null and edition.description != ''}">
+                                        <dt th:text="#{book.detail.description}">판본 설명</dt>
+                                        <dd th:text="${edition.description}">설명</dd>
+                                    </div>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 판본이 없는 경우 -->
+                <p class="book-detail-empty" th:if="${#lists.isEmpty(book.editions)}" th:text="#{book.detail.editionEmpty}">등록된 판본 정보가 없습니다.</p>
+            </section>
+            <!-- 구매 링크 -->
+            <section class="book-detail-section" th:if="${!#lists.isEmpty(book.editions)}">
+                <h2 th:text="#{book.detail.purchaseTitle}">구매 링크</h2>
+                <div class="book-purchase-list">
+                    <div class="book-purchase-item" th:each="edition : ${book.editions}" th:if="${!#lists.isEmpty(edition.purchaseLinks)}">
+                        <h3 th:text="${edition.format == 'PAPER'} ? #{book.detail.paper} : #{book.detail.ebook}">종이책</h3>
+                        <a class="book-purchase-link" th:each="link : ${edition.purchaseLinks}" th:href="${link.purchaseUrl}"
+                           target="_blank" rel="noopener noreferrer">
+                            <span th:text="${link.storeName}">구매처</span>
+                            <i class="bi bi-box-arrow-up-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+            <!-- 목록으로 돌아가기 -->
+            <div class="book-detail-actions">
+                <a th:href="@{/books}" class="btn btn-outline-secondary" th:text="#{book.detail.back}">목록으로 돌아가기</a>
+            </div>
+        </div>
+
+        <!-- 내 서재 추가 모달 -->
+        <div class="modal fade" id="libraryAddModal" tabindex="-1" aria-labelledby="libraryAddModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <form th:action="@{/library/add}" method="post">
+                        <!-- 도서 ID -->
+                        <input type="hidden" name="bookId" th:value="${book.bookId}">
+                        <div class="modal-header">
+                            <h2 class="modal-title fs-5" id="libraryAddModalLabel" th:text="#{library.add.modal.title}">내 서재에 추가</h2>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <p th:text="#{library.add.modal.description}">내 서재에 추가할 판본을 선택해 주세요.</p>
+                            <div class="library-edition-select">
+                                <label class="library-edition-option" th:each="edition : ${book.editions}"
+                                       th:classappend="${libraryEditionIds.contains(edition.editionId)} ? ' registered' : ''">
+                                    <input type="radio" name="editionId" th:value="${edition.editionId}"
+                                           th:disabled="${libraryEditionIds.contains(edition.editionId)}" required>
+                                    <span class="library-edition-info">
+                                <strong th:text="${edition.format == 'PAPER'} ? #{book.detail.paper} : #{book.detail.ebook}">종이책</strong>
+                                <span th:if="${edition.publisher != null and edition.publisher != ''}" th:text="${edition.publisher}">출판사</span>
+                                <span th:if="${edition.isbn != null and edition.isbn != ''}" th:text="${'ISBN: ' + edition.isbn}">ISBN</span>
+                            </span>
+                                <span class="library-edition-registered" th:if="${libraryEditionIds.contains(edition.editionId)}" th:text="#{library.add.registered}">
+                                    등록 완료
+                                </span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" th:text="#{library.add.cancel}">취소</button>
+                            <button type="submit" class="btn btn-primary" th:text="#{library.add.submit}">추가하기</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{reading.detail.title}">독서 기록 상세</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/reading.css}">
+    <link rel="stylesheet" th:href="@{/css/reading-detail.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="reading-detail-main">
+        <div class="container reading-detail-container">
+            <!-- 도서 정보 -->
+            <section class="reading-detail-book">
+                <div class="reading-detail-book-info">
+                    <span class="reading-detail-label" th:text="#{reading.detail.book.info}">도서 정보</span>
+                    <h1 th:text="${readingSession.title}">제목</h1>
+                    <div class="reading-detail-authors">
+                        <span th:each="author, stat : ${readingSession.authors}">
+                            <span th:text="${author.authorName}">저자</span>
+                            <span th:if="${!stat.last}">, </span>
+                        </span>
+                    </div>
+                </div>
+            </section>
+            <!-- 독서 세션 정보 -->
+            <section class="reading-detail-session">
+                <span class="reading-detail-label" th:text="#{reading.detail.session.info}">독서 세션 정보</span>
+                <div class="reading-detail-session-title">
+                    <strong th:if="${readingSession.status == 'READING'}" th:text="#{reading.status.reading}">읽는 중</strong>
+                    <strong th:if="${readingSession.status == 'COMPLETED'}" th:text="#{reading.status.completed}">완독</strong>
+                    <strong th:if="${readingSession.status == 'STOPPED'}" th:text="#{reading.status.stopped}">중단</strong>
+                    <span th:text="${readingSession.startedAt != null ? #temporals.format(readingSession.startedAt, 'yyyy.MM.dd') : ''}">2026.12.05</span>
+                    <span> ~ </span>
+                    <span th:if="${readingSession.endedAt != null}" th:text="${#temporals.format(readingSession.endedAt, 'yyyy.MM.dd')}">2026.12.05</span>
+                    <span th:if="${readingSession.endedAt == null}" th:text="#{reading.date.in.progress}">진행 중</span>
+                </div>
+            </section>
+            <!-- 나의 독서 기록 -->
+            <section class="reading-detail-post">
+                <div class="reading-detail-section-header">
+                    <div>
+                        <h2 th:text="#{reading.detail.post.title}">나의 독서 기록</h2>
+                        <p th:text="#{reading.detail.post.description}">이번 독서 세션에 남긴 감상</p>
+                    </div>
+                    <a th:href="@{/reading/{readingId}/note/form(readingId=${readingSession.readingId})}" class="reading-detail-edit-btn"
+                       th:text="${readingNote == null ? #messages.msg('reading.detail.post.add') : #messages.msg('common.edit')}">
+                        수정
+                    </a>
+                </div>
+                <!-- 최종 감상 -->
+                <div class="reading-detail-post-content">
+                    <div class="reading-detail-text">
+                        <p th:if="${readingNote == null or #strings.isEmpty(readingNote.content)}" th:text="#{reading.detail.post.empty}">
+                            아직 작성된 감상이 없습니다.
+                        </p>
+                        <p th:if="${readingNote != null and !#strings.isEmpty(readingNote.content)}" th:text="${readingNote.content}">
+                            작성 내용 표시
+                        </p>
+                    </div>
+                </div>
+            </section>
+            <!-- 인상 깊은 문장 -->
+            <section class="reading-detail-quotes">
+                <div class="reading-detail-section-header">
+                    <div>
+                        <h2 th:text="#{reading.detail.quote.title}">인상 깊은 문장</h2>
+                        <p th:text="#{reading.detail.quote.description}">발췌 문장 및 감상</p>
+                    </div>
+                    <!-- 문장 추가 -->
+                    <a th:if="${readingNote != null}" th:href="@{/reading/{readingId}/quotes/new(readingId=${readingSession.readingId})}"
+                       class="reading-detail-edit-btn" th:text="#{reading.detail.quote.add}">
+                        문장 추가
+                    </a>
+                </div>
+                <!-- 인상 깊은 문장 목록 -->
+                <div class="reading-detail-quote-list">
+                    <div class="reading-detail-quote" th:each="quote : ${readingQuotes}">
+                        <blockquote th:text="${quote.quoteContent}">
+                            발췌 문장 표시
+                        </blockquote>
+                        <p th:if="${quote.reflection != null}" th:text="${quote.reflection}">
+                            발췌 문장에 대한 감상 표시
+                        </p>
+                        <span th:if="${quote.pageNumber != null}" th:text="#{reading.detail.quote.page(${quote.pageNumber})}">1쪽</span>
+                        <!-- 문장 수정 및 삭제 -->
+                        <div class="reading-detail-item-actions">
+                            <a th:href="@{/reading/{readingId}/quotes/{quoteId}/edit(readingId=${readingSession.readingId}, quoteId=${quote.quoteId})}"
+                               th:text="#{common.edit}">
+                                수정
+                            </a>
+                            <form th:action="@{/reading/{readingId}/quotes/{quoteId}/delete(readingId=${readingSession.readingId}, quoteId=${quote.quoteId})}"
+                                  method="post">
+                                <button type="submit" th:text="#{common.delete}" th:attr="onclick=|return confirm('#{common.confirm.delete}')|">
+                                    삭제
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <p th:if="${#lists.isEmpty(readingQuotes)}" th:text="#{reading.detail.quote.empty}">
+                        아직 등록된 문장이 없습니다.
+                    </p>
+                </div>
+            </section>
+            <!-- 인상 깊은 장면 -->
+            <section class="reading-detail-scenes">
+                <div class="reading-detail-section-header">
+                    <div>
+                        <h2 th:text="#{reading.detail.scene.title}">인상 깊은 장면</h2>
+                        <p th:text="#{reading.detail.scene.description}">독서 중 기억하고 싶은 장면과 사진</p>
+                    </div>
+                    <!-- 장면 추가 -->
+                    <a th:href="@{/reading/{readingId}/records/new(readingId=${readingSession.readingId})}"
+                       class="reading-detail-edit-btn" th:text="#{reading.detail.scene.add}">
+                        장면 추가
+                    </a>
+                </div>
+                <!-- 독서 사진 및 장면 목록 -->
+                <div class="reading-detail-scene-list">
+                    <div class="reading-detail-scene" th:each="record : ${readingRecords}">
+                        <div class="reading-detail-scene-photos" th:if="${not #lists.isEmpty(record.images)}">
+                            <div class="reading-detail-scene-photo" th:each="image : ${record.images}">
+                                <img th:src="@{'/uploads/' + ${image.imagePath}}" th:alt="#{reading.detail.scene.image.alt}">
+                            </div>
+                        </div>
+                        <p th:if="${record.content != null}" th:text="${record.content}">사진에 대한 설명 표시</p>
+                        <span th:if="${record.pageNumber != null}" th:text="#{reading.detail.scene.page(${record.pageNumber})}">1쪽</span>
+                        <!-- 장면 수정 및 삭제 -->
+                        <div class="reading-detail-item-actions">
+                            <a th:href="@{/reading/records/{recordId}/edit(recordId=${record.recordId})}"
+                               class="reading-detail-edit-btn" th:text="#{common.edit}">
+                                수정
+                            </a>
+                            <form th:action="@{/reading/records/{recordId}/delete(recordId=${record.recordId})}" method="post">
+                                <button type="submit" class="reading-detail-delete-btn" th:text="#{common.delete}"
+                                        th:attr="onclick=|return confirm('#{common.confirm.delete}')|">
+                                    삭제
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <p th:if="${#lists.isEmpty(readingRecords)}" th:text="#{reading.detail.scene.empty}">
+                        아직 등록된 장면이 없습니다.
+                    </p>
+                </div>
+            </section>
+            <!-- 목록으로 돌아가기 -->
+            <div class="reading-detail-actions">
+                <a th:href="@{/reading}" class="reading-detail-list-btn" th:text="#{reading.action.list}">
+                    목록으로
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

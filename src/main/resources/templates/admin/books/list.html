@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{admin.books.title}">도서 관리</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <div class="admin-container">
+        <th:block th:replace="~{admin/fragments/header :: adminHeader}"></th:block>
+        <div class="admin-body">
+            <th:block th:replace="~{admin/fragments/sidebar :: adminSidebar}"></th:block>
+
+            <main class="admin-main">
+                <div class="admin-page-title">
+                    <div>
+                        <h2 th:text="#{admin.books.title}">도서 관리</h2>
+                        <p th:text="#{admin.books.description}">
+                            등록된 도서를 조회하고 관리합니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 검색 영역 -->
+                <section class="admin-book-search">
+                    <form th:action="@{/admin/books}" th:object="${search}" method="get">
+                        <input type="hidden" th:field="*{pageSize}">
+                        <input type="hidden" name="page" value="1">
+                        <div class="admin-book-search-row">
+                            <select th:field="*{searchType}" class="form-select">
+                                <option value="TITLE" th:text="#{admin.books.search.title}">
+                                    제목
+                                </option>
+                                <option value="AUTHOR" th:text="#{admin.books.search.author}">
+                                    저자
+                                </option>
+                                <option value="PUBLISHER" th:text="#{admin.books.search.publisher}">
+                                    출판사
+                                </option>
+                            </select>
+
+                            <input type="text" th:field="*{keyword}" class="form-control" th:placeholder="#{admin.books.search.placeholder}">
+                            <button type="submit" class="btn btn-primary" th:text="#{admin.books.search.button}">
+                                검색
+                            </button>
+                        </div>
+
+                        <div class="admin-book-filter-row">
+                            <select th:field="*{tagId}" class="form-select">
+                                <option value="" th:text="#{admin.books.search.allTags}">
+                                    전체 태그
+                                </option>
+                                <option th:each="tag : ${tagList}" th:value="${tag.tagId}" th:text="${tag.tagName}"></option>
+                            </select>
+
+                            <select th:field="*{sortType}" class="form-select">
+                                <option value="NEWEST" th:text="#{admin.books.sort.newest}">
+                                    최신 등록순
+                                </option>
+                                <option value="OLDEST" th:text="#{admin.books.sort.oldest}">
+                                    오래된 등록순
+                                </option>
+                                <option value="TITLE_ASC" th:text="#{admin.books.sort.titleAsc}">
+                                    제목 오름차순
+                                </option>
+                                <option value="TITLE_DESC" th:text="#{admin.books.sort.titleDesc}">
+                                    제목 내림차순
+                                </option>
+                            </select>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- 도서 목록 -->
+                <section class="admin-book-list-section">
+
+                    <div class="admin-book-list-header">
+                        <h3 th:text="#{admin.books.list.heading}">도서 목록</h3>
+                        <span>
+                            <span th:text="#{admin.books.list.total}">전체</span>
+                            <strong th:text="${totalCount}">0</strong>
+                            <span th:text="#{admin.books.list.count}">권</span>
+                        </span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table admin-book-table">
+                            <thead>
+                            <tr>
+                                <th th:text="#{admin.books.table.cover}">표지</th>
+                                <th th:text="#{admin.books.table.title}">도서 정보</th>
+                                <th th:text="#{admin.books.table.publisher}">대표 출판사</th>
+                                <th th:text="#{admin.books.table.editions}">판본</th>
+                                <th th:text="#{admin.books.table.tags}">태그</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                            <tr th:each="book : ${bookList}">
+                                <!-- 표지 -->
+                                <td>
+                                    <img th:if="${book.coverImage != null and !book.coverImage.isBlank()}"
+                                         th:src="${book.coverImage}" th:alt="${book.title}" class="admin-book-cover">
+                                    <div th:unless="${book.coverImage != null and !book.coverImage.isBlank()}" class="admin-book-cover-empty">
+                                        <i class="bi bi-book"></i>
+                                    </div>
+                                </td>
+
+                                <!-- 도서 정보 -->
+                                <td>
+                                    <div class="admin-book-title" th:text="${book.title}">도서 제목</div>
+                                    <div class="admin-book-authors">
+                                        <span th:each="author, stat : ${book.authors}" th:text="${author.authorName + (stat.last ? '' : ', ')}">
+                                            저자
+                                        </span>
+                                    </div>
+                                </td>
+
+                                <!-- 출판사 -->
+                                <td th:text="${book.publisher != null ? book.publisher : '-'}">
+                                    출판사
+                                </td>
+
+                                <!-- 판본 수 -->
+                                <td>
+                                    <span class="admin-book-edition-count" th:text="${book.editionCount}">
+                                        0
+                                    </span>
+                                </td>
+
+                                <!-- 태그 -->
+                                <td>
+                                    <div class="admin-book-tags">
+                                        <span th:each="tag : ${book.tags}" class="admin-book-tag" th:text="${tag.tagName}">
+                                            태그
+                                        </span>
+
+                                        <span th:if="${#lists.isEmpty(book.tags)}">-</span>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- 검색 결과 없음 -->
+                            <tr th:if="${#lists.isEmpty(bookList)}">
+                                <td colspan="5" class="admin-book-empty">
+                                    <i class="bi bi-journal-x"></i>
+                                    <p th:text="#{admin.books.list.empty}">
+                                        등록된 도서가 없습니다.
+                                    </p>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 페이지네이션 -->
+                    <nav th:if="${totalPages > 1}" class="admin-book-pagination">
+                        <ul class="pagination">
+                            <li class="page-item" th:classappend="${search.page == 1} ? ' disabled'">
+                                <a class="page-link"
+                                   th:href="@{/admin/books(page=${search.page - 1}, pageSize=${search.pageSize}, keyword=${search.keyword},
+                                            searchType=${search.searchType}, tagId=${search.tagId}, sortType=${search.sortType})}">
+                                    &laquo;
+                                </a>
+                            </li>
+
+                            <li class="page-item" th:each="pageNum : ${#numbers.sequence(1, totalPages)}"
+                                th:classappend="${search.page == pageNum} ? ' active'">
+                                <a class="page-link" th:text="${pageNum}"
+                                   th:href="@{/admin/books(page=${pageNum}, pageSize=${search.pageSize}, keyword=${search.keyword},
+                                            searchType=${search.searchType}, tagId=${search.tagId}, sortType=${search.sortType})}">
+                                    1
+                                </a>
+                            </li>
+
+                            <li class="page-item" th:classappend="${search.page == totalPages} ? ' disabled'">
+                                <a class="page-link"
+                                   th:href="@{/admin/books(page=${search.page + 1}, pageSize=${search.pageSize}, keyword=${search.keyword},
+                                            searchType=${search.searchType}, tagId=${search.tagId}, sortType=${search.sortType})}">
+                                    &raquo;
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </section>
+            </main>
+        </div>
+        <th:block th:replace="~{admin/fragments/footer :: adminFooter}"></th:block>
+    </div>
+</body>
+</html>

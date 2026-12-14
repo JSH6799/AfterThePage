@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{admin.bookRequest.detail}">신청 상세</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <div class="admin-container">
+        <th:block th:replace="~{admin/fragments/header :: adminHeader}"></th:block>
+
+        <div class="admin-body">
+            <th:block th:replace="~{admin/fragments/sidebar :: adminSidebar}"></th:block>
+
+            <main class="admin-main">
+                <section class="admin-page-title">
+                    <h1 th:text="#{admin.bookRequest.detail}">도서 신청 상세</h1>
+                </section>
+
+                <!-- 기본 정보 -->
+                <section class="admin-request-detail-section">
+                    <h4 th:text="#{admin.bookRequest.basic}">기본 정보</h4>
+
+                    <dl>
+                        <dt th:text="#{book.request.title.label}">도서 제목</dt>
+                        <dd th:text="${request.title}"></dd>
+
+                        <dt th:text="#{book.request.publisher}">출판사</dt>
+                        <dd th:text="${request.publisher}"></dd>
+
+                        <dt th:text="#{book.request.isbn}">ISBN</dt>
+                        <dd th:text="${request.isbn ?: '-'}"></dd>
+
+                        <dt th:text="#{book.request.translator}">번역자</dt>
+                        <dd th:text="${request.translator ?: '-'}"></dd>
+
+                        <dt th:text="#{book.request.publishedAt}">출판일</dt>
+                        <dd th:text="${request.publishedAt ?: '-'}"></dd>
+
+                        <dt th:text="#{book.request.format}">도서 형식</dt>
+                        <dd th:text="${request.format}"></dd>
+
+                        <dt th:text="#{book.request.description.label}">책 설명</dt>
+                        <dd class="admin-request-description"
+                            th:text="${request.description ?: '-'}"></dd>
+
+                        <dt th:text="#{book.request.coverImage}">표지 이미지 주소</dt>
+                        <dd th:text="${request.coverImage ?: '-'}"></dd>
+
+                        <dt th:text="#{admin.bookRequest.createdAt}">신청일</dt>
+                        <dd th:text="${request.createdAt != null ? #temporals.format(request.createdAt, 'yyyy-MM-dd HH:mm') : '-'}"></dd>
+                    </dl>
+                </section>
+
+                <!-- 저자 -->
+                <section class="admin-request-detail-section">
+                    <h4 th:text="#{book.request.author}">저자</h4>
+
+                    <ul th:if="${request.authorNames != null and !request.authorNames.isEmpty()}">
+                        <li th:each="authorName : ${request.authorNames}" th:text="${authorName}"></li>
+                    </ul>
+
+                    <p th:if="${request.authorNames == null or request.authorNames.isEmpty()}">
+                        -
+                    </p>
+                </section>
+
+                <!-- 태그 -->
+                <section class="admin-request-detail-section">
+                    <h4 th:text="#{book.request.tag}">태그</h4>
+
+                    <ul th:if="${request.tagNames != null and !request.tagNames.isEmpty()}">
+                        <li th:each="tagName : ${request.tagNames}" th:text="${tagName}"></li>
+                    </ul>
+
+                    <p th:if="${request.tagNames == null or request.tagNames.isEmpty()}">
+                        -
+                    </p>
+                </section>
+
+                <!-- 신청 처리 -->
+                <section class="admin-request-detail-section">
+                    <h4 th:text="#{admin.bookRequest.processing}">
+                        신청 처리
+                    </h4>
+
+                    <p>
+                        <strong th:text="#{admin.bookRequest.status}">상태</strong>
+                        <span th:text="${request.status}"></span>
+                    </p>
+
+                    <p th:if="${request.rejectReason != null}">
+                        <strong th:text="#{admin.bookRequest.rejectReason}">
+                            반려 사유
+                        </strong>
+                        <span th:text="${request.rejectReason}"></span>
+                    </p>
+
+                    <p th:if="${request.reviewedAt != null}">
+                        <strong th:text="#{admin.bookRequest.reviewedAt}">처리일</strong>
+                        <span th:text="${#temporals.format(request.reviewedAt, 'yyyy-MM-dd HH:mm')}"></span>
+                    </p>
+
+                    <div th:if="${request.status == 'PENDING'}" class="admin-request-actions">
+
+                        <form th:action="@{/admin/book-requests/{id}/approve(id=${request.requestId})}" method="post"
+                              onsubmit="return confirmApproval()">
+
+                            <button type="submit" class="admin-request-approve"
+                                    th:text="#{admin.bookRequest.approve}">
+                                승인
+                            </button>
+                        </form>
+
+                        <form th:action="@{/admin/book-requests/{id}/reject(id=${request.requestId})}" method="post"
+                              class="admin-request-reject-form">
+
+                                <textarea name="rejectReason" required rows="3"
+                                          th:placeholder="#{admin.bookRequest.rejectPlaceholder}"></textarea>
+
+                            <button type="submit" class="admin-request-reject" th:text="#{admin.bookRequest.reject}">
+                                반려
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <a th:href="@{/admin/book-requests}" class="admin-request-back" th:text="#{admin.bookRequest.back}">
+                    목록으로
+                </a>
+
+            </main>
+        </div>
+
+        <th:block th:replace="~{admin/fragments/footer :: adminFooter}"></th:block>
+    </div>
+    <script th:inline="javascript">
+        function confirmApproval() {
+            return confirm(
+                /*[[#{admin.bookRequest.confirmApproval}]]*/
+                '이 신청을 승인하시겠습니까?'
+            );
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<header xmlns:th="http://www.thymeleaf.org" class="admin-header" th:fragment="adminHeader">
+    <div class="admin-header-left">
+        <a th:href="@{/admin}" class="admin-logo">After the Page</a>
+        <span class="admin-header-label" th:text="#{admin.label}">관리자</span>
+    </div>
+
+    <div class="admin-header-right">
+        <span class="admin-user-info">
+            <span th:text="${#authentication.principal.member.nickname}">관리자</span>
+            <span th:text="#{admin.header.suffix}">님</span>
+        </span>
+
+        <!-- 언어 전환 -->
+        <div class="admin-language-switch">
+            <a th:href="@{/admin(lang='ko')}" th:classappend="${#locale.language == 'ko'} ? ' active' : ''">
+                한국어
+            </a>
+            <span>|</span>
+            <a th:href="@{/admin(lang='ja')}" th:classappend="${#locale.language == 'ja'} ? ' active' : ''">
+                日本語
+            </a>
+
+        </div>
+
+        <a th:href="@{/}" class="admin-home-link" th:text="#{admin.action.home}">사이트로 돌아가기</a>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="admin-logout-btn" th:text="#{admin.action.logout}">로그아웃</button>
+        </form>
+    </div>
+</header>

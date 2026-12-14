@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{admin.tag.title}">태그 관리</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <div class="admin-container">
+        <th:block th:replace="~{admin/fragments/header :: adminHeader}"></th:block>
+        <div class="admin-body">
+            <th:block th:replace="~{admin/fragments/sidebar :: adminSidebar}"></th:block>
+
+            <main class="admin-main admin-tag-main">
+                <!-- 페이지 제목 -->
+                <section class="admin-page-title">
+                    <div>
+                        <h1 th:text="#{admin.tag.title}">태그 관리</h1>
+                        <p th:text="#{admin.tag.subtitle}">도서 분류에 사용되는 태그를 관리합니다.</p>
+                    </div>
+                </section>
+
+                <!-- 처리 결과 메시지 -->
+                <div th:if="${successMessage != null}" class="admin-alert success" th:text="#{${successMessage}}"></div>
+                <div th:if="${errorMessage != null}" class="admin-alert error" th:text="#{${errorMessage}}"></div>
+
+                <!-- 태그 제안 승인 관리 -->
+                <section class="admin-tag-proposal-section">
+                    <div class="admin-tag-proposal-header">
+                        <div>
+                            <h3 th:text="#{admin.tag.proposal.title}">태그 제안 관리</h3>
+                            <span>
+                                <span th:text="#{admin.tag.proposal.pendingCount}">승인 대기</span>
+                                <strong th:text="${#lists.size(pendingTagProposals)}">0</strong>
+                                <span th:text="#{admin.tag.count}">개</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="admin-tag-table-wrap">
+                        <table class="admin-tag-table">
+                            <thead>
+                            <tr>
+                                <th th:text="#{admin.tag.table.name}">태그명</th>
+                                <th th:text="#{admin.tag.table.category}">카테고리</th>
+                                <th th:text="#{admin.tag.proposal.member}">회원 ID</th>
+                                <th th:text="#{admin.tag.table.createdAt}">제안일</th>
+                                <th th:text="#{admin.tag.proposal.action}">처리</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                            <tr th:each="proposal : ${pendingTagProposals}">
+                                <td>
+                                    <span class="admin-tag-name" th:text="${proposal.tagName}">태그명</span>
+                                </td>
+                                <td th:text="${proposal.category}">카테고리</td>
+                                <td th:text="${proposal.proposedBy}">회원 ID</td>
+                                <td th:text="${proposal.createdAt != null ? #temporals.format(proposal.createdAt, 'yyyy-MM-dd') : '-'}">제안일</td>
+                                <td>
+                                    <div class="admin-tag-proposal-actions">
+                                        <!-- 승인 -->
+                                        <form th:action="@{/admin/tags/{id}/proposal-review(id=${proposal.tagId})}" method="post">
+                                            <input type="hidden" name="status" value="APPROVED">
+                                            <button type="submit" class="admin-tag-proposal-approve" th:text="#{admin.tag.proposal.approve}">
+                                                승인
+                                            </button>
+                                        </form>
+
+                                        <!-- 반려 팝업 열기 -->
+                                        <button type="button" class="admin-tag-proposal-reject" data-bs-toggle="modal" data-bs-target="#rejectTagProposalModal"
+                                                th:attr="data-action=@{/admin/tags/{id}/proposal-review(id=${proposal.tagId})}"
+                                                th:text="#{admin.tag.proposal.reject}">
+                                            반려
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- 승인 대기 태그 없음 -->
+                            <tr th:if="${#lists.isEmpty(pendingTagProposals)}">
+                                <td colspan="5" class="admin-tag-empty" th:text="#{admin.tag.proposal.empty}">
+                                    승인 대기 중인 태그 제안이 없습니다.
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 태그 목록 -->
+                <section class="admin-tag-list-section">
+                    <div class="admin-tag-list-header">
+                        <div>
+                            <h3 th:text="#{admin.tag.list.title}">태그 목록</h3>
+                            <span>
+                                <span th:text="#{admin.tag.total}">전체</span>
+                                <strong th:text="${#lists.size(tags)}">0</strong>
+                                <span th:text="#{admin.tag.count}">개</span>
+                            </span>
+                        </div>
+
+                        <button type="button" class="btn btn-primary admin-tag-add-btn" data-bs-toggle="modal" data-bs-target="#addTagModal">
+                            <i class="bi bi-plus-lg"></i>
+                            <span th:text="#{admin.tag.add}">태그 추가</span>
+                        </button>
+                    </div>
+
+                    <div class="admin-tag-table-wrap">
+                        <table class="admin-tag-table">
+                            <thead>
+                            <tr>
+                                <th th:text="#{admin.tag.table.name}">태그명</th>
+                                <th th:text="#{admin.tag.table.category}">카테고리</th>
+                                <th th:text="#{admin.tag.table.status}">상태</th>
+                                <th th:text="#{admin.tag.table.createdAt}">등록일</th>
+                                <th th:text="#{admin.tag.table.action}">관리</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                            <tr th:each="tag : ${tags}">
+                                <!-- 태그명 -->
+                                <td>
+                                    <span class="admin-tag-name" th:text="${tag.tagName}">태그명</span>
+                                </td>
+
+                                <!-- 카테고리 -->
+                                <td th:text="${tag.category != null and !tag.category.isBlank() ? tag.category : '-'}">카테고리</td>
+
+                                <!-- 상태 -->
+                                <td>
+                                    <span class="admin-tag-status"
+                                          th:classappend="${tag.enabled} ? ' active' : ' inactive'"
+                                          th:text="${tag.enabled} ? #{admin.tag.status.active} : #{admin.tag.status.inactive}">
+                                        활성화
+                                    </span>
+                                </td>
+
+                                <!-- 등록일 -->
+                                <td th:text="${tag.createdAt != null ? #temporals.format(tag.createdAt, 'yyyy-MM-dd') : '-'}">
+                                    등록일
+                                </td>
+
+                                <!-- 관리 버튼 -->
+                                <td>
+                                    <div class="admin-tag-actions">
+                                        <!-- 수정 -->
+                                        <button type="button" class="admin-tag-edit-btn" data-bs-toggle="modal"
+                                                th:data-bs-target="|#editTagModal${tag.tagId}|"
+                                                th:text="#{admin.tag.edit}">
+                                            수정
+                                        </button>
+
+                                        <!-- 활성화 / 비활성화 -->
+                                        <form th:action="@{/admin/tags/{id}/enabled(id=${tag.tagId})}" method="post">
+                                            <input type="hidden" name="enabled" th:value="${tag.enabled != true}">
+                                            <button type="submit" class="admin-tag-toggle-btn"
+                                                    th:classappend="${tag.enabled} ? ' deactivate' : ' activate'"
+                                                    th:text="${tag.enabled} ? #{admin.tag.action.deactivate} : #{admin.tag.action.activate}">
+                                                비활성화
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- 태그 없음 -->
+                            <tr th:if="${#lists.isEmpty(tags)}">
+                                <td colspan="5" class="admin-tag-empty" th:text="#{admin.tag.empty}">
+                                    등록된 태그가 없습니다.
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 태그 제안 반려 모달 -->
+                <div class="modal fade" id="rejectTagProposalModal" tabindex="-1"
+                     aria-labelledby="rejectTagProposalModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content admin-tag-reject-modal">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="rejectTagProposalModalLabel"
+                                    th:text="#{admin.tag.proposal.rejectModal.title}">
+                                    태그 제안 반려
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+
+                            <form id="rejectTagProposalForm" method="post">
+                                <!-- CSRF 토큰 -->
+                                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                                <!-- 기존 반려 사유 입력 영역 -->
+                                <div class="mb-3">
+                                    <label for="rejectReason" th:text="#{admin.tag.proposal.rejectModal.reason}">
+                                        반려 사유
+                                    </label>
+                                    <textarea id="rejectReason" name="rejectReason" class="form-control admin-tag-reject-textarea" maxlength="500" required
+                                              th:placeholder="#{admin.tag.proposal.rejectPlaceholder}"></textarea>
+                                </div>
+                                <input type="hidden" name="status" value="REJECTED">
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" th:text="#{common.cancel}">
+                                        취소
+                                    </button>
+                                    <button type="submit" class="admin-tag-reject-submit" th:text="#{admin.tag.proposal.reject}">
+                                        반려하기
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 태그 추가 모달 -->
+                <div class="modal fade" id="addTagModal" tabindex="-1" aria-labelledby="addTagModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="addTagModalLabel" th:text="#{admin.tag.add.title}">
+                                    태그 추가
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+
+                            <form th:action="@{/admin/tags/add}" method="post">
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        <label class="form-label" th:text="#{admin.tag.form.name}">태그명</label>
+                                        <input type="text" name="tagName" class="form-control" maxlength="50" required
+                                               th:placeholder="#{admin.tag.form.namePlaceholder}">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label" th:text="#{admin.tag.form.category}">카테고리</label>
+                                        <input type="text" name="category" class="form-control" maxlength="30" required
+                                               th:placeholder="#{admin.tag.form.categoryPlaceholder}">
+                                    </div>
+                                </div>
+
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" th:text="#{common.cancel}">
+                                        취소
+                                    </button>
+                                    <button type="submit" class="btn btn-primary" th:text="#{common.save}">등록</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 태그 수정 모달 -->
+                <div th:each="tag : ${tags}" class="modal fade" th:id="|editTagModal${tag.tagId}|" tabindex="-1" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" th:text="#{admin.tag.edit.title}">태그 수정</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+
+                            <form th:action="@{/admin/tags/{id}/update(id=${tag.tagId})}" method="post">
+                                <div class="modal-body">
+                                    <div class="mb-3">
+                                        <label class="form-label" th:text="#{admin.tag.form.name}">태그명</label>
+                                        <input type="text" name="tagName" class="form-control" th:value="${tag.tagName}"
+                                               maxlength="50" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label" th:text="#{admin.tag.form.category}">카테고리</label>
+                                        <input type="text" name="category" class="form-control" th:value="${tag.category}"
+                                               maxlength="30" required>
+                                    </div>
+                                </div>
+
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" th:text="#{common.cancel}">
+                                        취소
+                                    </button>
+                                    <button type="submit" class="btn btn-primary" th:text="#{common.save}">저장</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+
+        <th:block th:replace="~{admin/fragments/footer :: adminFooter}"></th:block>
+
+    </div>
+
+    <!-- 반려 팝업 JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const rejectModal = document.getElementById('rejectTagProposalModal');
+            const rejectForm = document.getElementById('rejectTagProposalForm');
+            const rejectReason = document.getElementById('rejectReason');
+
+            if (!rejectModal || !rejectForm || !rejectReason) {
+                return;
+            }
+
+            rejectModal.addEventListener('show.bs.modal', function (event) {
+
+                const button = event.relatedTarget;
+                const action = button.getAttribute('data-action');
+
+                rejectForm.setAttribute('action', action);
+                rejectReason.value = '';
+
+            });
+
+            rejectModal.addEventListener('shown.bs.modal', function () {
+                rejectReason.focus();
+            });
+
+        });
+    </script>
+
+</body>
+</html>

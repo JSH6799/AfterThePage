@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{reading.quote.form.title}">인상 깊은 문장</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/reading-note.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="note-form-main">
+        <div class="note-form-container">
+            <div class="note-form-header">
+                <h1 th:text="${readingQuote == null ? #messages.msg('reading.quote.form.add') : #messages.msg('reading.quote.form.edit')}">
+                    인상 깊은 문장
+                </h1>
+                <p th:text="#{reading.quote.form.description}">책을 읽으며 마음에 남았던 문장을 기록해 보세요.</p>
+            </div>
+            <section class="note-form-book">
+                <span class="note-form-label" th:text="#{reading.note.form.book}">도서 정보</span>
+                <h2 th:text="${readingSession.title}">도서 제목</h2>
+            </section>
+            <div class="note-form-error" th:if="${param.error != null}">
+                <p th:if="${param.error[0] == 'empty'}" th:text="#{reading.quote.form.error.empty}"></p>
+                <p th:if="${param.error[0] == 'page'}" th:text="#{reading.quote.form.error.page}"></p>
+                <p th:if="${param.error[0] == 'save'}" th:text="#{reading.quote.form.error.save}"></p>
+            </div>
+            <form class="note-form" th:action="@{/reading/quotes/save}" method="post">
+                <input type="hidden" name="readingId" th:value="${readingSession.readingId}">
+                <input type="hidden" name="quoteId" th:if="${readingQuote != null}" th:value="${readingQuote.quoteId}">
+                <div class="note-form-field">
+                    <label for="quoteContent" th:text="#{reading.quote.form.content}">인상 깊은 문장</label>
+                    <textarea id="quoteContent" name="quoteContent" rows="6" maxlength="5000" required
+                              th:text="${readingQuote != null ? readingQuote.quoteContent : ''}"
+                              th:placeholder="#{reading.quote.form.placeholder}"></textarea>
+                </div>
+
+                <div class="note-form-field">
+                    <label for="reflection" th:text="#{reading.quote.form.reflection}">나의 감상</label>
+                    <textarea id="reflection" name="reflection" rows="5" maxlength="5000"
+                              th:text="${readingQuote != null ? readingQuote.reflection : ''}"
+                              th:placeholder="#{reading.quote.form.reflection.placeholder}"></textarea>
+                </div>
+                <div class="note-form-field">
+                    <label for="pageNumber" th:text="#{reading.quote.form.page}">페이지</label>
+                    <input type="number" id="pageNumber" name="pageNumber" min="1"
+                           th:value="${readingQuote != null ? readingQuote.pageNumber : ''}"
+                           th:placeholder="#{reading.quote.form.page.placeholder}">
+                </div>
+                <div class="note-form-actions">
+                    <a class="note-form-cancel" th:href="@{/reading/{readingId}(readingId=${readingSession.readingId})}"
+                       th:text="#{common.cancel}">취소</a>
+                    <button type="submit" class="note-form-submit" th:text="#{common.save}">저장</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

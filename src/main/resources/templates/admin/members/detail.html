@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{admin.member.detail.title}">회원 상세</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+    <div class="admin-container">
+        <th:block th:replace="~{admin/fragments/header :: adminHeader}"></th:block>
+        <div class="admin-body">
+            <th:block th:replace="~{admin/fragments/sidebar :: adminSidebar}"></th:block>
+            <main class="admin-main admin-member-detail-main">
+                <!-- 페이지 제목 -->
+                <section class="admin-page-title">
+                    <h1 th:text="#{admin.member.detail.title}">회원 상세</h1>
+                    <p th:text="#{admin.member.detail.subtitle}">
+                        회원 정보와 활동 내역을 확인합니다.
+                    </p>
+                </section>
+
+                <!-- 회원 기본 정보 -->
+                <section class="admin-member-profile-section">
+                    <div class="admin-member-profile-header">
+                        <img th:src="@{/images/profiles/{image}(image=${member.profileImage})}" th:alt="${member.nickname}"
+                             class="admin-member-profile-image">
+                        <div class="admin-member-profile-name">
+                            <h2 th:text="${member.nickname}">닉네임</h2>
+                            <span th:text="${member.userId}">user01</span>
+                        </div>
+
+                        <div class="admin-member-profile-badges">
+                            <span th:if="${member.role == 'ADMIN'}" class="admin-role-badge" th:text="#{admin.member.role.admin}">
+                                관리자
+                            </span>
+                            <span th:unless="${member.role == 'ADMIN'}" class="admin-role-badge user" th:text="#{admin.member.role.user}">
+                                일반 회원
+                            </span>
+                            <span th:if="${member.enabled}" class="admin-status-badge active" th:text="#{admin.member.status.active}">
+                                활성
+                            </span>
+
+                            <span th:unless="${member.enabled}" class="admin-status-badge inactive" th:text="#{admin.member.status.inactive}">
+                                비활성
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="admin-member-info-grid">
+                        <div>
+                            <span th:text="#{admin.member.detail.email}">이메일</span>
+                            <strong th:text="${member.email}">email@example.com</strong>
+                        </div>
+                        <div>
+                            <span th:text="#{admin.member.detail.memberId}">회원 번호</span>
+                            <strong th:text="${member.memberId}">1</strong>
+                        </div>
+                        <div>
+                            <span th:text="#{admin.member.detail.createdAt}">가입일</span>
+                            <strong th:text="${member.createdAt != null ? #temporals.format(member.createdAt, 'yyyy-MM-dd HH:mm') : '-'}">
+                                가입일
+                            </strong>
+                        </div>
+                        <div>
+                            <span th:text="#{admin.member.detail.updatedAt}">최근 수정일</span>
+                            <strong th:text="${member.updatedAt != null ? #temporals.format(member.updatedAt, 'yyyy-MM-dd HH:mm') : '-'}">
+                                수정일
+                            </strong>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 활동 통계 -->
+                <section class="admin-member-stats-section">
+                    <h2 th:text="#{admin.member.detail.activity}">회원 활동 통계</h2>
+                    <div class="admin-member-stats-grid">
+                        <div class="admin-member-stat-card">
+                            <span th:text="#{admin.member.detail.readingCount}">
+                                독서 세션
+                            </span>
+                            <strong th:text="${member.readingCount}">0</strong>
+                        </div>
+                        <div class="admin-member-stat-card">
+                            <span th:text="#{admin.member.detail.recordCount}">
+                                독서 기록
+                            </span>
+                            <strong th:text="${member.recordCount}">0</strong>
+                        </div>
+                        <div class="admin-member-stat-card">
+                            <span th:text="#{admin.member.detail.bookRequestCount}">
+                                도서 신청
+                            </span>
+                            <strong th:text="${member.bookRequestCount}">0</strong>
+                        </div>
+                        <div class="admin-member-stat-card">
+                            <span th:text="#{admin.member.detail.inquiryCount}">
+                                문의
+                            </span>
+                            <strong th:text="${member.inquiryCount}">0</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 최근 독서 내역 -->
+                <section class="admin-member-history-section">
+                    <div class="admin-member-history-header">
+                        <h2 th:text="#{admin.member.detail.readingHistory}">
+                            최근 독서 내역
+                        </h2>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                            <tr>
+                                <th th:text="#{admin.member.detail.book}">도서명</th>
+                                <th th:text="#{admin.member.detail.readingStatus}">독서 상태</th>
+                                <th th:text="#{admin.member.detail.startedAt}">시작일</th>
+                                <th th:text="#{admin.member.detail.endedAt}">종료일</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="reading : ${readingSessions}">
+                                <td th:text="${reading.title}">도서명</td>
+                                <td>
+                                    <span th:if="${reading.status == 'READING'}" th:text="#{reading.status.reading}">읽는 중</span>
+                                    <span th:if="${reading.status == 'COMPLETED'}" th:text="#{reading.status.completed}">완독</span>
+                                    <span th:if="${reading.status == 'STOPPED'}" th:text="#{reading.status.stopped}">중단</span>
+                                </td>
+                                <td th:text="${reading.startedAt != null ? #temporals.format(reading.startedAt, 'yyyy-MM-dd') : '-'}">
+                                    시작일
+                                </td>
+                                <td th:text="${reading.endedAt != null ? #temporals.format(reading.endedAt, 'yyyy-MM-dd') : '-'}">
+                                    종료일
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(readingSessions)}">
+                                <td colspan="4" class="admin-empty" th:text="#{admin.member.detail.noReading}">
+                                    독서 내역이 없습니다.
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 최근 도서 신청 내역 -->
+                <section class="admin-member-history-section">
+                    <div class="admin-member-history-header">
+                        <h2 th:text="#{admin.member.detail.bookRequests}">
+                            최근 도서 신청 내역
+                        </h2>
+                    </div>
+
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                            <tr>
+                                <th th:text="#{admin.member.detail.book}">도서명</th>
+                                <th th:text="#{admin.member.detail.requestDate}">신청일</th>
+                                <th th:text="#{admin.member.detail.requestStatus}">상태</th>
+                                <th th:text="#{admin.member.detail.rejectReason}">반려 사유</th>
+                                <th th:text="#{admin.member.detail.manage}">관리</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                            <tr th:each="request : ${bookRequests}">
+                                <td th:text="${request.title}">도서명</td>
+                                <td th:text="${request.createdAt != null ? #temporals.format(request.createdAt, 'yyyy-MM-dd') : '-'}">
+                                    신청일
+                                </td>
+                                <td>
+                                    <span th:if="${request.status == 'PENDING'}" th:text="#{admin.bookRequest.pending}">대기</span>
+                                    <span th:if="${request.status == 'APPROVED'}" th:text="#{admin.bookRequest.approved}">승인</span>
+                                    <span th:if="${request.status == 'REJECTED'}" th:text="#{admin.bookRequest.rejected}">반려</span>
+                                </td>
+                                <td th:text="${request.rejectReason != null ? request.rejectReason : '-'}">
+                                    -
+                                </td>
+                                <td>
+                                    <a th:href="@{/admin/book-requests/{id}(id=${request.requestId})}" class="admin-member-history-link"
+                                       th:text="#{admin.member.detail.view}">
+                                        상세 보기
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(bookRequests)}">
+                                <td colspan="5" class="admin-empty" th:text="#{admin.member.detail.noBookRequests}">
+                                    도서 신청 내역이 없습니다.
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 최근 문의 내역 -->
+                <section class="admin-member-history-section">
+                    <div class="admin-member-history-header">
+                        <h2 th:text="#{admin.member.detail.inquiries}">
+                            최근 문의 내역
+                        </h2>
+                    </div>
+
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                            <tr>
+                                <th th:text="#{admin.member.detail.inquiryTitle}">문의 제목</th>
+                                <th th:text="#{admin.member.detail.requestDate}">작성일</th>
+                                <th th:text="#{admin.member.detail.inquiryStatus}">상태</th>
+                                <th th:text="#{admin.member.detail.replyStatus}">답변 여부</th>
+                                <th th:text="#{admin.member.detail.manage}">관리</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="inquiry : ${inquiries}">
+                                <td th:text="${inquiry.title}">문의 제목</td>
+                                <td th:text="${inquiry.createdAt != null ? #temporals.format(inquiry.createdAt, 'yyyy-MM-dd') : '-'}">
+                                    작성일
+                                </td>
+                                <td>
+                                    <span th:if="${inquiry.status == 'WAITING'}" th:text="#{admin.inquiry.status.waiting}">
+                                        미답변
+                                    </span>
+                                    <span th:if="${inquiry.status == 'ANSWERED'}" th:text="#{admin.inquiry.status.answered}">
+                                        답변 완료
+                                    </span>
+                                </td>
+                                <td th:text="${inquiry.replyId != null}
+                                            ? #{admin.member.detail.replied}
+                                            : #{admin.member.detail.notReplied}">
+                                    답변 여부
+                                </td>
+                                <td>
+                                    <a th:href="@{/admin/inquiries/{id}(id=${inquiry.inquiryId})}" class="admin-member-history-link"
+                                       th:text="#{admin.member.detail.view}">
+                                        상세 보기
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(inquiries)}">
+                                <td colspan="5" class="admin-empty" th:text="#{admin.member.detail.noInquiries}">
+                                    문의 내역이 없습니다.
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 태그 제안 내역 -->
+                <section class="admin-member-history-section">
+                    <div class="admin-member-history-header">
+                        <h2 th:text="#{admin.member.detail.tagProposals}">
+                            태그 제안 내역
+                        </h2>
+                    </div>
+
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                            <tr>
+                                <th th:text="#{admin.member.detail.tagName}">태그명</th>
+                                <th th:text="#{admin.member.detail.tagCategory}">카테고리</th>
+                                <th th:text="#{admin.member.detail.proposalDate}">제안일</th>
+                                <th th:text="#{admin.member.detail.reviewDate}">처리일</th>
+                                <th th:text="#{admin.member.detail.proposalStatus}">상태</th>
+                                <th th:text="#{admin.member.detail.rejectReason}">반려 사유</th>
+                            </tr>
+                            </thead>
+
+                            <tbody>
+                            <tr th:each="proposal : ${tagProposals}">
+                                <td th:text="${proposal.tagName}">태그명</td>
+                                <td th:text="${proposal.category}">카테고리</td>
+                                <td th:text="${proposal.createdAt != null ? #temporals.format(proposal.createdAt, 'yyyy-MM-dd') : '-'}">
+                                    제안일
+                                </td>
+                                <td th:text="${proposal.proposalStatus != 'PENDING' and proposal.updatedAt != null ? #temporals.format(proposal.updatedAt, 'yyyy-MM-dd') : '-'}">
+                                    처리일
+                                </td>
+                                <td>
+                                    <span th:if="${proposal.proposalStatus == 'PENDING'}" th:text="#{admin.member.detail.tagPending}">
+                                        대기
+                                    </span>
+                                    <span th:if="${proposal.proposalStatus == 'APPROVED'}" th:text="#{admin.member.detail.tagApproved}">
+                                        승인
+                                    </span>
+
+                                    <span th:if="${proposal.proposalStatus == 'REJECTED'}" th:text="#{admin.member.detail.tagRejected}">
+                                        반려
+                                    </span>
+                                </td>
+                                <td th:text="${proposal.rejectReason != null and !proposal.rejectReason.isEmpty() ? proposal.rejectReason : '-'}">
+                                    반려 사유
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(tagProposals)}">
+                                <td colspan="6" class="admin-empty" th:text="#{admin.member.detail.noTagProposals}">
+                                    태그 제안 내역이 없습니다.
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- 하단 버튼 -->
+                <div class="admin-member-detail-footer">
+                    <a th:href="@{/admin/members}" class="admin-member-back-btn" th:text="#{admin.member.detail.back}">
+                        회원 목록으로
+                    </a>
+                </div>
+            </main>
+        </div>
+        <th:block th:replace="~{admin/fragments/footer :: adminFooter}"></th:block>
+    </div>
+</body>
+</html>

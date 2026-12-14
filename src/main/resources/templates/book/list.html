@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{book.list.title}">도서 목록</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/book.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="book-main">
+        <div class="container">
+            <!-- 페이지 제목 -->
+            <section class="book-header">
+                <h1 th:text="#{book.list.title}">도서 목록</h1>
+                <p th:text="#{book.list.description}">읽고 싶은 책을 검색하고 찾아보세요.</p>
+            </section>
+            <!-- 도서 검색 -->
+            <section class="book-search-section">
+                <form th:action="@{/books}" method="get" th:object="${search}">
+                    <!-- 통합 검색바 -->
+                    <div class="search-bar">
+                        <select class="search-bar__type" th:field="*{searchType}" aria-label="검색 유형">
+                            <option value="TITLE" th:text="#{book.search.titleType}">제목</option>
+                            <option value="AUTHOR" th:text="#{book.search.authorType}">저자</option>
+                            <option value="PUBLISHER" th:text="#{book.search.publisherType}">출판사</option>
+                        </select>
+                        <input type="text" class="search-bar__input" th:field="*{keyword}" th:placeholder="#{book.search.placeholder}">
+                        <button type="submit" class="search-bar__btn" aria-label="검색">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+
+                    <!-- 태그 칩 + 정렬 -->
+                    <div class="search-filter">
+                        <div class="tag-chips">
+                            <label class="chip">
+                                <input type="radio" name="tagId" value="" th:checked="${search.tagId == null}" onchange="this.form.submit()">
+                                <span th:text="#{book.search.tagAll}">전체</span>
+                            </label>
+                            <label class="chip" th:each="tag : ${tagList}">
+                                <input type="radio" name="tagId" th:value="${tag.tagId}" th:checked="${search.tagId == tag.tagId}" onchange="this.form.submit()">
+                                <span th:text="'#' + ${tag.tagName}">#태그</span>
+                            </label>
+                        </div>
+                        <select class="search-filter__sort" th:field="*{sortType}" onchange="this.form.submit()">
+                            <option value="NEWEST" th:text="#{book.sort.newest}">최신 등록순</option>
+                            <option value="OLDEST" th:text="#{book.sort.oldest}">오래된 등록순</option>
+                            <option value="TITLE_ASC" th:text="#{book.sort.titleAsc}">제목 오름차순</option>
+                            <option value="TITLE_DESC" th:text="#{book.sort.titleDesc}">제목 내림차순</option>
+                        </select>
+                    </div>
+                    <input type="hidden" name="page" value="1">
+                </form>
+            </section>
+            <!-- 도서 목록 -->
+            <section class="book-result-section">
+                <div class="book-result-header">
+                    <div>
+                        <h2 th:text="#{book.result.title}">전체 도서</h2>
+                        <p>
+                            <span th:text="#{book.result.count}">검색 결과</span>
+                            <strong th:text="${totalCount}">0</strong>
+                            <span th:text="#{book.result.unit}">권</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- 검색 결과가 있는 경우 -->
+                <div class="book-list" th:if="${!#lists.isEmpty(bookList)}">
+                    <div class="book-card" th:each="book : ${bookList}">
+                        <!-- 도서 표지 -->
+                        <a class="book-cover-link" th:href="@{/books/{bookId}(bookId=${book.bookId})}">
+                            <div class="book-cover">
+                                <img th:if="${book.coverImage != null and book.coverImage != ''}" th:src="${book.coverImage}" th:alt="${book.title}">
+                                <div class="book-cover-empty" th:unless="${book.coverImage != null and book.coverImage != ''}">
+                                    <i class="bi bi-book"></i>
+                                </div>
+                            </div>
+                        </a>
+                        <!-- 도서 정보 -->
+                        <div class="book-info">
+                            <p class="book-title">
+                                <a th:href="@{/books/{bookId}(bookId=${book.bookId})}" th:text="${book.title}">도서 제목</a>
+                            </p>
+                            <p class="book-author">
+                            <span th:each="author, status : ${book.authors}">
+                                <span th:if="${status.index > 0}">, </span>
+                                <span th:text="${author.authorName}">저자명</span>
+                            </span>
+                            </p>
+                            <p class="book-publisher" th:if="${book.publisher != null}" th:text="${book.publisher}">출판사</p>
+                            <div class="book-tags" th:if="${!#lists.isEmpty(book.tags)}">
+                            <span class="book-tag" th:each="tag : ${book.tags}" th:text="'#' + ${tag.tagName}">#태그</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 검색 결과가 없는 경우 -->
+                <div class="book-empty" th:if="${#lists.isEmpty(bookList)}">
+                    <i class="bi bi-book"></i>
+                    <p th:text="#{book.result.empty}">검색 결과가 없습니다.</p>
+                </div>
+                <!-- 페이지네이션 -->
+                <nav class="book-pagination" th:if="${totalPages > 0}">
+                    <ul class="pagination">
+                        <!-- 이전 페이지 -->
+                        <li class="page-item" th:classappend="${search.page <= 1} ? 'disabled'">
+                            <a class="page-link" th:if="${search.page > 1}"
+                               th:href="@{/books(page=${search.page - 1}, keyword=${search.keyword}, searchType=${search.searchType},
+                                        tagId=${search.tagId}, sortType=${search.sortType}, pageSize=${search.pageSize})}">
+                                <i class="bi bi-chevron-left"></i>
+                            </a>
+                            <span class="page-link" th:unless="${search.page > 1}">
+                            <i class="bi bi-chevron-left"></i>
+                        </span>
+                        </li>
+                        <!-- 페이지 번호 -->
+                        <li class="page-item" th:each="pageNum : ${#numbers.sequence(1, totalPages)}" th:classappend="${pageNum == search.page} ? 'active'">
+                            <a class="page-link"
+                               th:href="@{/books(page=${pageNum}, keyword=${search.keyword}, searchType=${search.searchType},
+                                        tagId=${search.tagId}, sortType=${search.sortType}, pageSize=${search.pageSize})}"
+                               th:text="${pageNum}">1</a>
+                        </li>
+                        <!-- 다음 페이지 -->
+                        <li class="page-item" th:classappend="${search.page >= totalPages} ? 'disabled'">
+                            <a class="page-link" th:if="${search.page < totalPages}"
+                               th:href="@{/books(page=${search.page + 1}, keyword=${search.keyword}, searchType=${search.searchType},
+                                        tagId=${search.tagId}, sortType=${search.sortType}, pageSize=${search.pageSize})}">
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+                            <span class="page-link" th:unless="${search.page < totalPages}">
+                            <i class="bi bi-chevron-right"></i>
+                        </span>
+                        </li>
+                    </ul>
+                </nav>
+            </section>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

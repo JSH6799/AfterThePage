@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{record.list.title}">공개 독서 기록</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/records.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="record-main">
+        <div class="container">
+            <!-- 페이지 제목 -->
+            <section class="record-header">
+                <h1 th:text="#{record.list.title}">공개 독서 기록</h1>
+                <p th:text="#{record.list.description}">다른 사람들의 독서와 감상을 둘러보세요.</p>
+            </section>
+            <!-- 검색 -->
+            <section class="record-search-section">
+                <form th:action="@{/records}" method="get">
+                    <div class="record-search-bar">
+                        <input type="text" name="keyword" th:value="${keyword}" th:placeholder="#{record.search.placeholder}">
+                        <input type="hidden" name="page" value="1">
+                        <button type="submit" aria-label="검색">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+            </section>
+            <!-- 공개 기록 목록 -->
+            <section class="record-list-section">
+                <!-- 목록 제목 및 개수 -->
+                <div class="record-list-header">
+                    <div>
+                        <h2 th:text="#{record.list.subtitle}">전체 공개 기록</h2>
+                        <p>
+                            <span th:text="#{record.list.count}">검색 결과</span>
+                            <strong th:text="${totalCount}">0</strong>
+                            <span th:text="#{record.list.unit}">개</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- 기록이 있는 경우 -->
+                <div class="record-list" th:if="${!#lists.isEmpty(publicReadings)}">
+                    <article class="record-card" th:each="record : ${publicReadings}">
+                        <!-- 도서 표지 -->
+                        <a class="record-cover-link" th:href="@{/records/{readingId}(readingId=${record.readingId})}">
+                            <div class="record-cover">
+                                <img th:if="${record.coverImage != null and record.coverImage != ''}" th:src="${record.coverImage}" th:alt="${record.title}">
+                                <div class="record-cover-empty" th:unless="${record.coverImage != null and record.coverImage != ''}">
+                                    <i class="bi bi-book"></i>
+                                </div>
+                            </div>
+                        </a>
+                        <!-- 독서 기록 정보 -->
+                        <div class="record-info">
+                            <!-- 도서 제목 -->
+                            <h3 class="record-book-title">
+                                <a th:href="@{/records/{readingId}(readingId=${record.readingId})}" th:text="${record.title}">도서 제목</a>
+                            </h3>
+                            <!-- 작성자 -->
+                            <div class="record-writer">
+                                <img th:src="@{/images/profiles/{fileName}(fileName=${record.profileImage})}" th:alt="${record.nickname}">
+                                <span th:text="${record.nickname}">작성자</span>
+                            </div>
+                            <!-- 독서 기간 -->
+                            <p class="record-period">
+                                <i class="bi bi-calendar3"></i>
+                                <span th:if="${record.startedAt != null}" th:text="${#temporals.format(record.startedAt, 'yyyy.MM.dd')}">2026.11.01</span>
+                                <span th:if="${record.endedAt != null}">
+                                    ~
+                                    <span th:text="${#temporals.format(record.endedAt, 'yyyy.MM.dd')}">2026.11.15</span>
+                                </span>
+                            </p>
+                            <!-- 감상 미리보기 -->
+                            <p class="record-content" th:text="${record.content}">독서 감상 내용이 표시됩니다.</p>
+                            <!-- 공감 수 -->
+                            <div class="record-reaction">
+                                <i class="bi bi-heart"></i>
+                                <span th:text="${record.reactionCount}">0</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <!-- 검색 결과가 없는 경우 -->
+                <div class="record-empty" th:if="${#lists.isEmpty(publicReadings)}">
+                    <i class="bi bi-book"></i>
+                    <h2 th:text="#{record.empty.title}">공개된 독서 기록이 없습니다.</h2>
+                    <p th:text="#{record.empty.description}">다른 검색어로 찾아보세요.</p>
+                    <a th:href="@{/records}" th:text="#{record.search.reset}">전체 기록 보기</a>
+                </div>
+                <!-- 페이지네이션 -->
+                <nav class="record-pagination" th:if="${totalPages > 0}">
+                    <ul class="pagination">
+                        <!-- 이전 페이지 -->
+                        <li class="page-item" th:classappend="${currentPage <= 1} ? 'disabled'">
+                            <a class="page-link" th:if="${currentPage > 1}" th:href="@{/records(page=${currentPage - 1}, keyword=${keyword})}">
+                                <i class="bi bi-chevron-left"></i>
+                            </a>
+                            <span class="page-link" th:unless="${currentPage > 1}">
+                                <i class="bi bi-chevron-left"></i>
+                            </span>
+                        </li>
+                        <!-- 페이지 번호 -->
+                        <li class="page-item" th:each="pageNum : ${#numbers.sequence(1, totalPages)}" th:classappend="${pageNum == currentPage} ? 'active'">
+                            <a class="page-link" th:href="@{/records(page=${pageNum}, keyword=${keyword})}" th:text="${pageNum}">1</a>
+                        </li>
+                        <!-- 다음 페이지 -->
+                        <li class="page-item" th:classappend="${currentPage >= totalPages} ? 'disabled'">
+                            <a class="page-link" th:if="${currentPage < totalPages}" th:href="@{/records(page=${currentPage + 1}, keyword=${keyword})}">
+                                <i class="bi bi-chevron-right"></i>
+                            </a>
+                            <span class="page-link" th:unless="${currentPage < totalPages}">
+                                <i class="bi bi-chevron-right"></i>
+                            </span>
+                        </li>
+                    </ul>
+                </nav>
+            </section>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

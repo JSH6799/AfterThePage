@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.afterthepage.mapper.NoticeMapper">
+
+    <resultMap id="noticeResultMap" type="com.afterthepage.dto.NoticeDTO">
+        <id property="noticeId" column="notice_id"/>
+        <result property="adminId" column="admin_id"/>
+        <result property="title" column="title"/>
+        <result property="content" column="content"/>
+        <result property="enabled" column="enabled"/>
+        <result property="isPinned" column="is_pinned"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <!-- 관리자 전체 목록 -->
+    <select id="findAllNotices" resultMap="noticeResultMap">
+        select notice_id, admin_id, title, content, enabled, is_pinned, created_at, updated_at
+        from notice
+        order by is_pinned desc, created_at desc
+    </select>
+
+    <!-- 관리자 상세 조회 -->
+    <select id="findNoticeById" resultMap="noticeResultMap">
+        select notice_id, admin_id, title, content, enabled, is_pinned, created_at, updated_at
+        from notice
+        where notice_id = #{noticeId}
+    </select>
+
+    <!-- 공지사항 등록 -->
+    <insert id="insertNotice" parameterType="com.afterthepage.dto.NoticeDTO" useGeneratedKeys="true" keyProperty="noticeId">
+        insert into notice (admin_id, title, content, is_pinned)
+        values (#{adminId}, #{title}, #{content}, #{isPinned})
+    </insert>
+
+    <!-- 공지사항 수정 -->
+    <update id="updateNotice" parameterType="com.afterthepage.dto.NoticeDTO">
+        update notice
+        set title = #{title},
+            content = #{content},
+            is_pinned = #{isPinned}
+        where notice_id = #{noticeId}
+    </update>
+
+    <!-- 공개 여부 변경 -->
+    <update id="updateNoticeEnabled">
+        update notice
+        set enabled = #{enabled}
+        where notice_id = #{noticeId}
+    </update>
+
+    <!-- 회원용 공개 목록 -->
+    <select id="findPublicNotices" resultMap="noticeResultMap">
+        select notice_id, admin_id, title, content, enabled, is_pinned, created_at, updated_at
+        from notice
+        where enabled = 1
+        order by is_pinned desc, created_at desc
+    </select>
+
+    <!-- 회원용 공개 상세 -->
+    <select id="findPublicNoticeById" resultMap="noticeResultMap">
+        select notice_id, admin_id, title, content, enabled, is_pinned, created_at, updated_at
+        from notice
+        where notice_id = #{noticeId}
+          and enabled = 1
+    </select>
+
+</mapper>

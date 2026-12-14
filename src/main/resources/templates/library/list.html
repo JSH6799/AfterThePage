@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{library.title}">내 서재</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/library.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<!-- 내 서재 -->
+<main class="library-main">
+    <div class="container">
+        <!-- 페이지 제목 -->
+        <section class="library-header">
+            <div>
+                <h1 th:text="#{library.title}">내 서재</h1>
+                <p th:text="#{library.subtitle}">나의 책들을 한곳에서 관리해 보세요.</p>
+            </div>
+            <div class="library-count">
+                <span th:text="#{library.count}">보유 도서</span>
+                <strong th:text="${#lists.size(libraryBooks)}">0</strong>
+            </div>
+        </section>
+        <!-- 검색 및 필터 -->
+        <section class="library-search">
+            <form th:action="@{/library}" method="get">
+                <!-- 검색어 -->
+                <div class="library-search-keyword">
+                    <select name="searchType" class="form-select">
+                        <option value="TITLE" th:selected="${search.searchType == 'TITLE'}" th:text="#{library.search.title}">도서 제목</option>
+                        <option value="AUTHOR" th:selected="${search.searchType == 'AUTHOR'}" th:text="#{library.search.author}">저자명</option>
+                    </select>
+                    <input type="text" name="keyword" class="form-control" th:value="${search.keyword}" th:placeholder="#{library.search.placeholder}">
+                    <button type="submit" class="library-search-btn" th:text="#{library.search.button}">검색</button>
+                </div>
+                <!-- 상태 및 정렬 -->
+                <div class="library-search-options">
+                    <select name="readingStatus" class="form-select">
+                        <option value="" th:selected="${search.readingStatus == null or search.readingStatus == ''}" th:text="#{library.filter.all}">전체 상태</option>
+                        <option value="NOT_STARTED" th:selected="${search.readingStatus == 'NOT_STARTED'}" th:text="#{library.status.notStarted}">읽기 전</option>
+                        <option value="READING" th:selected="${search.readingStatus == 'READING'}" th:text="#{library.status.reading}">읽는 중</option>
+                        <option value="COMPLETED" th:selected="${search.readingStatus == 'COMPLETED'}" th:text="#{library.status.completed}">완독</option>
+                        <option value="STOPPED" th:selected="${search.readingStatus == 'STOPPED'}" th:text="#{library.status.stopped}">중단</option>
+                    </select>
+                    <select name="sortType" class="form-select">
+                        <option value="LATEST" th:selected="${search.sortType == null or search.sortType == '' or search.sortType == 'LATEST'}" th:text="#{library.sort.latest}">최근 등록순</option>
+                        <option value="OLDEST" th:selected="${search.sortType == 'OLDEST'}" th:text="#{library.sort.oldest}">오래된 등록순</option>
+                        <option value="TITLE" th:selected="${search.sortType == 'TITLE'}" th:text="#{library.sort.title}">제목순</option>
+                    </select>
+                    <a th:href="@{/library}" class="library-reset-btn" th:text="#{library.search.reset}">초기화</a>
+                </div>
+            </form>
+        </section>
+        <!-- 도서 목록이 있는 경우 -->
+        <section class="library-list" th:if="${!#lists.isEmpty(libraryBooks)}">
+            <div class="library-grid">
+                <article class="library-card" th:each="book : ${libraryBooks}">
+                    <!-- 도서 상세 페이지 이동 -->
+                    <a class="library-card-link" th:href="@{/books/{bookId}(bookId=${book.bookId})}">
+                        <!-- 도서 표지 -->
+                        <div class="library-cover">
+                            <img th:if="${book.coverImage != null and book.coverImage != ''}" th:src="${book.coverImage}" th:alt="${book.title}">
+                            <div class="library-cover-empty" th:unless="${book.coverImage != null and book.coverImage != ''}">
+                                <span th:text="#{library.cover.empty}">표지 이미지 없음</span>
+                            </div>
+                        </div>
+                        <!-- 도서 정보 -->
+                        <div class="library-info">
+                            <h2 class="library-book-title" th:text="${book.title}">도서 제목</h2>
+                            <p class="library-authors">
+                                <span th:each="author, stat : ${book.authors}">
+                                    <span th:text="${author.authorName}">저자명</span>
+                                    <span th:if="${!stat.last}">, </span>
+                                </span>
+                            </p>
+                            <!-- 독서 상태 -->
+                            <th:block th:switch="${book.readingStatus}">
+                                <span th:case="'READING'" class="library-status status-reading" th:text="#{library.status.reading}">읽는 중</span>
+                                <span th:case="'COMPLETED'" class="library-status status-completed" th:text="#{library.status.completed}">완독</span>
+                                <span th:case="'STOPPED'" class="library-status status-stopped" th:text="#{library.status.stopped}">중단</span>
+                                <span th:case="*" class="library-status status-not-started" th:text="#{library.status.notStarted}">읽기 전</span>
+                            </th:block>
+                            <!-- 등록 날짜 -->
+                            <p class="library-created">
+                                <span th:text="#{library.created}">등록일</span>
+                                <span th:text="${#temporals.format(book.createdAt, 'yyyy.MM.dd')}">2026.12.04</span>
+                            </p>
+                        </div>
+                    </a>
+                    <!-- 독서 버튼 -->
+                    <div class="library-reading-action">
+                        <!-- 읽기 전: 독서 시작 -->
+                        <form th:if="${book.readingStatus == 'NOT_STARTED'}" th:action="@{/reading/start}" method="post">
+                            <input type="hidden" name="editionId" th:value="${book.editionId}">
+                            <button type="submit" class="library-reading-btn reading-start-btn" th:text="#{library.action.start}">독서 시작</button>
+                        </form>
+                        <!-- 읽는 중: 독서 기록 보기 -->
+                        <a th:if="${book.readingStatus == 'READING'}" th:href="@{/reading/{readingId}(readingId=${book.readingId})}"
+                           class="library-reading-btn reading-continue-btn" th:text="#{library.action.view}">독서 기록 보기</a>
+                        <!-- 완독 또는 중단: 다시 읽기 -->
+                        <form th:if="${book.readingStatus == 'COMPLETED' or book.readingStatus == 'STOPPED'}" th:action="@{/reading/start}" method="post">
+                            <input type="hidden" name="editionId" th:value="${book.editionId}">
+                            <button type="submit" class="library-reading-btn reading-again-btn" th:text="#{library.action.again}">다시 읽기</button>
+                        </form>
+                    </div>
+                    <!-- 도서 삭제 -->
+                    <form th:action="@{/library/delete}" method="post" class="library-delete-form"
+                          onsubmit="return confirm(this.dataset.confirm)" th:attr="data-confirm=#{library.delete.confirm}">
+                        <input type="hidden" name="libraryId" th:value="${book.libraryId}">
+                        <button type="submit" class="library-delete-btn" th:text="#{library.delete.button}">삭제</button>
+                    </form>
+                </article>
+            </div>
+        </section>
+        <!-- 검색 결과가 없는 경우 -->
+        <section class="library-no-result" th:if="${#lists.isEmpty(libraryBooks) and ((search.keyword != null and search.keyword != '') or
+                                                      (search.readingStatus != null and search.readingStatus != ''))}">
+            <i class="bi bi-search"></i>
+            <h2 th:text="#{library.search.noResult.title}">검색 결과가 없습니다.</h2>
+            <p th:text="#{library.search.noResult.description}">검색 조건을 변경해 보세요.</p>
+            <a th:href="@{/library}" th:text="#{library.search.reset}">초기화</a>
+        </section>
+        <!-- 등록한 도서가 없는 경우 -->
+        <section class="library-empty" th:if="${#lists.isEmpty(libraryBooks) and (search.keyword == null or search.keyword == '') and
+                                                  (search.readingStatus == null or search.readingStatus == '')}">
+            <div class="library-empty-icon">
+                <i class="bi bi-book"></i>
+            </div>
+            <h2 th:text="#{library.empty.title}">아직 서재에 등록한 책이 없습니다.</h2>
+            <p th:text="#{library.empty.description}">마음에 드는 책을 찾아 나만의 서재를 채워 보세요.</p>
+            <a th:href="@{/books}" class="library-browse-btn" th:text="#{library.empty.button}">도서 둘러보기</a>
+        </section>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

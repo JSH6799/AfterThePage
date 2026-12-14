@@ -1,0 +1,291 @@
+
+/* ===== 최종 감상 작성 페이지 ===== */
+
+.note-form-main {
+    background-color: #F7F6F4;
+    min-height: calc(100vh - 150px);
+    padding: 48px 20px 70px;
+}
+
+.note-form-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* ===== 페이지 제목 ===== */
+
+.note-form-header {
+    margin-bottom: 32px;
+}
+
+.note-form-header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 12px;
+}
+
+.note-form-header p {
+    font-size: 15px;
+    color: #888888;
+    margin: 0;
+}
+
+/* ===== 도서 정보 ===== */
+
+.note-form-book {
+    background-color: #FFFFFF;
+    padding: 24px 28px;
+    border-radius: 8px;
+    margin-bottom: 28px;
+}
+
+.note-form-label {
+    display: block;
+    font-size: 13px;
+    color: #B49A65;
+    margin-bottom: 10px;
+}
+
+.note-form-book h2 {
+    font-size: 21px;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 10px;
+}
+
+.note-form-book p {
+    font-size: 14px;
+    color: #888888;
+    margin: 0;
+}
+
+/* ===== 오류 메시지 ===== */
+
+.note-form-error {
+    background-color: #F8EDEC;
+    border: 1px solid #E8C9C5;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+}
+
+.note-form-error p {
+    font-size: 14px;
+    color: #A65F58;
+    margin: 0;
+}
+
+/* ===== 작성 폼 ===== */
+
+.note-form {
+    background-color: #FFFFFF;
+    padding: 36px;
+    border-radius: 8px;
+}
+
+.note-form-field {
+    margin-bottom: 32px;
+}
+
+.note-form-field > label,
+.note-form-field-title {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    color: #444444;
+    margin-bottom: 14px;
+}
+
+.note-form textarea {
+    width: 100%;
+    min-height: 280px;
+    padding: 18px;
+    border: 1px solid #DDDDDD;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #444444;
+    font-size: 15px;
+    line-height: 1.8;
+    resize: vertical;
+    outline: none;
+}
+
+.note-form textarea:focus {
+    border-color: #B49A65;
+}
+
+.note-form textarea::placeholder {
+    color: #BBBBBB;
+}
+
+/* ===== 공개 범위 ===== */
+
+.note-form-visibility {
+    display: flex;
+    gap: 24px;
+}
+
+.note-form-visibility label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #555555;
+    cursor: pointer;
+}
+
+.note-form-visibility input {
+    accent-color: #B49A65;
+    cursor: pointer;
+}
+
+.note-form-help {
+    font-size: 13px;
+    color: #999999;
+    margin-top: 12px;
+}
+
+/* ===== 버튼 ===== */
+
+.note-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid #EEEEEE;
+}
+
+.note-form-cancel,
+.note-form-submit {
+    display: inline-block;
+    padding: 11px 26px;
+    border-radius: 5px;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.note-form-cancel {
+    border: 1px solid #CCCCCC;
+    background-color: #FFFFFF;
+    color: #666666;
+}
+
+.note-form-cancel:hover {
+    background-color: #F5F5F5;
+    color: #444444;
+}
+
+.note-form-submit {
+    border: 1px solid #B49A65;
+    background-color: #B49A65;
+    color: #FFFFFF;
+}
+
+.note-form-submit:hover {
+    background-color: #9F8553;
+    border-color: #9F8553;
+}
+
+/* ===== 모바일 ===== */
+
+@media (max-width: 600px) {
+
+    .note-form-main {
+        padding: 32px 16px 50px;
+    }
+
+    .note-form-header h1 {
+        font-size: 23px;
+    }
+
+    .note-form-book {
+        padding: 20px;
+    }
+
+    .note-form-book h2 {
+        font-size: 19px;
+    }
+
+    .note-form {
+        padding: 24px 20px;
+    }
+
+    .note-form textarea {
+        min-height: 240px;
+        padding: 14px;
+    }
+
+    .note-form-actions {
+        gap: 8px;
+    }
+
+    .note-form-cancel,
+    .note-form-submit {
+        padding: 10px 22px;
+    }
+}
+
+/* ===== 문장 및 장면 입력 추가 스타일 ===== */
+
+.note-form input[type="number"],
+.note-form input[type="file"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #DDDDDD;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #444444;
+    font-size: 14px;
+}
+
+.note-form input[type="number"]:focus,
+.note-form input[type="file"]:focus {
+    outline: none;
+    border-color: #B49A65;
+}
+
+.note-form-existing-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.note-form-existing-image {
+    width: 160px;
+    text-align: center;
+}
+
+.note-form-existing-image img {
+    display: block;
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+    background-color: #F7F6F4;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.note-form-existing-image label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #A65F58;
+    cursor: pointer;
+}
+
+.note-form-existing-image input {
+    accent-color: #B47C72;
+}
+
+@media (max-width: 600px) {
+    .note-form-existing-image {
+        width: calc(50% - 8px);
+    }
+
+    .note-form-existing-image img {
+        height: 120px;
+    }
+}

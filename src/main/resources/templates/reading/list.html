@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{reading.title}">독서 기록</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <script th:src="@{/js/reading.js}"></script>
+    <link rel="stylesheet" th:href="@{/css/reading.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="reading-main">
+        <div class="container reading-container">
+            <!-- 페이지 제목 -->
+            <div class="reading-header">
+                <div>
+                    <h1 th:text="#{reading.title}">독서 기록</h1>
+                </div>
+                <div class="reading-header-actions">
+                    <!-- 독서 캘린더 이동 -->
+                    <a th:href="@{/reading/calendar}" class="reading-calendar-link">
+                        <i class="bi bi-calendar3"></i>
+                        <span th:text="#{reading.calendar.link}">독서 캘린더</span>
+                    </a>
+                    <!-- 전체 기록 수 -->
+                    <div class="reading-count">
+                        <span th:text="#{reading.count}">전체 독서 기록</span>
+                        <strong th:text="${totalReadingCount}">0</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 독서 기록이 있는 경우 -->
+            <div class="reading-list" th:if="${!#lists.isEmpty(readingBooks)}">
+                <!-- 도서별 독서 기록 -->
+                <div class="reading-card" th:each="book : ${readingBooks}">
+                    <!-- 도서 정보 -->
+                    <div class="reading-info">
+                        <div class="reading-book-title">
+                            <a th:href="@{/books/{bookId}(bookId=${book.bookId})}" th:text="${book.title}">도서 제목</a>
+                            <span class="reading-record-count" th:text="${#lists.size(book.sessions)} + '회'">0회</span>
+                        </div>
+                        <!-- 저자 -->
+                        <div class="reading-authors">
+                                <span th:each="author, stat : ${book.authors}">
+                                    <span th:text="${author.authorName}">저자</span>
+                                    <span th:if="${!stat.last}">, </span>
+                                </span>
+                        </div>
+                        <!-- 독서 세션 목록 -->
+                        <div class="reading-session-row" th:each="reading, stat : ${book.sessions}" th:classappend="${stat.index >= 3} ? 'reading-session-hidden' : ''">
+                            <!-- 독서 상태 -->
+                            <span class="reading-session-status">
+                                <span th:if="${reading.status == 'READING'}" class="status-reading" th:text="#{reading.status.reading}">읽는 중</span>
+                                <span th:if="${reading.status == 'COMPLETED'}" class="status-completed" th:text="#{reading.status.completed}">완독</span>
+                                <span th:if="${reading.status == 'STOPPED'}" class="status-stopped" th:text="#{reading.status.stopped}">중단</span>
+                            </span>
+                            <!-- 독서 기간 -->
+                            <span class="reading-session-date">
+                                <span th:text="${#temporals.format(reading.startedAt, 'yyyy.MM.dd')}">시작일</span>
+                                <span> ~ </span>
+                                <span th:if="${reading.endedAt != null}" th:text="${#temporals.format(reading.endedAt, 'yyyy.MM.dd')}">종료일</span>
+                                <span th:if="${reading.endedAt == null}" th:text="#{reading.date.in.progress}">진행 중</span>
+                            </span>
+                            <!-- 읽는 중인 세션에만 상태 변경 버튼 표시 -->
+                            <div class="reading-session-actions" th:if="${reading.status == 'READING'}">
+                                <!-- 완독 -->
+                                <form th:action="@{/reading/{readingId}/complete(readingId=${reading.readingId})}" method="post">
+                                    <button type="submit"
+                                            class="reading-complete-btn"
+                                            th:text="#{reading.status.completed}"
+                                            th:attr="onclick=|return confirm('#{reading.confirm.complete}')|">
+                                        완독
+                                    </button>
+                                </form>
+
+                                <!-- 중단 -->
+                                <form th:action="@{/reading/{readingId}/stop(readingId=${reading.readingId})}"
+                                      method="post">
+                                    <button type="submit" class="reading-stop-btn" th:text="#{reading.status.stopped}"
+                                            th:attr="onclick=|return confirm('#{reading.confirm.stop}')|">
+                                        중단
+                                    </button>
+                                </form>
+                            </div>
+                            <!-- 독서 기록 상세 -->
+                            <a th:href="@{/reading/{readingId}(readingId=${reading.readingId})}" class="reading-detail-link" th:text="#{reading.action.detail}">
+                                상세 보기
+                            </a>
+                        </div>
+                        <!-- 나머지 기록 펼치기 -->
+                        <button type="button" class="reading-more-btn" aria-expanded="false"
+                                th:if="${#lists.size(book.sessions) gt 3}" th:attr="data-book-id=${book.bookId}" onclick="toggleReadingSessions(this)">
+                            더보기
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- 독서 기록이 없는 경우 -->
+            <div class="reading-empty" th:if="${#lists.isEmpty(readingBooks)}">
+                <p th:text="#{reading.empty}">아직 시작한 독서가 없습니다.</p>
+                <a th:href="@{/library}" class="reading-library-btn" th:text="#{reading.action.library}">내 서재로 이동</a>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

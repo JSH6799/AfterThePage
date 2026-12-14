@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/signup.css}">
+    <script th:src="@{/js/signup.js}" defer></script>
+    <title th:text="#{signup.title}">회원가입 | After the Page</title>
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+    <main class="signup-main">
+        <section class="signup-section">
+            <div class="signup-container">
+                <div class="signup-header">
+                    <h1 th:text="#{signup.heading}">회원가입</h1>
+                    <p th:text="#{signup.description}">나만의 독서 여정을 시작해 보세요.</p>
+                </div>
+                <!-- 프로필 이미지 -->
+                <div class="signup-profile">
+                    <div class="profile-preview">
+                        <img th:src="@{/images/profiles/default_profile.png}"
+                             alt="기본 프로필 이미지" id="profilePreview">
+                    </div>
+                    <button type="button" class="btn btn-outline-primary"
+                            data-bs-toggle="modal" data-bs-target="#profileModal"
+                            th:text="#{signup.profile.change}">프로필 변경</button>
+                </div>
+
+                <!-- 프로필 이미지 선택 모달 -->
+                <div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="profileModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <!-- 모달 제목 -->
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="profileModalLabel" th:text="#{signup.profile.modal.title}">
+                                    프로필 이미지 선택
+                                </h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <!-- 모달 본문 -->
+                            <div class="modal-body">
+                                <div class="profile-image-list">
+                                    <label class="profile-option">
+                                        <input type="radio" name="profileImage" value="default_profile.png" checked>
+                                        <img th:src="@{/images/profiles/default_profile.png}" alt="기본 프로필 이미지">
+                                    </label>
+                                    <label class="profile-option">
+                                        <input type="radio" name="profileImage" value="profile_01.png">
+                                        <img th:src="@{/images/profiles/profile_01.png}" alt="프로필 이미지 1">
+                                    </label>
+                                    <label class="profile-option">
+                                        <input type="radio" name="profileImage" value="profile_02.png">
+                                        <img th:src="@{/images/profiles/profile_02.png}" alt="프로필 이미지 2">
+                                    </label>
+                                    <label class="profile-option">
+                                        <input type="radio" name="profileImage"
+                                               value="profile_03.png">
+                                        <img th:src="@{/images/profiles/profile_03.png}"
+                                             alt="프로필 이미지 3">
+                                    </label>
+                                    <label class="profile-option">
+                                        <input type="radio" name="profileImage" value="profile_04.png">
+                                        <img th:src="@{/images/profiles/profile_04.png}" alt="프로필 이미지 4">
+                                    </label>
+                                    <label class="profile-option">
+                                        <input type="radio" name="profileImage" value="profile_05.png">
+                                        <img th:src="@{/images/profiles/profile_05.png}" alt="프로필 이미지 5">
+                                    </label>
+                                    <label class="profile-option">
+                                        <input type="radio" name="profileImage" value="profile_06.png">
+                                        <img th:src="@{/images/profiles/profile_06.png}" alt="프로필 이미지 6">
+                                    </label>
+                                    <label class="profile-option">
+                                        <input type="radio" name="profileImage" value="profile_07.png">
+                                        <img th:src="@{/images/profiles/profile_07.png}" alt="프로필 이미지 7">
+                                    </label>
+                                    <label class="profile-option">
+                                        <input type="radio" name="profileImage" value="profile_08.png">
+                                        <img th:src="@{/images/profiles/profile_08.png}" alt="프로필 이미지 8">
+                                    </label>
+                                    <label class="profile-option">
+                                        <input type="radio" name="profileImage" value="profile_09.png">
+                                        <img th:src="@{/images/profiles/profile_09.png}" alt="프로필 이미지 9">
+                                    </label>
+                                    <label class="profile-option">
+                                        <input type="radio" name="profileImage" value="profile_10.png">
+                                        <img th:src="@{/images/profiles/profile_10.png}" alt="프로필 이미지 10">
+                                    </label>
+                                    <label class="profile-option">
+                                        <input type="radio" name="profileImage" value="profile_11.png">
+                                        <img th:src="@{/images/profiles/profile_11.png}" alt="프로필 이미지 11">
+                                    </label>
+                                </div>
+                            </div>
+                            <!-- 모달 하단 -->
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" th:text="#{common.cancel}">
+                                    취소
+                                </button>
+
+                                <button type="button" class="btn btn-primary" id="profileSelectBtn" th:text="#{common.select}">
+                                    선택 완료
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <form th:action="@{/members/signup}" method="post" id="signupForm">
+                    <input type="hidden" name="profileImage" id="profileImage" value="default_profile.png">
+                    <!-- 아이디 -->
+                    <div class="mb-3 signup-form-row">
+                        <label for="userId" th:text="#{signup.userId}">아이디</label>
+                        <div class="signup-input-area">
+                            <input type="text" id="userId" name="userId" required maxlength="50">
+                            <button type="button" id="userIdCheckBtn" th:attr="data-check-url=@{/members/check-user-id}"
+                                    th:text="#{signup.userId.check}">중복 확인</button>
+                        </div>
+                        <div id="userIdMessage" class="signup-message"></div>
+                    </div>
+
+                    <!-- 비밀번호 -->
+                    <div class="mb-3 signup-form-row">
+                        <label for="password" th:text="#{signup.password}">비밀번호</label>
+                        <div class="signup-input-area">
+                            <input type="password" id="password" name="password" required maxlength="255">
+                        </div>
+                    </div>
+
+                    <!-- 비밀번호 확인 -->
+                    <div class="mb-3 signup-form-row">
+                        <label for="passwordConfirm" th:text="#{signup.password.confirm}">비밀번호 확인</label>
+                        <div class="signup-input-area">
+                            <input type="password" id="passwordConfirm" required>
+                        </div>
+                        <div id="passwordMessage" class="signup-message"></div>
+                    </div>
+
+                    <!-- 닉네임 -->
+                    <div class="mb-3 signup-form-row">
+                        <label for="nickname" th:text="#{signup.nickname}">닉네임</label>
+                        <div class="signup-input-area">
+                            <input type="text" id="nickname" name="nickname" required maxlength="50">
+                            <button type="button" id="nicknameCheckBtn" th:attr="data-check-url=@{/members/check-nickname}"
+                                    th:text="#{signup.nickname.check}">중복 확인</button>
+                        </div>
+                        <div id="nicknameMessage" class="signup-message"></div>
+                    </div>
+
+                    <!-- 이메일 -->
+                    <div class="mb-3 signup-form-row">
+                        <label for="email" th:text="#{signup.email}">이메일</label>
+                        <div class="signup-input-area">
+                            <input type="email" id="email" name="email" required maxlength="255">
+                        </div>
+                    </div>
+
+                    <!-- 회원가입 버튼 -->
+                    <button type="submit" th:text="#{signup.submit}">회원가입</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

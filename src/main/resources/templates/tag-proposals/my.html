@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{tag.proposal.title}">태그 제안</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/tag-proposal.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+
+    <main class="tag-proposal-container">
+
+        <!-- 페이지 제목 -->
+        <div class="tag-proposal-heading">
+            <h2 th:text="#{tag.proposal.title}">태그 제안</h2>
+            <p th:text="#{tag.proposal.subtitle}">
+                도서 분류에 필요한 태그를 제안할 수 있습니다.
+            </p>
+        </div>
+
+        <!-- 처리 결과 메시지 -->
+        <div th:if="${successMessage != null}" class="alert alert-success" th:text="#{${successMessage}}"></div>
+        <div th:if="${errorMessage != null}" class="alert alert-danger" th:text="${errorMessage}"></div>
+
+        <!-- 태그 제안 폼 -->
+        <section class="tag-proposal-form-section">
+            <h3 th:text="#{tag.proposal.form.title}">새 태그 제안</h3>
+            <form th:action="@{/tag-proposals}" method="post">
+                <div class="mb-3">
+                    <label for="tagName" class="form-label" th:text="#{tag.proposal.form.name}">태그명</label>
+                    <input type="text" id="tagName" name="tagName" class="form-control" maxlength="50" required
+                           th:placeholder="#{tag.proposal.form.namePlaceholder}">
+                </div>
+                <div class="mb-3">
+                    <label for="category" class="form-label" th:text="#{tag.proposal.form.category}">카테고리</label>
+                    <input type="text" id="category" name="category" class="form-control" maxlength="30" required
+                           th:placeholder="#{tag.proposal.form.categoryPlaceholder}">
+                </div>
+                <div class="tag-proposal-form-info" th:text="#{tag.proposal.form.info}">
+                    제안한 태그는 관리자 검토 후 사용할 수 있습니다.
+                </div>
+
+                <div class="tag-proposal-form-actions">
+                    <button type="submit" class="btn btn-primary" th:text="#{tag.proposal.submit}">
+                        태그 제안하기
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 내가 제안한 태그 목록 -->
+        <section class="tag-proposal-list-section" id="proposalHistory">
+            <div class="tag-proposal-list-heading">
+                <h3 th:text="#{tag.proposal.myList}">내 태그 제안 내역</h3>
+                <span>
+                    <strong th:text="${#lists.size(proposals)}">0</strong>
+                    <span th:text="#{tag.proposal.count}">건</span>
+                </span>
+            </div>
+
+            <!-- 제안 내역이 없는 경우 -->
+            <div class="tag-proposal-empty" th:if="${#lists.isEmpty(proposals)}">
+                <p th:text="#{tag.proposal.empty}">제안한 태그가 없습니다.</p>
+            </div>
+
+            <!-- 제안 내역 -->
+            <div class="tag-proposal-list" th:unless="${#lists.isEmpty(proposals)}">
+                <article class="tag-proposal-item" th:each="proposal : ${proposals}">
+                    <div class="tag-proposal-item-main">
+                        <div>
+                            <strong class="tag-proposal-name" th:text="${proposal.tagName}">태그명</strong>
+                            <span class="tag-proposal-category" th:text="${proposal.category}">카테고리</span>
+                        </div>
+
+                        <span class="tag-proposal-status"
+                              th:classappend="${proposal.proposalStatus == 'PENDING'} ? ' pending'
+                                      : (${proposal.proposalStatus == 'APPROVED'} ? ' approved' : ' rejected')"
+                              th:text="${proposal.proposalStatus == 'PENDING'} ? #{tag.proposal.status.pending}
+                                      : (${proposal.proposalStatus == 'APPROVED'} ? #{tag.proposal.status.approved}
+                                      : #{tag.proposal.status.rejected})">
+                                검토 중
+                        </span>
+                    </div>
+
+                    <div class="tag-proposal-date">
+                        <span th:text="#{tag.proposal.createdAt}">제안일</span>
+                        <span th:text="${#temporals.format(proposal.createdAt, 'yyyy-MM-dd')}">2026-12-11</span>
+                    </div>
+
+                    <div class="tag-proposal-reject" th:if="${proposal.proposalStatus == 'REJECTED'}">
+                        <strong th:text="#{tag.proposal.rejectReason}">반려 사유</strong>
+                        <p th:text="${proposal.rejectReason != null and !proposal.rejectReason.isBlank() ? proposal.rejectReason : '-'}">
+                            반려 사유
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>

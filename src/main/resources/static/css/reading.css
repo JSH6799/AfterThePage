@@ -1,0 +1,389 @@
+/* ===== 독서 기록 페이지 ===== */
+
+.reading-main {
+    background-color: #F7F6F4;
+    min-height: calc(100vh - 150px);
+    padding: 48px 0 65px;
+}
+
+/* 콘텐츠 너비 */
+
+.reading-container {
+    width: 100%;
+    max-width: 1080px !important;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ===== 페이지 제목 ===== */
+
+.reading-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.reading-header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #3F4146;
+    margin-bottom: 8px;
+}
+
+/* 전체 기록 수 */
+
+.reading-count {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+.reading-count span {
+    font-size: 13px;
+    color: #737B89;
+}
+
+.reading-count strong {
+    font-size: 26px;
+    font-weight: 600;
+    color: #B49A65;
+}
+
+/* ===== 도서별 독서 기록 목록 ===== */
+
+.reading-list {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.reading-card {
+    padding: 22px 24px;
+    border-bottom: 1px solid #E8E3DE;
+}
+
+.reading-card:last-child {
+    border-bottom: none;
+}
+
+.reading-info {
+    width: 100%;
+}
+
+/* ===== 도서 제목과 기록 횟수 ===== */
+
+.reading-book-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.reading-book-title a {
+    color: #454545;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.reading-book-title a:hover {
+    color: #B49A65;
+}
+
+.reading-record-count {
+    color: #999999;
+    font-size: 12px;
+}
+
+/* ===== 저자 ===== */
+
+.reading-authors {
+    margin-top: 5px;
+    color: #777777;
+    font-size: 12px;
+}
+
+/* ===== 독서 세션 목록 ===== */
+
+.reading-session-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 16px;
+}
+
+.reading-session-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 40px;
+    padding: 7px 12px;
+    background-color: #FAF9F7;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* ===== 독서 상태 ===== */
+
+.reading-session-status {
+    min-width: 48px;
+}
+
+/* 읽는 중 */
+
+.status-reading {
+    display: inline-block;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background-color: #F5F0E5;
+    color: #A58A56;
+    font-size: 11px;
+}
+
+/* 완독 */
+
+.status-completed {
+    display: inline-block;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background-color: #EAF2EA;
+    color: #648467;
+    font-size: 11px;
+}
+
+/* 중단 */
+
+.status-stopped {
+    display: inline-block;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background-color: #F5EAE8;
+    color: #B47C72;
+    font-size: 11px;
+}
+
+/* ===== 독서 기간 ===== */
+
+.reading-session-date {
+    color: #737B89;
+    font-size: 12px;
+}
+
+/* ===== 독서 기록 상세 ===== */
+
+.reading-detail-link {
+    margin-left: auto;
+    color: #9F8553;
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.reading-detail-link:hover {
+    color: #B47C72;
+    text-decoration: underline;
+}
+
+/* ===== 4번째 기록부터 숨기기 ===== */
+
+.reading-session-hidden {
+    display: none;
+}
+
+/* ===== 나머지 기록 펼치기 ===== */
+
+.reading-more-btn {
+    display: block;
+    margin-top: 8px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #999999;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.reading-more-btn:hover {
+    color: #B49A65;
+}
+
+/* ===== 독서 기록이 없는 경우 ===== */
+
+.reading-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 350px;
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.reading-empty p {
+    font-size: 14px;
+    color: #777777;
+    margin-bottom: 22px;
+}
+
+.reading-library-btn {
+    display: inline-block;
+    padding: 10px 22px;
+    background-color: #B49A65;
+    border-radius: 8px;
+    color: #FFFFFF;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.reading-library-btn:hover {
+    background-color: #A58A56;
+    color: #FFFFFF;
+}
+
+/* ===== 모바일 ===== */
+
+@media (max-width: 575px) {
+
+    .reading-main {
+        padding: 35px 0 50px;
+    }
+
+    .reading-header {
+        margin-bottom: 24px;
+    }
+
+    .reading-header h1 {
+        font-size: 23px;
+    }
+
+    .reading-count strong {
+        font-size: 23px;
+    }
+
+    .reading-card {
+        padding: 18px 14px;
+    }
+
+    .reading-session-row {
+        flex-wrap: wrap;
+        gap: 7px 10px;
+        padding: 9px;
+    }
+
+    .reading-session-date {
+        font-size: 11px;
+    }
+
+    .reading-detail-link {
+        margin-left: auto;
+    }
+}
+
+/* 독서 기록 더 보기 / 접기 버튼 */
+.reading-more-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #B49A65;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.reading-more-btn:hover {
+    background-color: #F8F5EF;
+    color: #967B48;
+}
+
+.reading-more-btn.expanded {
+    margin-top: 12px;
+}
+/* ===== 독서 세션 상태 변경 버튼 ===== */
+
+.reading-session-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.reading-session-actions form {
+    margin: 0;
+}
+
+.reading-session-actions button {
+    padding: 5px 10px;
+    border: 1px solid #DDDDDD;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.reading-complete-btn {
+    color: #A58A57;
+}
+
+.reading-complete-btn:hover {
+    border-color: #B49A65;
+    background-color: #F8F1EF;
+}
+
+.reading-stop-btn {
+    color: #B47C72;
+}
+
+.reading-stop-btn:hover {
+    border-color: #B47C72;
+    background-color: #FBF5F4;
+}
+
+/* ===== 독서 캘린더 이동 버튼 ===== */
+
+.reading-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.reading-calendar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border: 1px solid #B49A65;
+    border-radius: 7px;
+    color: #A58A56;
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.reading-calendar-link:hover {
+    background-color: #B49A65;
+    color: #FFFFFF;
+}
+
+/* 모바일 */
+@media (max-width: 575px) {
+
+    .reading-header-actions {
+        gap: 10px;
+    }
+
+    .reading-calendar-link {
+        gap: 5px;
+        padding: 7px 9px;
+        font-size: 11px;
+    }
+
+}

@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/mypage.css}">
+    <script th:src="@{/js/mypage.js}" defer></script>
+    <title th:text="#{mypage.title}">마이페이지 | After the Page</title>
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="mypage-main">
+        <div class="container">
+            <section class="mypage-header">
+                <h1>My Page</h1>
+                <p th:text="#{mypage.description}">나의 계정과 독서 활동을 관리하는 공간</p>
+            </section>
+
+            <!-- 프로필 -->
+            <section class="mypage-profile">
+                <div class="profile-info">
+                    <img th:src="@{'/images/profiles/' + ${member.profileImage}}" alt="프로필 이미지" th:alt="#{mypage.profile.image}">
+                    <div class="profile-details">
+                        <h2 th:text="${member.nickname}">회원 닉네임</h2>
+                        <p>
+                            <span th:text="${member.userId}">아이디 </span>
+                            ·
+                            <span th:text="${#temporals.format(member.createdAt,'yyyy.MM.dd')}"> 가입일</span>
+                        </p>
+                    </div>
+                </div>
+                <button type="button" class="profile-edit-btn"
+                        data-bs-toggle="modal" data-bs-target="#passwordCheckModal" th:text="#{mypage.profile.edit}">프로필 수정</button>
+            </section>
+
+            <!-- 내 태그 제안 -->
+            <section class="mypage-tag-proposal">
+                <div class="mypage-tag-proposal-info">
+                    <h2 th:text="#{mypage.tagProposal.title}">내 태그 제안</h2>
+                    <p th:text="#{mypage.tagProposal.description}">
+                        내가 제안한 태그의 처리 상태와 반려 사유를 확인할 수 있습니다.
+                    </p>
+                </div>
+
+                <a th:href="@{/tag-proposals#proposalHistory}" class="mypage-tag-proposal-link">
+                    <span th:text="#{mypage.tagProposal.link}">제안 내역 확인</span>
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </section>
+
+            <!-- 나의 활동 관리 -->
+            <section class="mypage-management">
+                <div class="section-header">
+                    <h2 th:text="#{mypage.management.title}">나의 활동 관리</h2>
+                    <p th:text="#{mypage.management.description}">
+                        도서 신청과 문의 내역을 확인할 수 있습니다.
+                    </p>
+                </div>
+
+                <div class="mypage-management-list">
+                    <!-- 도서 신청 내역 -->
+                    <a th:href="@{/book-requests/my}" class="mypage-management-card">
+                        <div class="mypage-management-icon">
+                            <i class="bi bi-book-half"></i>
+                        </div>
+                        <div class="mypage-management-info">
+                            <h3 th:text="#{mypage.management.bookRequest}">
+                                도서 신청 내역
+                            </h3>
+                            <p th:text="#{mypage.management.bookRequest.description}">
+                                신청한 도서와 처리 상태를 확인할 수 있습니다.
+                            </p>
+                        </div>
+                        <i class="bi bi-chevron-right mypage-management-arrow"></i>
+                    </a>
+
+                    <!-- 문의 내역 -->
+                    <a th:href="@{/inquiries/my}" class="mypage-management-card">
+                        <div class="mypage-management-icon">
+                            <i class="bi bi-chat-left-text"></i>
+                        </div>
+                        <div class="mypage-management-info">
+                            <h3 th:text="#{mypage.management.inquiry}">
+                                문의 내역
+                            </h3>
+                            <p th:text="#{mypage.management.inquiry.description}">
+                                작성한 문의와 관리자 답변을 확인할 수 있습니다.
+                            </p>
+                        </div>
+                        <i class="bi bi-chevron-right mypage-management-arrow"></i>
+                    </a>
+                </div>
+            </section>
+
+            <!-- 독서 활동 요약 -->
+            <section class="mypage-activity">
+                <div class="section-header">
+                    <h2 th:text="#{mypage.activity.title}">독서 활동 요약</h2>
+                    <p th:text="#{mypage.activity.description}">지금까지의 나의 독서 활동을 확인해 보세요.</p>
+                </div>
+                <div class="activity-list">
+                    <!-- 읽은 책 -->
+                    <div class="activity-card">
+                        <div class="activity-icon">
+                            <i class="bi bi-book"></i>
+                        </div>
+                        <h3 th:text="#{mypage.activity.readBooks}">읽은 책</h3>
+                        <p class="activity-count">
+                            <span th:text="${stats.readBookCount}">0</span>
+                            <span>권</span>
+                        </p>
+                    </div>
+                    <!-- 독서 기록 -->
+                    <div class="activity-card">
+                        <div class="activity-icon">
+                            <i class="bi bi-journal-text"></i>
+                        </div>
+                        <h3 th:text="#{mypage.activity.records}">독서 기록</h3>
+                        <p class="activity-count">
+                            <span th:text="${stats.readingRecordCount}">0</span>
+                            <span>개</span>
+                        </p>
+                    </div>
+                    <!-- 내 서재 -->
+                    <div class="activity-card">
+                        <div class="activity-icon">
+                            <i class="bi bi-collection"></i>
+                        </div>
+                        <h3 th:text="#{mypage.activity.library}">내 서재</h3>
+                        <p class="activity-count">
+                            <span th:text="${stats.libraryBookCount}">0</span>
+                            <span>권</span>
+                        </p>
+                    </div>
+                    <!-- 공개 독서 기록 -->
+                    <div class="activity-card">
+                        <div class="activity-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <h3 th:text="#{mypage.activity.publicRecords}">공개 독서 기록</h3>
+                        <p class="activity-count">
+                            <span th:text="${stats.publicRecordCount}">0</span>
+                            <span>개</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+            <!-- 독서 목표 -->
+            <section class="mypage-goal">
+                <div class="section-header">
+                    <div class="goal-title-row">
+                        <h2 th:text="#{mypage.goal.title}">독서 목표</h2>
+                        <!-- 목표 저장 결과 메시지 -->
+                        <div class="goal-message-area" id="goalMessageArea"
+                             th:data-success-message="#{mypage.goal.saved}" th:data-error-message="#{mypage.goal.error}">
+                            <p class="goal-success" id="goalSuccess" hidden>독서 목표가 저장되었습니다.</p>
+                        </div>
+                    </div>
+                    <p th:text="#{mypage.goal.description}">나만의 독서 목표를 설정하고 달성 현황을 확인해 보세요.</p>
+                </div>
+                <div class="goal-list">
+                    <!-- 연간 독서 목표 -->
+                    <div class="goal-card">
+                        <div class="goal-info">
+                            <h3 th:text="#{mypage.goal.yearly}">연간 목표</h3>
+                            <p>
+                                <span class="goal-current" id="yearlyCurrent" th:text="${goalStats.yearlyCompletedCount}">0</span>
+                                /
+                                <span class="goal-total" id="yearlyTotal" th:text="${yearlyGoal != null ? yearlyGoal.targetCount : 0}">0</span>
+                                <span th:text="#{mypage.goal.unit}">권</span>
+                            </p>
+                        </div>
+                        <div class="goal-progress">
+                            <div class="goal-progress-bar" id="yearlyProgress"
+                                 th:style="${yearlyGoal != null ? 'width: '
+                                 + T(java.lang.Math).min(100.0, goalStats.yearlyCompletedCount * 100.0 / yearlyGoal.targetCount)
+                                 + '%' : 'width: 0%'}"></div>
+                        </div>
+                        <p class="goal-percentage" id="yearlyPercentage"
+                        th:text="${yearlyGoal != null ? T(java.lang.Math)
+                                   .round(goalStats.yearlyCompletedCount * 100.0 / yearlyGoal.targetCount) + '%' : '0%'}">0%</p>
+                    </div>
+                    <!-- 월간 독서 목표 -->
+                    <div class="goal-card">
+                        <div class="goal-info">
+                            <h3 th:text="#{mypage.goal.monthly}">월간 목표</h3>
+                            <p>
+                                <span class="goal-current" id="monthlyCurrent" th:text="${goalStats.monthlyCompletedCount}">0</span>
+                                /
+                                <span class="goal-total" id="monthlyTotal" th:text="${monthlyGoal != null ? monthlyGoal.targetCount : 0}">0</span>
+                                <span th:text="#{mypage.goal.unit}">권</span>
+                            </p>
+                        </div>
+                        <div class="goal-progress">
+                            <div class="goal-progress-bar" id="monthlyProgress"
+                                 th:style="${monthlyGoal != null ? 'width: ' + T(java.lang.Math)
+                                            .min(100.0, goalStats.monthlyCompletedCount * 100.0 / monthlyGoal.targetCount)
+                                            + '%' : 'width: 0%'}"></div>
+                        </div>
+                        <p class="goal-percentage" id="monthlyPercentage"
+                            th:text="${monthlyGoal != null ? T(java.lang.Math).round(goalStats.monthlyCompletedCount * 100.0 /
+                                       monthlyGoal.targetCount) + '%' : '0%'}">0%</p>
+                    </div>
+                </div>
+                <button type="button" class="goal-edit-btn" data-bs-toggle="modal" data-bs-target="#goalModal" th:text="#{mypage.goal.edit}">
+                    목표 설정 및 수정
+                </button>
+            </section>
+
+            <!-- 독서 목표 설정 모달 -->
+            <div class="modal fade" id="goalModal" tabindex="-1" aria-labelledby="goalModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="goalModalLabel" th:text="#{mypage.goal.edit}">목표 설정 및 수정</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form id="goalForm" th:action="@{/members/mypage/goals}" method="post" novalidate>
+                            <div class="modal-body">
+                                <!-- 목표 입력 오류 메시지 -->
+                                <div class="goal-modal-error" id="goalModalError" hidden
+                                     th:text="#{mypage.goal.error}">
+                                    목표 권수를 올바르게 입력해 주세요.
+                                </div>
+                                <!-- 연간 목표 -->
+                                <div class="mb-4">
+                                    <label for="yearlyTarget" class="form-label" th:text="#{mypage.goal.yearly}">연간 목표</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="yearlyTarget" name="yearlyTarget"
+                                                min="1" max="1000" required th:value="${yearlyGoal != null ? yearlyGoal.targetCount : ''}">
+                                        <span class="input-group-text" th:text="#{mypage.goal.unit}">권</span>
+                                    </div>
+                                </div>
+                                <!-- 월간 목표 -->
+                                <div>
+                                    <label for="monthlyTarget" class="form-label" th:text="#{mypage.goal.monthly}">월간 목표</label>
+                                    <div class="input-group">
+                                        <input type="number" class="form-control" id="monthlyTarget" name="monthlyTarget"
+                                               min="1" max="100" required th:value="${monthlyGoal != null ? monthlyGoal.targetCount : ''}">
+                                        <span class="input-group-text" th:text="#{mypage.goal.unit}">권</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" th:text="#{common.cancel}">취소</button>
+                                <button type="submit" class="btn btn-primary" th:text="#{common.save}">저장</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 받은 반응 관리 -->
+            <section class="mypage-reactions">
+                <div class="section-header">
+                    <h2 th:text="#{mypage.reactions.title}">받은 반응</h2>
+                    <p th:text="#{mypage.reactions.description}">내 독서 기록에 다른 회원들이 남긴 반응을 확인해 보세요.</p>
+                </div>
+                <div class="reaction-list">
+                    <!-- 하트 -->
+                    <div class="reaction-card">
+                        <span class="reaction-emoji">❤️</span>
+                        <span class="reaction-count" th:text="${stats.heartReactionCount}">0</span>
+                    </div>
+                    <!-- 행복 -->
+                    <div class="reaction-card">
+                        <span class="reaction-emoji">🥰</span>
+                        <span class="reaction-count" th:text="${stats.happyReactionCount}">0</span>
+                    </div>
+                    <!-- 책 -->
+                    <div class="reaction-card">
+                        <span class="reaction-emoji">📖</span>
+                        <span class="reaction-count" th:text="${stats.bookReactionCount}">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 회원 탈퇴 -->
+            <section class="mypage-withdraw">
+                <div class="mypage-withdraw-info">
+                    <h2 th:text="#{member.withdraw.title}">회원 탈퇴</h2>
+                    <p th:text="#{member.withdraw.description}">
+                        회원 탈퇴를 진행하면 계정을 더 이상 사용할 수 없습니다.
+                    </p>
+                </div>
+                <button type="button" class="mypage-withdraw-btn" data-bs-toggle="modal" data-bs-target="#withdrawModal"
+                        th:text="#{member.withdraw.button}">
+                    회원 탈퇴
+                </button>
+            </section>
+
+        </div>
+        <!-- 비밀번호 확인 모달 -->
+        <div class="modal fade" id="passwordCheckModal" tabindex="-1" aria-labelledby="passwordCheckModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <!-- 모달 제목 -->
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="passwordCheckModalLabel" th:text="#{mypage.password.check.title}">비밀번호 확인</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <!-- 비밀번호 입력 -->
+                    <form id="passwordCheckForm" novalidate>
+                        <div class="modal-body">
+                            <p th:text="#{mypage.password.check.description}">회원 정보 보호를 위해 현재 비밀번호를 입력해 주세요.</p>
+                            <div class="mb-3">
+                                <label for="currentPassword" class="form-label" th:text="#{mypage.password.current}">현재 비밀번호</label>
+                                <input type="password" class="form-control" id="currentPassword" name="currentPassword" autocomplete="current-password" required>
+                            </div>
+                            <!-- 비밀번호 확인 결과 메시지 -->
+                            <div class="password-check-message" id="passwordCheckMessage"
+                                 th:data-success-message="#{mypage.password.check.success}"
+                                 th:data-error-message="#{mypage.password.check.error}"
+                                 th:data-empty-message="#{mypage.password.check.empty}"
+                                 th:data-server-error-message="#{mypage.password.check.server.error}" hidden>
+                            </div>
+                        </div>
+                        <!-- 버튼 -->
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" th:text="#{common.cancel}"></button>
+                            <button type="submit" class="btn btn-primary" th:text="#{common.confirm}">확인</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- 프로필 수정 모달 -->
+        <div class="modal fade" id="profileEditModal" tabindex="-1" aria-labelledby="profileEditModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="profileEditModalLabel" th:text="#{mypage.profile.edit.title}">프로필 수정</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form id="profileEditForm" th:action="@{/members/mypage/profile}" method="post">
+                    <div class="modal-body">
+                        <!-- 프로필 이미지 -->
+                        <div class="profile-edit-image">
+                            <img th:src="@{/images/profiles/{image}(image=${member.profileImage})}" id="editProfilePreview" alt="프로필 이미지 미리보기">
+                            <button type="button" id="editProfileSelectBtn" class="btn btn-outline-secondary" th:text="#{mypage.profile.image.change}">이미지 변경</button>
+                            <input type="hidden" id="editProfileImage" name="profileImage" th:value="${member.profileImage}">
+                        </div>
+                        <!-- 아이디 -->
+                        <div class="profile-edit-field">
+                            <label class="form-label" th:text="#{signup.userId}">아이디</label>
+                            <div class="profile-edit-control">
+                                <span th:text="${member.userId}">test01</span>
+                            </div>
+                        </div>
+                        <!-- 비밀번호 변경 -->
+                        <div class="profile-edit-field">
+                            <label for="newPassword" class="form-label" th:text="#{mypage.password.new}">새 비밀번호</label>
+                            <div class="profile-edit-control">
+                                <input type="password" class="form-control" id="newPassword" name="newPassword" autocomplete="new-password">
+                            </div>
+                        </div>
+                        <!-- 비밀번호 확인 -->
+                        <div class="profile-edit-field">
+                            <label for="passwordConfirm" class="form-label" th:text="#{signup.password.confirm}">비밀번호 확인</label>
+                            <div class="profile-edit-control">
+                                <input type="password" class="form-control" id="passwordConfirm" name="passwordConfirm" autocomplete="new-password">
+                                <div id="passwordChangeMessage" class="profile-edit-message"
+                                     th:attr="data-empty-message=#{mypage.password.empty}, data-error-message=#{mypage.password.mismatch}, data-success-message=#{mypage.password.match}"
+                                     hidden></div>
+                            </div>
+                        </div>
+                        <!-- 닉네임 -->
+                        <div class="profile-edit-field">
+                            <label for="editNickname" class="form-label" th:text="#{signup.nickname}">닉네임</label>
+                            <div class="profile-edit-control">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="editNickname" name="nickname" th:value="${member.nickname}">
+                                    <button type="button" class="btn btn-outline-secondary" id="editNicknameCheckBtn" th:text="#{common.duplicate.check}">중복확인</button>
+                                </div>
+                                <div id="nicknameCheckMessage" class="profile-edit-message"
+                                     th:data-empty-message="#{mypage.profile.nickname.empty}"
+                                     th:data-success-message="#{mypage.profile.nickname.available}"
+                                     th:data-error-message="#{mypage.profile.nickname.duplicate}" hidden></div>
+                            </div>
+                        </div>
+                        <!-- 이메일 -->
+                        <div class="profile-edit-field">
+                            <label for="editEmail" class="form-label" th:text="#{signup.email}">이메일</label>
+                            <div class="profile-edit-control">
+                                <div class="input-group">
+                                    <input type="email" class="form-control" id="editEmail" name="email" th:value="${member.email}">
+                                    <button type="button" class="btn btn-outline-secondary" id="editEmailCheckBtn" th:text="#{common.duplicate.check}">중복확인</button>
+                                </div>
+                                <div id="emailCheckMessage" class="profile-edit-message"
+                                     th:data-empty-message="#{mypage.profile.email.empty}"
+                                     th:data-success-message="#{mypage.profile.email.available}"
+                                     th:data-error-message="#{mypage.profile.email.duplicate}" hidden></div>
+                            </div>
+                        </div>
+                        <!-- 가입일자 -->
+                        <div class="profile-edit-field">
+                            <label class="form-label" th:text="#{mypage.profile.createdAt}">가입일자</label>
+                            <div class="profile-edit-control">
+                                <span th:text="${#temporals.format(member.createdAt, 'yyyy.MM.dd')}">2026.11.30</span>
+                            </div>
+                        </div>
+                    </div>
+                        <!-- 버튼 -->
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" th:text="#{common.cancel}">취소</button>
+                            <button type="submit" class="btn btn-primary" th:text="#{common.save}">저장</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- 프로필 이미지 선택 모달 -->
+        <div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editProfileModalLabel" th:text="#{signup.profile.modal.title}">
+                            프로필 이미지 선택
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="profile-image-list">
+                            <label class="profile-option">
+                                <input type="radio" name="editProfileOption" value="default_profile.png" checked>
+                                <img th:src="@{/images/profiles/default_profile.png}" alt="기본 프로필 이미지">
+                            </label>
+                            <label class="profile-option">
+                                <input type="radio" name="editProfileOption" value="profile_01.png">
+                                <img th:src="@{/images/profiles/profile_01.png}" alt="프로필 이미지 1">
+                            </label>
+                            <label class="profile-option">
+                                <input type="radio" name="editProfileOption" value="profile_02.png">
+                                <img th:src="@{/images/profiles/profile_02.png}" alt="프로필 이미지 2">
+                            </label>
+                            <label class="profile-option">
+                                <input type="radio" name="editProfileOption" value="profile_03.png">
+                                <img th:src="@{/images/profiles/profile_03.png}" alt="프로필 이미지 3">
+                            </label>
+                            <label class="profile-option">
+                                <input type="radio" name="editProfileOption" value="profile_04.png">
+                                <img th:src="@{/images/profiles/profile_04.png}" alt="프로필 이미지 4">
+                            </label>
+                            <label class="profile-option">
+                                <input type="radio" name="editProfileOption" value="profile_05.png">
+                                <img th:src="@{/images/profiles/profile_05.png}" alt="프로필 이미지 5">
+                            </label>
+                            <label class="profile-option">
+                                <input type="radio" name="editProfileOption" value="profile_06.png">
+                                <img th:src="@{/images/profiles/profile_06.png}" alt="프로필 이미지 6">
+                            </label>
+                            <label class="profile-option">
+                                <input type="radio" name="editProfileOption" value="profile_07.png">
+                                <img th:src="@{/images/profiles/profile_07.png}" alt="프로필 이미지 7">
+                            </label>
+                            <label class="profile-option">
+                                <input type="radio" name="editProfileOption" value="profile_08.png">
+                                <img th:src="@{/images/profiles/profile_08.png}" alt="프로필 이미지 8">
+                            </label>
+                            <label class="profile-option">
+                                <input type="radio" name="editProfileOption" value="profile_09.png">
+                                <img th:src="@{/images/profiles/profile_09.png}" alt="프로필 이미지 9">
+                            </label>
+                            <label class="profile-option">
+                                <input type="radio" name="editProfileOption" value="profile_10.png">
+                                <img th:src="@{/images/profiles/profile_10.png}" alt="프로필 이미지 10">
+                            </label>
+                            <label class="profile-option">
+                                <input type="radio" name="editProfileOption" value="profile_11.png">
+                                <img th:src="@{/images/profiles/profile_11.png}" alt="프로필 이미지 11">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" th:text="#{common.cancel}">취소</button>
+                        <button type="button" class="btn btn-primary" id="editProfileSelectConfirmBtn" th:text="#{common.select}">선택 완료</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 회원 탈퇴 모달 -->
+        <div class="modal fade" id="withdrawModal" tabindex="-1" aria-labelledby="withdrawModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="withdrawModalLabel" th:text="#{member.withdraw.title}">
+                            회원 탈퇴
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <form id="withdrawForm" th:action="@{/members/mypage/withdraw}" th:data-confirm-message="#{member.withdraw.final.confirm}"
+                          th:data-success-message="#{member.withdraw.success}" method="post">
+                        <div class="modal-body">
+                            <p class="withdraw-warning" th:text="#{member.withdraw.warning}">
+                                탈퇴하면 해당 계정으로 로그인할 수 없습니다.
+                            </p>
+                            <p th:text="#{member.withdraw.data.description}">기존 독서 기록과 활동 내역은 유지됩니다.</p>
+                            <div class="mb-3">
+                                <label for="withdrawPassword" class="form-label" th:text="#{mypage.password.current}">
+                                    현재 비밀번호
+                                </label>
+                                <input type="password" class="form-control" id="withdrawPassword" name="currentPassword"
+                                       autocomplete="current-password" required>
+                            </div>
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="withdrawAgree" required>
+                                <label class="form-check-label" for="withdrawAgree" th:text="#{member.withdraw.agree}">
+                                    회원 탈퇴 내용을 확인했으며 탈퇴에 동의합니다.
+                                </label>
+                            </div>
+                            <div id="withdrawMessage" class="withdraw-message"
+                                 th:data-password-error="#{member.withdraw.password.incorrect}"
+                                 th:data-server-error="#{member.withdraw.error}"
+                                 th:data-empty-error="#{member.withdraw.password.empty}"
+                                 hidden>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" th:text="#{common.cancel}">
+                                취소
+                            </button>
+                            <button type="submit" class="btn btn-danger" th:text="#{member.withdraw.confirm.button}">
+                                탈퇴하기
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

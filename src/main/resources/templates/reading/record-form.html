@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{reading.record.form.title}">인상 깊은 장면</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/reading-note.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="note-form-main">
+        <div class="note-form-container">
+            <div class="note-form-header">
+                <h1 th:text="${readingRecord == null ? #messages.msg('reading.record.form.add') : #messages.msg('reading.record.form.edit')}">
+                    인상 깊은 장면
+                </h1>
+                <p th:text="#{reading.record.form.description}">기억하고 싶은 장면과 사진을 기록해 보세요.</p>
+            </div>
+            <section class="note-form-book">
+                <span class="note-form-label" th:text="#{reading.note.form.book}">도서 정보</span>
+                <h2 th:text="${readingSession.title}">도서 제목</h2>
+            </section>
+            <div class="note-form-error" th:if="${param.error != null}">
+                <p th:if="${param.error[0] == 'empty'}" th:text="#{reading.record.form.error.empty}"></p>
+                <p th:if="${param.error[0] == 'page'}" th:text="#{reading.record.form.error.page}"></p>
+                <p th:if="${param.error[0] == 'visibility'}" th:text="#{reading.record.form.error.visibility}"></p>
+                <p th:if="${param.error[0] == 'save'}" th:text="#{reading.record.form.error.save}"></p>
+                <p th:if="${param.error[0] == 'file'}" th:text="#{reading.record.form.error.file}"></p>
+            </div>
+            <form class="note-form" th:action="@{/reading/records/save}" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="readingId" th:value="${readingSession.readingId}">
+                <input type="hidden" name="recordId" th:if="${readingRecord != null}" th:value="${readingRecord.recordId}">
+                <input type="hidden" name="recordDate" th:value="${recordDate}">
+                <!-- 기존 사진 -->
+                <div class="note-form-field" th:if="${readingRecord != null and !#lists.isEmpty(readingRecord.images)}">
+                    <span class="note-form-field-title" th:text="#{reading.record.form.existing.images}">
+                        기존 사진
+                    </span>
+                    <div class="note-form-existing-images">
+                        <div class="note-form-existing-image" th:each="image : ${readingRecord.images}">
+                            <img th:src="@{'/uploads/' + ${image.imagePath}}" th:alt="#{reading.record.form.image.alt}">
+                            <label>
+                                <input type="checkbox" name="deleteImageIds" th:value="${image.recordImageId}">
+                                <span th:text="#{reading.record.form.image.delete}">삭제</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <!-- 새 사진 -->
+                <div class="note-form-field">
+                    <label for="files" th:text="#{reading.record.form.images}">사진 첨부</label>
+                    <input type="file" id="files" name="files" accept="image/*" multiple>
+                    <p class="note-form-help" th:text="#{reading.record.form.images.help}">
+                        여러 장의 사진을 선택할 수 있습니다.
+                    </p>
+                </div>
+                <!-- 설명 -->
+                <div class="note-form-field">
+                    <label for="content" th:text="#{reading.record.form.content}">장면 설명</label>
+                    <textarea id="content" name="content" rows="6" maxlength="5000"
+                              th:text="${readingRecord != null ? readingRecord.content : ''}"
+                              th:placeholder="#{reading.record.form.placeholder}"></textarea>
+                </div>
+                <!-- 페이지 -->
+                <div class="note-form-field">
+                    <label for="pageNumber" th:text="#{reading.record.form.page}">페이지</label>
+                    <input type="number" id="pageNumber" name="pageNumber" min="1"
+                           th:value="${readingRecord != null ? readingRecord.pageNumber : ''}">
+                </div>
+                <!-- 공개 범위 -->
+                <div class="note-form-field">
+                    <span class="note-form-field-title" th:text="#{reading.note.form.visibility}">
+                        공개 범위
+                    </span>
+                    <div class="note-form-visibility">
+                        <label>
+                            <input type="radio" name="visibility" value="PRIVATE"
+                                   th:checked="${readingRecord == null || readingRecord.visibility == 'PRIVATE'}">
+                            <span th:text="#{reading.note.form.private}">비공개</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="visibility" value="PUBLIC"
+                                   th:checked="${readingRecord != null && readingRecord.visibility == 'PUBLIC'}">
+                            <span th:text="#{reading.note.form.public}">공개</span>
+                        </label>
+                    </div>
+                    <p class="note-form-help" th:text="#{reading.note.form.visibility.help}"></p>
+                </div>
+                <div class="note-form-actions">
+                    <a class="note-form-cancel" th:href="@{/reading/{readingId}(readingId=${readingSession.readingId})}"
+                       th:text="#{common.cancel}">취소</a>
+                    <button type="submit" class="note-form-submit" th:text="#{common.save}">저장</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>

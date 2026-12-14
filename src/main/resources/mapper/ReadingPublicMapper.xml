@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.afterthepage.mapper.ReadingPublicMapper">
+
+    <!-- 공개 독서 기록 목록 조회 -->
+    <select id="findPublicReadings" resultType="com.afterthepage.dto.PublicReadingDTO">
+        select rn.reading_id as readingId, rn.note_id as noteId, b.book_id as bookId, b.title as title, be.cover_image as coverImage,
+               m.member_id as memberId, m.nickname as nickname, m.profile_image as profileImage, rs.status as status, rs.started_at as startedAt,
+               rs.ended_at as endedAt, rn.content as content, rn.created_at as createdAt,
+               (select count(*)
+                from note_reaction nr
+                where nr.note_id = rn.note_id) as reactionCount
+        from reading_note rn
+        join reading_session rs on rn.reading_id = rs.reading_id
+        join member m on rs.member_id = m.member_id
+        join book_edition be on rs.edition_id = be.edition_id
+        join book b on be.book_id = b.book_id
+        where rn.visibility = 'PUBLIC' and m.enabled = 1
+        <if test="keyword != null and keyword != ''">
+        and (b.title like concat('%', #{keyword}, '%')
+             or m.nickname like concat('%', #{keyword}, '%'))
+        </if>
+        order by rn.created_at desc, rn.note_id desc
+        limit #{offset}, #{pageSize}
+    </select>
+
+    <!-- 공개 독서 기록 전체 개수 -->
+    <select id="countPublicReadings" resultType="int">
+        select count(*)
+        from reading_note rn
+        join reading_session rs on rn.reading_id = rs.reading_id
+        join member m on rs.member_id = m.member_id
+        join book_edition be on rs.edition_id = be.edition_id
+        join book b on be.book_id = b.book_id
+        where rn.visibility = 'PUBLIC' and m.enabled = 1
+        <if test="keyword != null and keyword != ''">
+            and (b.title like concat('%', #{keyword}, '%')
+            or m.nickname like concat('%', #{keyword}, '%'))
+        </if>
+    </select>
+
+    <!-- 공개 독서 기록 상세 조회 -->
+    <select id="findPublicReadingDetail" resultType="com.afterthepage.dto.PublicReadingDTO">
+        select rn.reading_id as readingId, rn.note_id as noteId, b.book_id as bookId, b.title as title, be.cover_image as coverImage,
+               m.member_id as memberId, m.nickname as nickname, m.profile_image as profileImage, rs.status as status,
+               rs.started_at as startedAt, rs.ended_at as endedAt, rn.content as content, rn.created_at as createdAt,
+            (select count(*)
+             from note_reaction nr
+             where nr.note_id = rn.note_id) as reactionCount
+        from reading_note rn
+        join reading_session rs on rn.reading_id = rs.reading_id
+        join member m on rs.member_id = m.member_id
+        join book_edition be on rs.edition_id = be.edition_id
+        join book b on be.book_id = b.book_id
+        where rn.reading_id = #{readingId} and rn.visibility = 'PUBLIC' and m.enabled = 1
+    </select>
+
+    <!-- 메인 최근 공개 독서 기록 -->
+    <select id="findRecentPublicRecords" resultType="com.afterthepage.dto.PublicReadingDTO">
+        select rn.reading_id as readingId, rn.note_id as noteId, b.book_id as bookId, b.title as title,
+               be.cover_image as coverImage, m.member_id as memberId, m.nickname as nickname, m.profile_image as profileImage,
+               rs.status as status, rs.started_at as startedAt, rs.ended_at as endedAt, rn.content as content, rn.created_at as createdAt,
+               (select count(*)
+                from note_reaction nr
+                where nr.note_id = rn.note_id) as reactionCount
+        from reading_note rn
+        join reading_session rs on rn.reading_id = rs.reading_id
+        join member m on rs.member_id = m.member_id
+        join book_edition be on rs.edition_id = be.edition_id
+        join book b on be.book_id = b.book_id
+        where rn.visibility = 'PUBLIC' and m.enabled = 1
+        order by rn.created_at desc, rn.note_id desc
+        limit #{limit}
+    </select>
+
+</mapper>

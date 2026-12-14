@@ -1,0 +1,1370 @@
+
+/* ===== 마이페이지 기본 레이아웃 ===== */
+
+.mypage-main {
+    background-color: #F7F6F4;
+    min-height: calc(100vh - 150px);
+    padding: 60px 0 80px;
+}
+
+.mypage-main > .container {
+    max-width: 1080px;
+}
+
+/* ===== 마이페이지 제목 ===== */
+
+.mypage-header {
+    margin-bottom: 36px;
+}
+
+.mypage-header h1 {
+    color: #454545;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.mypage-header p {
+    color: #777777;
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+/* ===== 공통 section ===== */
+
+.mypage-main section {
+    margin-bottom: 28px;
+}
+
+
+/* ===== 프로필 영역 ===== */
+
+.mypage-profile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+    padding: 28px 32px;
+}
+
+/* 프로필 정보 */
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* 프로필 이미지 */
+.profile-info img {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #E8E3DE;
+}
+
+/* 프로필 상세 정보 */
+.profile-details h2 {
+    color: #454545;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.profile-details p {
+    color: #777777;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* 프로필 수정 버튼 */
+.profile-edit-btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid #B47C72;
+    border-radius: 8px;
+    color: #B47C72;
+    background-color: #FFFFFF;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.profile-edit-btn:hover {
+    color: #FFFFFF;
+    background-color: #B47C72;
+}
+
+
+/* ===== 독서 활동 요약 ===== */
+
+.mypage-activity {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+    padding: 28px 32px;
+}
+
+/* 섹션 제목 공통 */
+.section-header {
+    margin-bottom: 24px;
+}
+
+.section-header h2 {
+    color: #454545;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.section-header p {
+    color: #777777;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* 활동 카드 목록 */
+.activity-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* 개별 활동 카드 */
+.activity-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #F7F6F4;
+    border: 1px solid #EEE9E4;
+    border-radius: 12px;
+    padding: 24px 12px;
+    text-align: center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.activity-card:hover {
+    transform: translateY(-3px);
+    border-color: #D7B5AE;
+}
+
+/* 활동 아이콘 */
+.activity-icon {
+    color: #B47C72;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+/* 활동 항목명 */
+.activity-card h3 {
+    color: #777777;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+/* 활동 수치 */
+.activity-count {
+    color: #454545;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.activity-count span {
+    color: #777777;
+    font-size: 13px;
+    font-weight: 400;
+    margin-left: 3px;
+}
+
+
+/* ===== 독서 목표 ===== */
+
+.mypage-goal {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+    padding: 28px 32px;
+}
+
+/* 목표 카드 목록 */
+.goal-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* 개별 목표 카드 */
+.goal-card {
+    background-color: #F7F6F4;
+    border: 1px solid #EEE9E4;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+/* 목표 정보 */
+.goal-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.goal-info h3 {
+    color: #454545;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.goal-info p {
+    color: #777777;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.goal-current {
+    color: #B47C72;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.goal-total {
+    color: #454545;
+    font-weight: 600;
+}
+
+/* 진행률 막대 */
+.goal-progress {
+    width: 100%;
+    height: 10px;
+    background-color: #E8E3DE;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.goal-progress-bar {
+    width: 0%;
+    height: 100%;
+    background-color: #B47C72;
+    border-radius: 10px;
+}
+
+/* 달성률 */
+.goal-percentage {
+    color: #777777;
+    font-size: 13px;
+    text-align: right;
+    margin: 10px 0 0;
+}
+
+/* 목표 설정 버튼 */
+.goal-edit-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 9px 18px;
+    border: 1px solid #B47C72;
+    border-radius: 8px;
+    color: #B47C72;
+    background-color: #FFFFFF;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.goal-edit-btn:hover {
+    color: #FFFFFF;
+    background-color: #B47C72;
+}
+
+
+/* ===== 받은 반응 ===== */
+
+.mypage-reactions {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+    padding: 28px 32px;
+}
+
+/* 반응 목록 */
+.reaction-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+/* 개별 반응 카드 */
+.reaction-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background-color: #F7F6F4;
+    border: 1px solid #EEE9E4;
+    border-radius: 12px;
+    padding: 22px 16px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.reaction-card:hover {
+    transform: translateY(-3px);
+    border-color: #D7B5AE;
+}
+
+/* 반응 이모지 */
+.reaction-emoji {
+    font-size: 27px;
+    line-height: 1;
+}
+
+/* 반응 수 */
+.reaction-count {
+    color: #454545;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+
+/* ===== 반응형 디자인 ===== */
+
+/* 태블릿 */
+@media (max-width: 768px) {
+
+    .mypage-main {
+        padding: 40px 0 60px;
+    }
+
+    .mypage-profile,
+    .mypage-activity,
+    .mypage-goal,
+    .mypage-reactions {
+        padding: 24px;
+    }
+
+    /* 활동 카드 2열 */
+    .activity-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* 독서 목표 1열 */
+    .goal-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* 모바일 */
+@media (max-width: 576px) {
+
+    .mypage-header h1 {
+        font-size: 26px;
+    }
+
+    .mypage-header p {
+        font-size: 14px;
+    }
+
+    .mypage-profile,
+    .mypage-activity,
+    .mypage-goal,
+    .mypage-reactions {
+        padding: 20px;
+    }
+
+    /* 프로필 영역 */
+    .mypage-profile {
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .profile-info {
+        gap: 12px;
+    }
+
+    .profile-info img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .profile-details h2 {
+        font-size: 16px;
+    }
+
+    .profile-details p {
+        font-size: 12px;
+    }
+
+    .profile-edit-btn {
+        padding: 7px 10px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    /* 활동 카드 */
+    .activity-card {
+        padding: 20px 8px;
+    }
+
+    .activity-count {
+        font-size: 23px;
+    }
+
+    /* 반응 카드 */
+    .reaction-list {
+        gap: 8px;
+    }
+
+    .reaction-card {
+        gap: 7px;
+        padding: 18px 8px;
+    }
+
+    .reaction-emoji {
+        font-size: 22px;
+    }
+
+    .reaction-count {
+        font-size: 18px;
+    }
+
+}
+
+/* ===== 독서 목표 설정 모달 ===== */
+#goalModal .modal-dialog {
+    max-width: 460px;
+}
+
+#goalModal .modal-content {
+    border: 1px solid #E8E3DE;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+#goalModal .modal-header {
+    padding: 24px 28px 18px;
+    border-bottom: 1px solid #E8E3DE;
+    background-color: #F7F6F4;
+}
+
+#goalModal .modal-title {
+    color: #B47C72;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+#goalModal .btn-close {
+    opacity: 0.5;
+}
+
+#goalModal .modal-body {
+    padding: 28px;
+    background-color: #FFFFFF;
+}
+
+#goalModal .form-label {
+    display: block;
+    margin-bottom: 10px;
+    color: #454545;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#goalModal .form-control {
+    height: 46px;
+    border: 1px solid #DED9D4;
+    border-radius: 8px 0 0 8px;
+    color: #454545;
+    font-size: 15px;
+    box-shadow: none;
+}
+
+#goalModal .form-control:focus {
+    border-color: #B47C72;
+    box-shadow: 0 0 0 3px rgba(180, 124, 114, 0.12);
+}
+
+#goalModal .input-group-text {
+    padding: 0 18px;
+    border: 1px solid #DED9D4;
+    border-radius: 0 8px 8px 0;
+    background-color: #F7F6F4;
+    color: #777777;
+    font-size: 14px;
+}
+
+#goalModal .modal-footer {
+    padding: 18px 28px 24px;
+    border-top: 1px solid #E8E3DE;
+    background-color: #FFFFFF;
+    gap: 10px;
+}
+
+/* 취소 버튼 */
+#goalModal .btn-outline-secondary {
+    min-width: 90px;
+    padding: 9px 18px;
+    border: 1px solid #A68A59;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #A68A59;
+    font-size: 14px;
+}
+
+#goalModal .btn-outline-secondary:hover {
+    background-color: #A68A59;
+    color: #FFFFFF;
+}
+
+/* 저장 버튼 */
+#goalModal .btn-primary {
+    min-width: 90px;
+    padding: 9px 18px;
+    border: 1px solid #B47C72;
+    border-radius: 8px;
+    background-color: #B47C72;
+    color: #FFFFFF;
+    font-size: 14px;
+}
+
+#goalModal .btn-primary:hover {
+    border-color: #A66D64;
+    background-color: #A66D64;
+}
+/* 독서 목표 제목과 메시지 */
+.goal-title-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.goal-message-area {
+    display: flex;
+    align-items: center;
+}
+
+.goal-success,
+.goal-error {
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin: 0;
+}
+
+.goal-success {
+    background-color: #F8F5ED;
+    color: #8F7448;
+}
+
+.goal-error {
+    background-color: #FBF3F2;
+    color: #A66D64;
+}
+/* 목표 설정 모달 오류 메시지 */
+.goal-modal-error {
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background-color: #FBF3F2;
+    color: #A66D64;
+    font-size: 13px;
+}
+/* ===== 비밀번호 확인 모달 ===== */
+
+#passwordCheckModal .modal-dialog {
+    max-width: 420px;
+}
+
+#passwordCheckModal .modal-content {
+    border: 1px solid #E8E3DE;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+#passwordCheckModal .modal-header {
+    padding: 24px 28px 18px;
+    border-bottom: 1px solid #E8E3DE;
+    background-color: #F7F6F4;
+}
+
+#passwordCheckModal .modal-title {
+    color: #B47C72;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+#passwordCheckModal .modal-body {
+    padding: 28px;
+    background-color: #FFFFFF;
+}
+
+#passwordCheckModal .modal-body p {
+    margin-bottom: 22px;
+    color: #777777;
+    font-size: 13px;
+}
+
+#passwordCheckModal .form-label {
+    margin-bottom: 8px;
+    color: #454545;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#passwordCheckModal .form-control {
+    height: 46px;
+    border: 1px solid #DED9D4;
+    border-radius: 8px;
+    color: #454545;
+    font-size: 15px;
+    box-shadow: none;
+}
+
+#passwordCheckModal .form-control:focus {
+    border-color: #B47C72;
+    box-shadow: 0 0 0 3px rgba(180, 124, 114, 0.12);
+}
+
+#passwordCheckModal .modal-footer {
+    padding: 18px 28px 24px;
+    border-top: 1px solid #E8E3DE;
+    background-color: #FFFFFF;
+    gap: 10px;
+}
+
+#passwordCheckModal .btn-outline-secondary {
+    padding: 9px 20px;
+    border: 1px solid #A68A59;
+    border-radius: 8px;
+    color: #A68A59;
+    background-color: #FFFFFF;
+}
+
+#passwordCheckModal .btn-outline-secondary:hover {
+    color: #FFFFFF;
+    background-color: #A68A59;
+}
+
+#passwordCheckModal .btn-primary {
+    padding: 9px 20px;
+    border: 1px solid #B47C72;
+    border-radius: 8px;
+    color: #FFFFFF;
+    background-color: #B47C72;
+}
+
+#passwordCheckModal .btn-primary:hover {
+    border-color: #A36D64;
+    background-color: #A36D64;
+}
+
+/* 비밀번호 확인 결과 메시지 */
+.password-check-message {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.password-check-message.success {
+    color: #477A5A;
+    background-color: #EDF5EF;
+}
+
+.password-check-message.error {
+    color: #B45B55;
+    background-color: #FAEEEE;
+}
+/* 프로필 이미지 수정 영역 */
+.profile-edit-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0 15px;
+}
+
+/* 프로필 이미지 미리보기 */
+.profile-edit-image img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border: 1px solid #E8E3DE;
+    border-radius: 50%;
+    background-color: #F7F6F4;
+}
+
+/* 이미지 변경 버튼 */
+.profile-edit-image .btn {
+    padding: 5px 13px;
+    border: 1px solid #B47C72;
+    border-radius: 7px;
+    color: #B47C72;
+    background-color: #FFFFFF;
+    font-size: 13px;
+}
+
+.profile-edit-image .btn:hover {
+    color: #FFFFFF;
+    background-color: #B47C72;
+}
+
+
+/* ===== 프로필 수정 - 이미지 선택 모달 ===== */
+
+/* 모달 전체 */
+#editProfileModal .modal-content {
+    border: 1px solid #E8E3DE;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* 모달 제목 영역 */
+#editProfileModal .modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #E8E3DE;
+}
+
+#editProfileModal .modal-title {
+    color: #454545;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* 모달 본문 */
+#editProfileModal .modal-body {
+    padding: 24px;
+}
+
+/* 프로필 이미지 그리드 */
+#editProfileModal .profile-image-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+/* 이미지 선택 항목 */
+#editProfileModal .profile-option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background-color: #F7F6F4;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+/* 라디오 버튼 숨기기 */
+#editProfileModal .profile-option input {
+    display: none;
+}
+
+/* 프로필 이미지 */
+#editProfileModal .profile-option img {
+    display: block;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+}
+
+/* 마우스를 올렸을 때 */
+#editProfileModal .profile-option:hover {
+    background-color: #F1EAE6;
+}
+
+/* 선택된 이미지 */
+#editProfileModal .profile-option:has(input:checked) {
+    border-color: #B47C72;
+    background-color: #F8EFED;
+}
+
+/* 모달 하단 */
+#editProfileModal .modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #E8E3DE;
+}
+
+/* 취소 버튼 */
+#editProfileModal .modal-footer .btn-secondary {
+    color: #666666;
+    background-color: #F2F0ED;
+    border-color: #F2F0ED;
+}
+
+#editProfileModal .modal-footer .btn-secondary:hover {
+    background-color: #E7E3DF;
+    border-color: #E7E3DF;
+}
+
+/* 선택 완료 버튼 */
+#editProfileModal .modal-footer .btn-primary {
+    color: #FFFFFF;
+    background-color: #B47C72;
+    border-color: #B47C72;
+}
+
+#editProfileModal .modal-footer .btn-primary:hover {
+    background-color: #98645C;
+    border-color: #98645C;
+}
+
+/* 작은 화면 대응 */
+@media (max-width: 575px) {
+    #editProfileModal .modal-body {
+        padding: 16px;
+    }
+
+    #editProfileModal .profile-image-list {
+        gap: 10px;
+    }
+
+    #editProfileModal .profile-option img {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+/* ===== 프로필 수정 모달 ===== */
+
+#profileEditModal .modal-dialog {
+    max-width: 480px;
+}
+
+#profileEditModal .modal-content {
+    border: 1px solid #E8E3DE;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+#profileEditModal .modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #E8E3DE;
+    background-color: #F7F6F4;
+}
+
+#profileEditModal .modal-title {
+    color: #B47C72;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+#profileEditModal .modal-body {
+    padding: 24px;
+    background-color: #FFFFFF;
+}
+
+/* 프로필 수정 항목 */
+
+.profile-edit-field {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.profile-edit-field > .form-label {
+    width: 105px;
+    min-width: 105px;
+    margin-bottom: 0;
+    color: #454545;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-edit-control {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-edit-control > span {
+    color: #777777;
+    font-size: 14px;
+}
+
+/* 입력란 */
+#profileEditModal .form-control {
+    height: 42px;
+    border: 1px solid #DED9D4;
+    border-radius: 8px;
+    color: #454545;
+    font-size: 14px;
+    box-shadow: none;
+}
+
+#profileEditModal .form-control:focus {
+    border-color: #B47C72;
+    box-shadow: 0 0 0 3px rgba(180, 124, 114, 0.12);
+}
+
+/* 읽기 전용 입력란 */
+#profileEditModal .form-control:read-only {
+    background-color: #F7F6F4;
+    color: #777777;
+}
+
+/* 중복 확인 버튼 */
+
+#profileEditModal .input-group {
+    display: flex;
+    gap: 6px;
+}
+
+#profileEditModal .input-group > .form-control {
+    border-radius: 8px;
+}
+
+#profileEditModal .input-group > .btn {
+    min-width: 90px;
+    margin-left: 0;
+    border: 1px solid #A68A59;
+    border-radius: 8px;
+    color: #A68A59;
+    background-color: #FFFFFF;
+    font-size: 13px;
+}
+
+#profileEditModal .input-group > .btn:hover {
+    color: #FFFFFF;
+    background-color: #A68A59;
+}
+
+/* 중복 확인 및 비밀번호 메시지 */
+.profile-edit-message {
+    margin-top: 8px;
+    font-size: 12px;
+}
+
+.profile-edit-message.success {
+    color: #477A5A;
+}
+
+.profile-edit-message.error {
+    color: #B45B55;
+}
+
+/* 모달 하단 */
+#profileEditModal .modal-footer {
+    padding: 18px 24px 22px;
+    border-top: 1px solid #E8E3DE;
+    background-color: #FFFFFF;
+    gap: 10px;
+}
+
+/* 취소 버튼 */
+#profileEditModal .btn-outline-secondary {
+    padding: 9px 18px;
+    border: 1px solid #A68A59;
+    border-radius: 8px;
+    color: #A68A59;
+    background-color: #FFFFFF;
+    font-size: 14px;
+}
+
+#profileEditModal .btn-outline-secondary:hover {
+    color: #FFFFFF;
+    background-color: #A68A59;
+}
+
+/* 저장 버튼 */
+#profileEditModal .btn-primary {
+    padding: 9px 18px;
+    border: 1px solid #B47C72;
+    border-radius: 8px;
+    color: #FFFFFF;
+    background-color: #B47C72;
+    font-size: 14px;
+}
+
+#profileEditModal .btn-primary:hover {
+    border-color: #A36D64;
+    background-color: #A36D64;
+}
+
+/* 모바일 */
+@media (max-width: 575px) {
+    #profileEditModal .modal-body {
+        padding: 18px;
+    }
+
+    #profileEditModal .modal-header {
+        padding: 18px 20px;
+    }
+
+    #profileEditModal .modal-footer {
+        padding: 16px 20px 20px;
+    }
+
+    #profileEditModal .input-group .btn {
+        min-width: 82px;
+        padding: 6px;
+        font-size: 12px;
+    }
+    .profile-edit-field {
+        gap: 10px;
+    }
+
+    .profile-edit-field > .form-label {
+        width: 90px;
+        min-width: 90px;
+        font-size: 13px;
+    }
+}
+
+/* ===== 내 태그 제안 ===== */
+
+.mypage-tag-proposal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 32px;
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+}
+
+.mypage-tag-proposal-info h2 {
+    margin-bottom: 8px;
+    color: #454545;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.mypage-tag-proposal-info p {
+    margin-bottom: 0;
+    color: #777777;
+    font-size: 13px;
+}
+
+.mypage-tag-proposal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 10px 16px;
+    border: 1px solid #B49A65;
+    border-radius: 8px;
+    color: #9B8060;
+    background-color: #FFFFFF;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.mypage-tag-proposal-link:hover {
+    color: #FFFFFF;
+    background-color: #B49A65;
+}
+
+@media (max-width: 575px) {
+    .mypage-tag-proposal {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px;
+    }
+}
+
+/* ===== 나의 활동 관리 ===== */
+
+.mypage-management {
+    margin-top: 30px;
+}
+
+.mypage-management-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.mypage-management-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 0;
+    padding: 24px;
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+    color: inherit;
+    text-decoration: none;
+}
+
+.mypage-management-card:hover {
+    background-color: #F7F6F4;
+    border-color: #B49A65;
+}
+
+.mypage-management-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: #F7F6F4;
+    color: #B49A65;
+    font-size: 21px;
+}
+
+.mypage-management-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mypage-management-info h3 {
+    margin-bottom: 7px;
+    color: #454545;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.mypage-management-info p {
+    margin-bottom: 0;
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.mypage-management-arrow {
+    flex-shrink: 0;
+    color: #A68A59;
+    font-size: 16px;
+}
+
+@media (max-width: 767px) {
+    .mypage-management-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575px) {
+    .mypage-management-card {
+        gap: 14px;
+        padding: 20px;
+    }
+
+    .mypage-management-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 19px;
+    }
+}
+/* ===== 회원 탈퇴 영역 ===== */
+
+.mypage-withdraw {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 32px;
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+}
+
+.mypage-withdraw-info h2 {
+    margin-bottom: 8px;
+    color: #454545;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.mypage-withdraw-info p {
+    margin-bottom: 0;
+    color: #888888;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* 탈퇴 버튼 */
+.mypage-withdraw-btn {
+    flex-shrink: 0;
+    padding: 9px 18px;
+    border: 1px solid #C47770;
+    border-radius: 8px;
+    color: #B45B55;
+    background-color: #FFFFFF;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.mypage-withdraw-btn:hover {
+    color: #FFFFFF;
+    background-color: #B45B55;
+}
+
+/* ===== 회원 탈퇴 모달 ===== */
+
+#withdrawModal .modal-dialog {
+    max-width: 460px;
+}
+
+#withdrawModal .modal-content {
+    border: 1px solid #E8E3DE;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+#withdrawModal .modal-header {
+    padding: 22px 28px;
+    border-bottom: 1px solid #E8E3DE;
+    background-color: #F7F6F4;
+}
+
+#withdrawModal .modal-title {
+    color: #B45B55;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+#withdrawModal .modal-body {
+    padding: 28px;
+    background-color: #FFFFFF;
+}
+
+#withdrawModal .modal-body p {
+    margin-bottom: 14px;
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* 탈퇴 주의 문구 */
+#withdrawModal .withdraw-warning {
+    padding: 13px 15px;
+    border-radius: 8px;
+    background-color: #FBF3F2;
+    color: #A65B55;
+    font-weight: 600;
+}
+
+/* 비밀번호 입력 */
+#withdrawModal .form-label {
+    margin-bottom: 8px;
+    color: #454545;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#withdrawModal .form-control {
+    height: 44px;
+    border: 1px solid #DED9D4;
+    border-radius: 8px;
+    color: #454545;
+    font-size: 14px;
+    box-shadow: none;
+}
+
+#withdrawModal .form-control:focus {
+    border-color: #B47C72;
+    box-shadow: 0 0 0 3px rgba(180, 124, 114, 0.12);
+}
+
+/* 동의 체크박스 */
+#withdrawModal .form-check {
+    margin-top: 20px;
+}
+
+#withdrawModal .form-check-input {
+    border-color: #CFC8C1;
+    cursor: pointer;
+}
+
+#withdrawModal .form-check-input:checked {
+    border-color: #B45B55;
+    background-color: #B45B55;
+}
+
+#withdrawModal .form-check-label {
+    color: #666666;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* 오류 메시지 */
+#withdrawModal .withdraw-message {
+    margin-top: 16px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background-color: #FBF3F2;
+    color: #B45B55;
+    font-size: 13px;
+}
+
+/* 모달 하단 */
+#withdrawModal .modal-footer {
+    padding: 18px 28px 24px;
+    border-top: 1px solid #E8E3DE;
+    background-color: #FFFFFF;
+    gap: 10px;
+}
+
+/* 취소 버튼 */
+#withdrawModal .btn-outline-secondary {
+    min-width: 85px;
+    padding: 9px 18px;
+    border: 1px solid #A68A59;
+    border-radius: 8px;
+    color: #A68A59;
+    background-color: #FFFFFF;
+    font-size: 14px;
+}
+
+#withdrawModal .btn-outline-secondary:hover {
+    color: #FFFFFF;
+    background-color: #A68A59;
+}
+
+/* 탈퇴 확인 버튼 */
+#withdrawModal .btn-danger {
+    min-width: 85px;
+    padding: 9px 18px;
+    border: 1px solid #B45B55;
+    border-radius: 8px;
+    color: #FFFFFF;
+    background-color: #B45B55;
+    font-size: 14px;
+}
+
+#withdrawModal .btn-danger:hover {
+    border-color: #984943;
+    background-color: #984943;
+}
+
+/* ===== 회원 탈퇴 반응형 ===== */
+
+@media (max-width: 575px) {
+
+    .mypage-withdraw {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px;
+    }
+
+    .mypage-withdraw-btn {
+        align-self: flex-end;
+    }
+
+    #withdrawModal .modal-body {
+        padding: 22px;
+    }
+
+    #withdrawModal .modal-header {
+        padding: 18px 22px;
+    }
+
+    #withdrawModal .modal-footer {
+        padding: 16px 22px 20px;
+    }
+}

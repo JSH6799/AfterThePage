@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.afterthepage.mapper.ReadingGoalMapper">
+
+    <!-- 현재 연도 및 월의 독서 목표 조회 -->
+    <select id="findCurrentGoals" resultType="com.afterthepage.dto.ReadingGoalDTO">
+        select goal_id as goalId, member_id as memberId, goal_type as goalType, period_start as periodStart,
+               target_count as targetCount, created_at as createdAt, updated_at as updatedAt
+        from reading_goal
+        where member_id = #{memberId}
+            and (
+            (goal_type = 'YEARLY' and period_start = #{yearStart})
+                or (goal_type = 'MONTHLY' and period_start = #{monthStart})
+            )
+    </select>
+
+    <select id="countCompletedBooks" resultType="int">
+        select count(distinct be.book_id)
+        from reading_session rs
+        join book_edition be on rs.edition_id = be.edition_id
+        where rs.member_id = #{memberId}
+            and rs.status = 'COMPLETED'
+            and rs.ended_at between #{startDate} and #{endDate}
+    </select>
+
+    <!-- 연간 및 월간 목표 설정 -->
+    <insert id="upsertGoal">
+        insert into reading_goal (member_id, goal_type, period_start, target_count)
+        values (#{memberId},#{goalType},#{periodStart},#{targetCount})
+        on duplicate key update target_count = values(target_count), updated_at = current_timestamp
+    </insert>
+
+</mapper>

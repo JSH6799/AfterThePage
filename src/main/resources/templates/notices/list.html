@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{notice.list.title}">공지사항</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/notice.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+    <main class="notice-container">
+
+        <div class="notice-page-title">
+            <h2 th:text="#{notice.list.title}">공지사항</h2>
+            <p th:text="#{notice.list.description}">
+                After the Page의 소식을 확인해 보세요.
+            </p>
+        </div>
+
+        <div class="notice-list">
+            <a th:each="notice : ${notices}" th:href="@{/notices/{id}(id=${notice.noticeId})}" class="notice-list-item"
+               th:classappend="${notice.isPinned} ? ' notice-pinned-item'">
+                <div class="notice-list-title">
+                    <span th:if="${notice.isPinned}" class="notice-pinned" th:text="#{notice.pinned}">
+                        고정
+                    </span>
+                    <span th:text="${notice.title}">공지사항 제목</span>
+                </div>
+
+                <span class="notice-list-date" th:text="${#temporals.format(notice.createdAt, 'yyyy-MM-dd')}">
+                    2026-12-10
+                </span>
+            </a>
+
+            <div th:if="${#lists.isEmpty(notices)}" class="notice-empty" th:text="#{notice.empty}">
+                등록된 공지사항이 없습니다.
+            </div>
+        </div>
+    </main>
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>

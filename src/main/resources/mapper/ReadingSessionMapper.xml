@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.afterthepage.mapper.ReadingSessionMapper">
+
+    <!-- 독서 세션 DTO 매핑 -->
+    <resultMap id="readingSessionResultMap" type="com.afterthepage.dto.ReadingSessionDTO">
+        <!-- 독서 세션 정보 -->
+        <id property="readingId" column="readingId"/>
+        <result property="memberId" column="memberId"/>
+        <result property="editionId" column="editionId"/>
+        <result property="status" column="status"/>
+        <result property="startedAt" column="startedAt"/>
+        <result property="endedAt" column="endedAt"/>
+        <result property="createdAt" column="createdAt"/>
+        <result property="updatedAt" column="updatedAt"/>
+        <!-- 도서 정보 -->
+        <result property="bookId" column="bookId"/>
+        <result property="title" column="title"/>
+        <result property="coverImage" column="coverImage"/>
+        <!-- 저자 정보 -->
+        <collection property="authors" ofType="com.afterthepage.dto.AuthorDTO"
+                    column="bookId" select="com.afterthepage.mapper.BookMapper.findAuthorsByBookId"/>
+    </resultMap>
+
+    <!-- 회원별 독서 세션 목록 조회 -->
+    <select id="findReadingSessionsByMemberId" resultMap="readingSessionResultMap">
+        select rs.reading_id as readingId, rs.member_id as memberId, rs.edition_id as editionId, rs.status, rs.started_at as startedAt, rs.ended_at as endedAt,
+               rs.created_at as createdAt, rs.updated_at as updatedAt, b.book_id as bookId, b.title as title, be.cover_image as coverImage
+        from reading_session rs
+        join book_edition be on rs.edition_id = be.edition_id
+        join book b on be.book_id = b.book_id
+        where rs.member_id = #{memberId}
+        order by rs.started_at desc, rs.reading_id desc
+    </select>
+
+    <!-- 독서 세션 상세 조회 -->
+    <select id="findReadingSessionById" resultMap="readingSessionResultMap">
+        select rs.reading_id as readingId, rs.member_id as memberId, rs.edition_id as editionId, rs.status, rs.started_at as startedAt, rs.ended_at as endedAt,
+               rs.created_at as createdAt, rs.updated_at as updatedAt, b.book_id as bookId, b.title as title, be.cover_image as coverImage
+        from reading_session rs
+        join book_edition be on rs.edition_id = be.edition_id
+        join book b on be.book_id = b.book_id
+        where rs.reading_id = #{readingId} and rs.member_id = #{memberId}
+    </select>
+
+    <!-- 독서 세션 생성 -->
+    <insert id="insertReadingSession">
+        insert into reading_session (member_id, edition_id, status, started_at)
+        values (#{memberId},#{editionId},#{status},#{startedAt})
+    </insert>
+
+    <!-- 동일 판본의 진행 중인 독서 세션 조회 -->
+    <select id="findActiveReadingSession" resultType="com.afterthepage.dto.ReadingSessionDTO">
+        select reading_id as readingId, member_id as memberId, edition_id as editionId, status, started_at as startedAt, ended_at as endedAt,
+               created_at as createdAt, updated_at as updatedAt
+        from reading_session
+        where member_id = #{memberId} and edition_id = #{editionId} and status = 'READING'
+        limit 1
+    </select>
+
+    <!-- 독서 완료 처리 -->
+    <update id="completeReadingSession">
+        update reading_session set status = 'COMPLETED', ended_at = #{endedAt}
+        where reading_id = #{readingId} and member_id = #{memberId} and status = 'READING'
+    </update>
+
+    <!-- 독서 중단 처리 -->
+    <update id="stopReadingSession">
+        update reading_session set status = 'STOPPED', ended_at = #{endedAt}
+        where reading_id = #{readingId} and member_id = #{memberId} and status = 'READING'
+    </update>
+
+    <!-- 캘린더 월별 독서 기간 조회 -->
+    <select id="findCalendarSessionsByMemberId" resultMap="readingSessionResultMap">
+        select rs.reading_id as readingId, rs.member_id as memberId, rs.edition_id as editionId, rs.status,
+               rs.started_at as startedAt, rs.ended_at as endedAt, rs.created_at as createdAt, rs.updated_at as updatedAt,
+               b.book_id as bookId, b.title as title, be.cover_image as coverImage
+        from reading_session rs
+        join book_edition be on rs.edition_id = be.edition_id
+        join book b on be.book_id = b.book_id
+        where rs.member_id = #{memberId}
+          and rs.started_at &lt;= #{endDate}
+          and (rs.ended_at is null or rs.ended_at >= #{startDate})
+        order by rs.started_at asc, rs.reading_id asc
+    </select>
+
+</mapper>

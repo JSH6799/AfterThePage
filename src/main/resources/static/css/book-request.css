@@ -1,0 +1,353 @@
+
+.book-request-container {
+    max-width: 850px;
+    margin: 50px auto;
+}
+
+.book-request-heading {
+    margin-bottom: 30px;
+}
+
+.book-request-heading h2 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.book-request-heading p {
+    color: #777;
+}
+
+.request-section {
+    background: #fff;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.request-section h4 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.request-section > label {
+    display: block;
+    margin: 16px 0 7px;
+    font-weight: 600;
+}
+
+.request-section input[type="text"],
+.request-section input[type="url"],
+.request-section input[type="date"],
+.request-section select,
+.request-section textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #E8E3DE;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.request-section select[multiple] {
+    min-height: 130px;
+}
+
+.request-section small {
+    display: block;
+    color: #888;
+    margin-top: 7px;
+}
+
+.request-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.request-tag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #F7F6F4;
+    border-radius: 20px;
+    padding: 8px 13px;
+}
+
+.request-author-input {
+    margin-bottom: 8px;
+}
+
+.request-add-button {
+    margin-top: 10px;
+    border: 1px solid #B49A65;
+    background: #fff;
+    color: #927A4B;
+    border-radius: 8px;
+    padding: 8px 14px;
+}
+
+.request-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.request-cancel,
+.request-submit {
+    display: inline-block;
+    padding: 11px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.request-cancel {
+    color: #555;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+
+.request-submit {
+    color: #fff;
+    background: #B49A65;
+}
+
+.request-submit:hover {
+    background: #9F8755;
+    color: #fff;
+}
+
+.request-error {
+    color: #B47C72;
+    margin-bottom: 15px;
+}
+
+.request-complete {
+    max-width: 650px;
+    margin: 100px auto;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+    padding: 50px 25px;
+}
+
+.request-complete-icon {
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    border-radius: 50%;
+    background: #EAF2E9;
+    color: #54845A;
+    font-size: 30px;
+    margin: 0 auto 20px;
+}
+
+/* ===== 회원 도서 신청 내역 ===== */
+
+.my-request-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.my-request-card {
+    background: #fff;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.my-request-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.my-request-top h4 {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.my-request-publisher {
+    color: #777;
+    margin-bottom: 0;
+}
+
+.request-status {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.request-status.pending {
+    color: #927A4B;
+    background: #F5F0E3;
+}
+
+.request-status.approved {
+    color: #54845A;
+    background: #EAF2E9;
+}
+
+.request-status.rejected {
+    color: #A65F57;
+    background: #F7EAE7;
+}
+
+.my-request-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 30px;
+    padding-top: 18px;
+    margin-top: 18px;
+    border-top: 1px solid #E8E3DE;
+}
+
+.my-request-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.my-request-info span {
+    color: #888;
+    font-size: 13px;
+}
+
+.my-request-info strong {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.my-request-reject {
+    margin-top: 18px;
+    padding: 15px;
+    background: #F9F3F1;
+    border-radius: 8px;
+}
+
+.my-request-reject strong {
+    display: block;
+    color: #A65F57;
+    margin-bottom: 7px;
+}
+
+.my-request-reject p {
+    color: #666;
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.my-request-empty {
+    padding: 60px 20px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+}
+
+.my-request-empty p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.my-request-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+@media (max-width: 576px) {
+    .my-request-card {
+        padding: 18px;
+    }
+
+    .my-request-top {
+        flex-direction: column;
+    }
+
+    .my-request-info {
+        gap: 15px 20px;
+    }
+
+    .my-request-actions {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* ===== 배경색·본문 폭·글씨 크기 통일 ===== */
+main.book-request-container {
+    width: 100%;
+    max-width: 1080px;
+    min-height: calc(100vh - 150px);
+    margin: 0 auto;
+    padding: 48px 12px 65px;
+    background-color: #F7F6F4;
+    border-image: linear-gradient(#F7F6F4 0 0) fill 0 / 0 / 0 100vmax;
+}
+@media (max-width:575.98px) { main.book-request-container { padding:35px 12px 50px; } }
+main .book-request-heading h2 { font-size:28px; font-weight:600; margin-bottom:8px; }
+main .book-request-heading p { font-size:14px; }
+@media (max-width:575.98px) { main .book-request-heading h2 { font-size:23px; } }
+main .book-request-heading { margin-bottom:28px; }
+main .request-section h4 { font-size:19px; }
+main .my-request-top h4 { font-size:16px; }
+main .request-section > label, main .request-section :is(input,select,textarea), main .request-tag, main .request-add-button, main .request-cancel, main .request-submit, main .my-request-publisher, main .my-request-info strong, main .my-request-reject :is(strong,p), main .my-request-empty p, main.request-complete p, main .request-error { font-size:14px; }
+main .request-section small, main .request-status, main .my-request-info span { font-size:12px; }
+/* 신청 완료: 흰 안내 상자는 유지하고 바깥에 배경색 */
+main.container.request-complete { max-width:none; min-height:calc(100vh - 150px);
+    margin:0; padding:98px 24px 115px; border:0; border-radius:0;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' rx='14' fill='%23fff' stroke='%23E8E3DE' stroke-width='2'/%3E%3C/svg%3E") no-repeat center 48px / min(650px, calc(100% - 24px)) calc(100% - 113px), #F7F6F4; }
+main.request-complete h2 { font-size:19px; }
+
+
+/* ===== 도서 신청 태그 검색 ===== */
+
+.request-tag-search {
+    margin-bottom: 12px;
+}
+
+.request-tag-search input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #E8E3DE;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 14px;
+}
+
+.request-tag-search input:focus {
+    outline: none;
+    border-color: #B49A65;
+}
+
+.request-tag-count {
+    margin-bottom: 12px;
+    color: #777;
+    font-size: 13px;
+}
+
+.request-tag-count strong {
+    color: #927A4B;
+    font-size: 14px;
+}
+
+.request-tag-empty {
+    margin-top: 12px;
+    padding: 15px;
+    text-align: center;
+    color: #888;
+    background: #F7F6F4;
+    border-radius: 8px;
+    font-size: 13px;
+}

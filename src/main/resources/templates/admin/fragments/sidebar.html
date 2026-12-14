@@ -1,0 +1,40 @@
+<aside xmlns:th="http://www.thymeleaf.org" class="admin-sidebar" th:fragment="adminSidebar">
+    <div class="admin-sidebar-title" th:text="#{admin.menu.title}">관리 메뉴</div>
+
+    <nav class="admin-nav">
+        <a th:href="@{/admin}" th:classappend="${currentMenu == 'dashboard'} ? ' active' : ''">
+            <i class="bi bi-grid-1x2"></i>
+            <span th:text="#{admin.menu.dashboard}">대시보드</span>
+        </a>
+
+        <a th:href="@{/admin/members}" th:classappend="${currentMenu == 'members'} ? ' active' : ''">
+            <i class="bi bi-people"></i>
+            <span th:text="#{admin.menu.members}">회원 관리</span>
+        </a>
+
+        <a th:href="@{/admin/books}" th:classappend="${currentMenu == 'books'} ? ' active' : ''">
+            <i class="bi bi-book"></i>
+            <span th:text="#{admin.menu.books}">도서 관리</span>
+        </a>
+
+        <a th:href="@{/admin/book-requests}" th:classappend="${currentMenu == 'bookRequests'} ? ' active' : ''">
+            <i class="bi bi-journal-plus"></i>
+            <span th:text="#{admin.menu.bookRequests}">도서 신청 관리</span>
+        </a>
+
+        <a th:href="@{/admin/tags}" th:classappend="${currentMenu == 'tags'} ? ' active' : ''">
+            <i class="bi bi-tags"></i>
+            <span th:text="#{admin.menu.tags}">태그 관리</span>
+        </a>
+
+        <a th:href="@{/admin/inquiries}" th:classappend="${currentMenu == 'inquiries'} ? ' active' : ''">
+            <i class="bi bi-chat-left-text"></i>
+            <span th:text="#{admin.menu.inquiries}">문의 관리</span>
+        </a>
+
+        <a th:href="@{/admin/notices}" th:classappend="${currentMenu == 'notices'} ? ' active' : ''">
+            <i class="bi bi-megaphone"></i>
+            <span th:text="#{admin.menu.notices}">공지사항 관리</span>
+        </a>
+    </nav>
+</aside>

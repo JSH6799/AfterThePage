@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title>After the Page</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+
+<body>
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main>
+        <!-- 1. 사이트 소개 및 도서 검색 -->
+        <section class="main-intro">
+            <div class="container">
+                <div class="intro-content">
+                    <p class="intro-brand">AFTER THE PAGE</p>
+                    <h1 class="intro-title" th:text="#{main.intro.title}">
+                        책을 찾고, 읽고, 기록하다
+                    </h1>
+                    <p class="intro-description" th:utext="#{main.intro.description}">
+                        책 검색부터 나만의 서재 관리와 독서 기록까지.
+                        독서에 필요한 모든 것을 한 곳에서 관리해 보세요.
+                    </p>
+
+                    <!-- 도서 검색 -->
+                    <div class="book-search">
+                        <form th:action="@{/books}" method="get">
+                            <div class="input-group">
+                                <input type="text" class="form-control" name="keyword" th:placeholder="#{main.search.placeholder}">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-search"></i>
+                                    <span th:text="#{main.search.button}">검색</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 추천 도서 -->
+        <section class="recommended-books">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 th:text="#{main.recommended.title}">추천 도서</h2>
+                        <p th:text="#{main.recommended.description}">최근 독서 기록에서 발견한 책</p>
+                    </div>
+                    <a th:href="@{/books}" th:text="#{main.recommended.more}">전체 보기</a>
+                </div>
+
+                <div class="book-list">
+                    <!-- 실제 추천 도서 -->
+                    <a class="book-card" th:each="book : ${recommendedBooks}" th:href="@{/books/{bookId}(bookId=${book.bookId})}">
+                        <div class="book-cover">
+                            <img th:if="${book.coverImage != null and !#strings.isEmpty(book.coverImage)}"
+                                 th:src="${book.coverImage}" th:alt="${book.title}">
+                            <div th:unless="${book.coverImage != null and !#strings.isEmpty(book.coverImage)}"
+                                 class="book-cover-empty" th:text="#{main.book.noCover}">
+                                표지 없음
+                            </div>
+                        </div>
+
+                        <div class="book-info">
+                            <p class="book-title" th:text="${book.title}">도서명</p>
+                            <p class="book-author">
+                                <span th:each="author, stat : ${book.authors}">
+                                    <span th:text="${author.authorName}">저자</span>
+                                    <span th:if="${!stat.last}">, </span>
+                                </span>
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- 추천 도서가 없는 경우 -->
+                    <p class="main-empty" th:if="${#lists.isEmpty(recommendedBooks)}" th:text="#{main.recommended.empty}">
+                        아직 독서 기록이 등록된 도서가 없습니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 인기 도서 -->
+        <section class="popular-books">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 th:text="#{main.popular.title}">인기 도서</h2>
+                        <p th:text="#{main.popular.description}">회원들이 현재 많이 읽고 있는 책</p>
+                    </div>
+                    <a th:href="@{/books}" th:text="#{main.popular.more}">전체 보기</a>
+                </div>
+                <div class="book-list">
+                    <!-- 실제 인기 도서 -->
+                    <a class="book-card" th:each="book : ${popularBooks}" th:href="@{/books/{bookId}(bookId=${book.bookId})}">
+                        <div class="book-cover">
+                            <img th:if="${book.coverImage != null and !#strings.isEmpty(book.coverImage)}"
+                                 th:src="${book.coverImage}" th:alt="${book.title}">
+                            <div th:unless="${book.coverImage != null and !#strings.isEmpty(book.coverImage)}"
+                                 class="book-cover-empty" th:text="#{main.book.noCover}">
+                                표지 없음
+                            </div>
+                        </div>
+                        <div class="book-info">
+                            <p class="book-title" th:text="${book.title}">도서명</p>
+                            <p class="book-author">
+                                <span th:each="author, stat : ${book.authors}">
+                                    <span th:text="${author.authorName}">저자</span>
+                                    <span th:if="${!stat.last}">, </span>
+                                </span>
+                            </p>
+                        </div>
+                    </a>
+
+                    <!-- 인기 도서가 없는 경우 -->
+                    <p class="main-empty" th:if="${#lists.isEmpty(popularBooks)}" th:text="#{main.popular.empty}">
+                        현재 읽고 있는 도서가 없습니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 공개 독서 기록 및 인기 태그 -->
+        <section class="public-content">
+            <div class="container">
+                <div class="public-content-list">
+                    <!-- 공개 독서 기록 -->
+                    <div class="public-records">
+                        <div class="section-header">
+                            <div>
+                                <h2 th:text="#{main.publicRecords.title}">공개 독서 기록</h2>
+                                <p th:text="#{main.publicRecords.description}">회원들이 공개한 최근 독서 기록</p>
+                            </div>
+                            <a th:href="@{/records}" th:text="#{main.publicRecords.more}">전체 보기</a>
+                        </div>
+
+                        <div class="record-list">
+                            <!-- 실제 공개 독서 기록 -->
+                            <a class="record-card record-card-link" th:each="record : ${recentPublicRecords}"
+                               th:href="@{/records/{readingId}(readingId=${record.readingId})}">
+                                <div class="record-meta">
+                                    <p class="record-writer" th:text="${record.nickname}">작성자 닉네임</p>
+                                    <p class="record-date" th:text="${#temporals.format(record.createdAt, 'yyyy.MM.dd')}">
+                                        작성일
+                                    </p>
+                                </div>
+                                <p class="record-title" th:text="${record.content}">독서 감상 내용</p>
+                                <p class="record-book" th:text="${record.title}">책 제목</p>
+                            </a>
+
+                            <!-- 공개 기록이 없는 경우 -->
+                            <p class="main-empty" th:if="${#lists.isEmpty(recentPublicRecords)}" th:text="#{main.publicRecords.empty}">
+                                아직 공개된 독서 기록이 없습니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 인기 태그 -->
+                    <div class="popular-tags">
+                        <div class="section-header">
+                            <div>
+                                <h2 th:text="#{main.popularTags.title}">인기 태그</h2>
+                                <p th:text="#{main.popularTags.description}">최근 독서 기록에서 많이 사용된 태그</p>
+                            </div>
+                        </div>
+
+                        <div class="tag-list">
+                            <!-- 실제 인기 태그 -->
+                            <a th:each="tag : ${popularTags}" th:href="@{/books(tagId=${tag.tagId})}"
+                               class="tag-item" th:text="|#${tag.tagName}|">
+                                #태그
+                            </a>
+                            <!-- 인기 태그가 없는 경우 -->
+                            <p class="main-empty" th:if="${#lists.isEmpty(popularTags)}" th:text="#{main.popularTags.empty}">
+                                아직 인기 태그가 없습니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

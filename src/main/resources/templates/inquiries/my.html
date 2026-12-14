@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{inquiry.my.title}">내 문의 내역</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/inquiry.css}">
+</head>
+<body>
+    <th:block th:replace="~{fragments/header :: header}"></th:block>
+    <main class="inquiry-container">
+        <div class="inquiry-page-title">
+            <h2 th:text="#{inquiry.my.title}">내 문의 내역</h2>
+            <p th:text="#{inquiry.my.subtitle}">작성한 문의와 답변을 확인할 수 있습니다.</p>
+        </div>
+
+        <div class="inquiry-list-header">
+            <span>
+                <strong th:text="${#lists.size(inquiries)}">0</strong>
+                <span th:text="#{inquiry.count}">건</span>
+            </span>
+
+            <a th:href="@{/inquiries/new}" class="btn btn-primary" th:text="#{inquiry.action.new}">문의하기</a>
+        </div>
+
+        <section class="inquiry-list-section">
+            <div th:if="${#lists.isEmpty(inquiries)}" class="inquiry-empty">
+                <p th:text="#{inquiry.empty}">등록한 문의가 없습니다.</p>
+                <a th:href="@{/inquiries/new}" th:text="#{inquiry.action.first}">첫 문의 작성하기</a>
+            </div>
+
+            <div th:unless="${#lists.isEmpty(inquiries)}" class="inquiry-list">
+                <a th:each="inquiry : ${inquiries}" th:href="@{/inquiries/{id}(id=${inquiry.inquiryId})}" class="inquiry-list-item">
+                    <div class="inquiry-list-content">
+                        <strong th:text="${inquiry.title}">문의 제목</strong>
+                        <span th:text="${#temporals.format(inquiry.createdAt, 'yyyy-MM-dd HH:mm')}">작성일</span>
+                    </div>
+
+                    <span class="inquiry-status"
+                          th:classappend="${inquiry.status == 'WAITING'} ? ' waiting' : ' answered'"
+                          th:text="${inquiry.status == 'WAITING'} ? #{inquiry.status.waiting} : #{inquiry.status.answered}">
+                            미답변
+                    </span>
+                </a>
+            </div>
+        </section>
+    </main>
+    <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>

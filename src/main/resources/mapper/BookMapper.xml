@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.afterthepage.mapper.BookMapper">
+
+    <!-- 도서 검색 조건 -->
+    <sql id="bookSearchCondition">
+        <where>
+            <!-- 검색어 -->
+            <if test="search.keyword != null and search.keyword != ''">
+                <choose>
+                    <!-- 제목 검색 -->
+                    <when test="search.searchType == 'TITLE'">
+                        and b.title like concat('%', #{search.keyword}, '%')
+                    </when>
+                    <!-- 저자명 검색 -->
+                    <when test="search.searchType == 'AUTHOR'">
+                        and exists (
+                            select 1
+                            from book_author ba
+                            join author a on ba.author_id = a.author_id
+                            where ba.book_id = b.book_id
+                            and a.author_name like concat('%', #{search.keyword}, '%')
+                        )
+                    </when>
+                    <!-- 출판사 검색 -->
+                    <when test="search.searchType == 'PUBLISHER'">
+                        and exists (
+                            select 1
+                            from book_edition be
+                            where be.book_id = b.book_id
+                            and be.publisher like concat('%', #{search.keyword}, '%')
+                        )
+                    </when>
+                </choose>
+            </if>
+            <!-- 태그 검색 -->
+            <if test="search.tagId != null">
+                and exists (
+                    select 1
+                    from book_tag bt
+                    where bt.book_id = b.book_id
+                    and bt.tag_id = #{search.tagId}
+                )
+            </if>
+        </where>
+    </sql>
+
+    <!-- 도서 목록 조회 -->
+    <select id="findBookList" resultMap="bookListResultMap">
+        select b.book_id as bookId, b.title as title,
+               (select be.publisher
+                from book_edition be
+                where be.book_id = b.book_id
+                order by be.published_at desc, be.edition_id desc
+                limit 1) as publisher,
+                (select be.cover_image
+                 from book_edition be
+                 where be.book_id = b.book_id
+                 order by be.published_at desc, be.edition_id desc
+                 limit 1) as coverImage,
+                (select count(*)
+                 from book_edition be
+                 where be.book_id = b.book_id) as editionCount
+        from book b
+        <include refid="bookSearchCondition" />
+        <choose>
+            <when test="search.sortType == 'TITLE_ASC'">
+                order by b.title asc, b.book_id asc
+            </when>
+            <when test="search.sortType == 'TITLE_DESC'">
+                order by b.title desc, b.book_id desc
+            </when>
+            <when test="search.sortType == 'OLDEST'">
+                order by b.created_at asc, b.book_id asc
+            </when>
+            <otherwise>
+                order by b.created_at desc, b.book_id desc
+            </otherwise>
+        </choose>
+        limit #{search.pageSize} offset #{offset}
+    </select>
+
+    <!-- 도서 목록 DTO 매핑 -->
+    <resultMap id="bookListResultMap" type="com.afterthepage.dto.BookListDTO">
+        <id property="bookId" column="bookId"/>
+        <result property="title" column="title"/>
+        <result property="publisher" column="publisher"/>
+        <result property="coverImage" column="coverImage"/>
+        <result property="editionCount" column="editionCount"/>
+        <!-- 저자 목록 -->
+        <collection property="authors" ofType="com.afterthepage.dto.AuthorDTO" column="bookId" select="findAuthorsByBookId"/>
+        <!-- 태그 목록 -->
+        <collection property="tags" ofType="com.afterthepage.dto.TagDTO" column="bookId" select="findTagsByBookId"/>
+    </resultMap>
+
+    <!-- 도서 검색 결과 개수 조회 -->
+    <select id="countBooks" resultType="int">
+        select count(*) from book b
+        <include refid="bookSearchCondition"/>
+    </select>
+
+    <!-- 도서 상세 정보 조회 -->
+    <select id="findBookDetailById" resultMap="bookDetailResultMap">
+        select b.book_id as bookId, b.title as title, b.original_title as originalTitle
+        from book b
+        where b.book_id = #{bookId}
+    </select>
+
+    <!-- 도서별 판본 조회 -->
+    <select id="findEditionsByBookId" resultType="com.afterthepage.dto.BookEditionDTO">
+        select edition_id as editionId, book_id as bookId, isbn, publisher, translator, published_at as publishedAt, format,
+               description, cover_image as coverImage, created_at as createdAt, updated_at as updatedAt
+        from book_edition
+        where book_id = #{bookId}
+        order by published_at desc, edition_id desc
+    </select>
+
+    <!-- 도서별 구매 링크 목록 조회 -->
+    <select id="findPurchaseLinksByBookId" resultType="com.afterthepage.dto.BookPurchaseLinkDTO">
+        select pl.purchase_link_id as purchaseLinkId, pl.edition_id as editionId, pl.store_name as storeName, pl.book_type as bookType,
+               pl.purchase_url as purchaseUrl, pl.created_at as createdAt, pl.updated_at as updatedAt
+        from book_purchase_link pl
+        join book_edition be on pl.edition_id = be.edition_id
+        where be.book_id = #{bookId}
+        order by pl.edition_id asc, pl.purchase_link_id asc
+    </select>
+
+    <!-- 도서별 저자 목록 조회 -->
+    <select id="findAuthorsByBookId" resultType="com.afterthepage.dto.AuthorDTO">
+        select a.author_id as authorId, a.author_name as authorName
+        from book_author ba
+        join author a on ba.author_id = a.author_id
+        where ba.book_id = #{bookId}
+        order by ba.sort_order asc
+    </select>
+
+    <!-- 도서별 태그 목록 조회 -->
+    <select id="findTagsByBookId" resultType="com.afterthepage.dto.TagDTO">
+        select t.tag_id as tagId, t.tag_name as tagName, t.category as category, t.enabled as enabled
+        from book_tag bt
+        join tag t on bt.tag_id = t.tag_id
+        where bt.book_id = #{bookId}
+          and t.enabled = true
+          and t.proposal_status = 'APPROVED'
+        order by t.tag_name asc
+    </select>
+
+    <!-- 활성화 된 전체 태그 조회 -->
+    <select id="findEnabledTags" resultType="com.afterthepage.dto.TagDTO">
+        select tag_id as tagId, tag_name as tagName, category, enabled
+        from tag
+        where enabled = true
+          and proposal_status = 'APPROVED'
+        order by tag_name asc
+    </select>
+
+    <!-- 도서 상세 정보 DTO 매핑 -->
+    <resultMap id="bookDetailResultMap" type="com.afterthepage.dto.BookDetailDTO">
+        <id property="bookId" column="bookId"/>
+        <result property="title" column="title"/>
+        <result property="originalTitle" column="originalTitle"/>
+        <!-- 저자 목록 -->
+        <collection property="authors" ofType="com.afterthepage.dto.AuthorDTO" column="bookId" select="findAuthorsByBookId"/>
+        <!-- 판본 목록 -->
+        <collection property="editions" ofType="com.afterthepage.dto.BookEditionDTO" column="bookId" select="findEditionsByBookId"/>
+        <!-- 태그 목록 -->
+        <collection property="tags" ofType="com.afterthepage.dto.TagDTO" column="bookId" select="findTagsByBookId"/>
+        <!-- 구매 링크 목록 -->
+        <collection property="purchaseLinks" ofType="com.afterthepage.dto.BookPurchaseLinkDTO" column="bookId" select="findPurchaseLinksByBookId"/>
+    </resultMap>
+
+    <!-- 내 서재 DTO 매핑 -->
+    <resultMap id="libraryBookResultMap" type="com.afterthepage.dto.LibraryBookDTO">
+        <id property="libraryId" column="libraryId"/>
+        <result property="editionId" column="editionId"/>
+        <result property="bookId" column="bookId"/>
+        <result property="title" column="title"/>
+        <result property="publisher" column="publisher"/>
+        <result property="coverImage" column="coverImage"/>
+        <result property="format" column="format"/>
+        <result property="createdAt" column="createdAt"/>
+        <result property="readingStatus" column="readingStatus"/>
+        <result property="readingId" column="readingId"/>
+
+        <!-- 저자 목록 -->
+        <collection property="authors" ofType="com.afterthepage.dto.AuthorDTO" column="bookId" select="findAuthorsByBookId"/>
+
+        <!-- 태그 목록 -->
+        <collection property="tags" ofType="com.afterthepage.dto.TagDTO" column="bookId" select="findTagsByBookId"/>
+    </resultMap>
+
+    <select id="findLibraryBooksByMemberId" resultMap="libraryBookResultMap">
+        select pl.library_id as libraryId, pl.edition_id as editionId, pl.created_at as createdAt, be.book_id as bookId, b.title as title,
+               be.publisher as publisher, be.cover_image as coverImage, be.format as format, coalesce(rs.status, 'NOT_STARTED') as readingStatus,
+               rs.reading_id as readingId
+        from personal_library pl
+        join book_edition be on pl.edition_id = be.edition_id
+        join book b on be.book_id = b.book_id
+        left join reading_session rs on rs.reading_id = (
+            select rs2.reading_id
+            from reading_session rs2
+            where rs2.member_id = pl.member_id
+            and rs2.edition_id = pl.edition_id
+            order by rs2.created_at desc, rs2.reading_id desc
+            limit 1
+        )
+        <where>
+            pl.member_id = #{memberId}
+            <!-- 제목 검색 -->
+            <if test="search.keyword != null and search.keyword != '' and search.searchType == 'TITLE'">
+                and b.title like concat('%', #{search.keyword}, '%')
+            </if>
+            <!-- 저자명 검색 -->
+            <if test="search.keyword != null and search.keyword != '' and search.searchType == 'AUTHOR'">
+                and exists (
+                    select 1
+                    from book_author ba
+                    join author a on ba.author_id = a.author_id
+                    where ba.book_id = b.book_id
+                    and a.author_name like concat('%', #{search.keyword}, '%')
+                )
+            </if>
+            <!-- 독서 상태 필터 -->
+            <if test="search.readingStatus != null and search.readingStatus != ''">
+                and coalesce(rs.status, 'NOT_STARTED') = #{search.readingStatus}
+            </if>
+        </where>
+        <!-- 정렬 -->
+        <choose>
+            <when test="search.sortType == 'OLDEST'">
+                order by pl.created_at asc, pl.library_id asc
+            </when>
+            <when test="search.sortType == 'TITLE'">
+                order by b.title asc, pl.library_id desc
+            </when>
+            <otherwise>
+                order by pl.created_at desc, pl.library_id desc
+            </otherwise>
+        </choose>
+    </select>
+
+    <!-- 내 서재에 도서 추가 -->
+    <insert id="insertLibraryBook">
+        insert ignore into personal_library (member_id, edition_id)
+        select #{memberId}, book_edition.edition_id
+        from book_edition
+        where edition_id = #{editionId} and book_id = #{bookId}
+    </insert>
+
+    <!-- 내 서재에서 도서 삭제 -->
+    <delete id="deleteLibraryBook">
+        delete from personal_library where member_id = #{memberId} and library_id = #{libraryId}
+    </delete>
+
+    <!-- 저자 목록 조회 -->
+    <select id="findAllAuthors" resultType="com.afterthepage.dto.AuthorDTO">
+        select author_id as authorId, author_name as authorName, created_at as createdAt, updated_at as updatedAt
+        from author
+        order by author_name asc
+    </select>
+
+    <!-- 메인 추천 도서: 최근 독서 기록이 등록된 책 -->
+    <select id="findRecommendedBooks" resultMap="bookListResultMap">
+        select b.book_id as bookId,
+               b.title as title,
+               (select be.publisher
+                from book_edition be
+                where be.book_id = b.book_id
+                order by be.published_at desc, be.edition_id desc
+                limit 1) as publisher,
+               (select be.cover_image
+                from book_edition be
+                where be.book_id = b.book_id
+                order by be.published_at desc, be.edition_id desc
+                limit 1) as coverImage,
+               (select count(*)
+                from book_edition be
+                where be.book_id = b.book_id) as editionCount
+        from book b
+        join (
+            select be.book_id, max(rr.created_at) as latestRecordAt
+            from reading_record rr
+            join reading_session rs on rr.reading_id = rs.reading_id
+            join member m on rs.member_id = m.member_id
+            join book_edition be on rs.edition_id = be.edition_id
+            where m.enabled = 1
+            group by be.book_id
+        ) recent on b.book_id = recent.book_id
+        order by recent.latestRecordAt desc, b.book_id desc
+        limit 4
+    </select>
+
+    <!-- 메인 인기 도서: 현재 읽고 있는 회원이 많은 책 -->
+    <select id="findPopularBooks" resultMap="bookListResultMap">
+        select b.book_id as bookId, b.title as title,
+               (select be.publisher
+                from book_edition be
+                where be.book_id = b.book_id
+                order by be.published_at desc, be.edition_id desc
+                limit 1) as publisher,
+               (select be.cover_image
+                from book_edition be
+                where be.book_id = b.book_id
+                order by be.published_at desc, be.edition_id desc
+                limit 1) as coverImage,
+               (select count(*)
+                from book_edition be
+                where be.book_id = b.book_id) as editionCount
+        from book b
+        join book_edition be on b.book_id = be.book_id
+        join reading_session rs on be.edition_id = rs.edition_id
+        join member m on rs.member_id = m.member_id
+        where rs.status = 'READING' and m.enabled = 1
+        group by b.book_id, b.title
+        order by count(distinct rs.reading_id) desc, max(rs.updated_at) desc, b.book_id desc
+        limit 4
+    </select>
+
+    <!-- 메인 인기 태그: 독서 기록이 있는 도서에 연결된 태그 -->
+    <select id="findPopularTags" resultType="com.afterthepage.dto.TagDTO">
+        select t.tag_id as tagId, t.tag_name as tagName, t.category as category, t.enabled as enabled
+        from tag t
+        join book_tag bt on t.tag_id = bt.tag_id
+        join book b on bt.book_id = b.book_id
+        join book_edition be on b.book_id = be.book_id
+        join reading_session rs on be.edition_id = rs.edition_id
+        join reading_record rr on rs.reading_id = rr.reading_id
+        join member m on rs.member_id = m.member_id
+        where t.enabled = 1
+          and t.proposal_status = 'APPROVED'
+          and m.enabled = 1
+        group by t.tag_id, t.tag_name, t.category, t.enabled
+        order by count(distinct rs.reading_id) desc, t.tag_name asc
+        limit 6
+    </select>
+
+</mapper>

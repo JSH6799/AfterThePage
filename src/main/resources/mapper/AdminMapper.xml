@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.afterthepage.mapper.AdminMapper">
+
+    <!-- 관리자 대시보드 통계 조회 -->
+    <select id="findDashboardStats" resultType="com.afterthepage.dto.AdminDashboardDTO">
+        select
+            (select count(*) from member) as totalMemberCount,
+            (select count(*) from member where enabled = 1) as activeMemberCount,
+            (select count(*) from book) as totalBookCount,
+            (select count(*) from reading_session) as totalReadingCount,
+            (select count(*) from reading_note
+             where visibility = 'PUBLIC') as publicRecordCount
+    </select>
+
+    <!-- 관리자 회원 목록 조회 -->
+    <select id="findAdminMembers" parameterType="com.afterthepage.dto.AdminMemberSearchDTO" resultType="com.afterthepage.dto.AdminMemberDTO">
+        select
+            member_id as memberId,
+            user_id as userId,
+            nickname,
+            email,
+            role,
+            enabled,
+            created_at as createdAt
+        from member
+        <where>
+            <if test="keyword != null and keyword != ''">
+                <choose>
+                    <when test="searchType == 'userId'">
+                        and user_id like concat('%', #{keyword}, '%')
+                    </when>
+                    <when test="searchType == 'nickname'">
+                        and nickname like concat('%', #{keyword}, '%')
+                    </when>
+                    <when test="searchType == 'email'">
+                        and email like concat('%', #{keyword}, '%')
+                    </when>
+                </choose>
+            </if>
+            <if test="status == 'ACTIVE'">
+                and enabled = 1
+            </if>
+            <if test="status == 'INACTIVE'">
+                and enabled = 0
+            </if>
+        </where>
+        order by created_at desc
+        limit #{offset}, #{pageSize}
+    </select>
+
+    <!-- 관리자 회원 수 조회 -->
+    <select id="countAdminMembers" parameterType="com.afterthepage.dto.AdminMemberSearchDTO" resultType="long">
+        select count(*) from member
+        <where>
+            <if test="keyword != null and keyword != ''">
+                <choose>
+                    <when test="searchType == 'userId'">
+                        and user_id like concat('%', #{keyword}, '%')
+                    </when>
+                    <when test="searchType == 'nickname'">
+                        and nickname like concat('%', #{keyword}, '%')
+                    </when>
+                    <when test="searchType == 'email'">
+                        and email like concat('%', #{keyword}, '%')
+                    </when>
+                </choose>
+            </if>
+            <if test="status == 'ACTIVE'">
+                and enabled = 1
+            </if>
+            <if test="status == 'INACTIVE'">
+                and enabled = 0
+            </if>
+        </where>
+    </select>
+
+    <!-- 회원 활성화 상태 변경 -->
+    <update id="updateMemberEnabled">
+        update member
+        set enabled = #{enabled}, updated_at = CURRENT_TIMESTAMP
+        where member_id = #{memberId}
+    </update>
+
+
+    <!-- 관리자 회원 상세 정보 및 활동 통계 -->
+    <select id="findAdminMemberById"
+            resultType="com.afterthepage.dto.AdminMemberDTO">
+        select
+            m.member_id as memberId,
+            m.user_id as userId,
+            m.nickname,
+            m.email,
+            m.profile_image as profileImage,
+            m.role,
+            m.enabled,
+            m.created_at as createdAt,
+            m.updated_at as updatedAt,
+
+            (select count(*)
+             from reading_session rs
+             where rs.member_id = m.member_id) as readingCount,
+
+            (select count(*)
+             from reading_note rn
+             join reading_session rs on rn.reading_id = rs.reading_id
+             where rs.member_id = m.member_id) as recordCount,
+
+            (select count(*)
+             from book_request br
+             where br.member_id = m.member_id) as bookRequestCount,
+
+            (select count(*)
+             from inquiry i
+             where i.member_id = m.member_id
+               and i.enabled = true) as inquiryCount
+
+        from member m
+        where m.member_id = #{memberId}
+    </select>
+
+
+    <!-- 회원별 최근 독서 내역 -->
+    <select id="findMemberReadingSessions"
+            resultType="com.afterthepage.dto.ReadingSessionDTO">
+        select
+            rs.reading_id as readingId,
+            rs.member_id as memberId,
+            rs.status,
+            rs.started_at as startedAt,
+            rs.ended_at as endedAt,
+            b.book_id as bookId,
+            b.title
+        from reading_session rs
+        join book_edition be on rs.edition_id = be.edition_id
+        join book b on be.book_id = b.book_id
+        where rs.member_id = #{memberId}
+        order by rs.started_at desc, rs.reading_id desc
+        limit 5
+    </select>
+
+
+    <!-- 회원별 최근 도서 신청 내역 -->
+    <select id="findMemberBookRequests"
+            resultType="com.afterthepage.dto.BookRequestDTO">
+        select
+            request_id as requestId,
+            member_id as memberId,
+            title,
+            status,
+            reject_reason as rejectReason,
+            created_at as createdAt,
+            reviewed_at as reviewedAt
+        from book_request
+        where member_id = #{memberId}
+        order by created_at desc
+        limit 5
+    </select>
+
+
+    <!-- 회원별 최근 문의 내역 -->
+    <select id="findMemberInquiries" resultType="com.afterthepage.dto.InquiryDTO">
+        select i.inquiry_id as inquiryId, i.member_id as memberId, i.title, i.status,
+               i.created_at as createdAt, r.reply_id as replyId, r.content as replyContent
+        from inquiry i
+        left join inquiry_reply r on i.inquiry_id = r.inquiry_id and r.enabled = true
+        where i.member_id = #{memberId} and i.enabled = true
+        order by i.created_at desc
+        limit 5
+    </select>
+
+</mapper>

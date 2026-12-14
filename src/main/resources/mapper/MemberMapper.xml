@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.afterthepage.mapper.MemberMapper">
+
+    <select id="findByUserId" resultType="com.afterthepage.dto.MemberDTO">
+        select * from member where user_id = #{userId}
+    </select>
+
+    <select id="findByMemberId" resultType="com.afterthepage.dto.MemberDTO">
+        select * from member where member_id = #{memberId}
+    </select>
+
+    <insert id="insertMember">
+        insert into member (user_id, password, nickname, email, profile_image, role)
+        value (#{userId},#{password},#{nickname},#{email},#{profileImage}, #{role})
+    </insert>
+
+    <select id="countByUserId" resultType="int">
+        select count(*) from member where user_id = #{userId}
+    </select>
+
+    <select id="countByNickname" resultType="int">
+        select count(*) from member where nickname = #{nickname}
+    </select>
+
+    <select id="countByEmail" resultType="int">
+        select count(*) from member where email = #{email}
+    </select>
+
+    <!-- 마이페이지 독서 활동 통계 조회 -->
+    <select id="findMyPageStats" resultType="com.afterthepage.dto.MyPageStatsDTO">
+        select (
+            select count(distinct be.book_id)
+            from reading_session rs
+            join book_edition be on rs.edition_id = be.edition_id
+            where rs.member_id = #{memberId} and rs.status = 'COMPLETED'
+        ) as readBookCount,
+            (
+                select (
+                    select count(*)
+                    from reading_record rr
+                    join reading_session rs on rr.reading_id = rs.reading_id
+                    where rs.member_id = #{memberId})
+                +
+                    (select  count(*)
+                     from reading_note rn
+                     join reading_session rs on rn.reading_id = rs.reading_id
+                     where rs.member_id = #{memberId})
+            ) as readingRecordCount,
+            (
+                select count(distinct be.book_id)
+                from personal_library pl
+                join book_edition be on pl.edition_id = be.edition_id
+                where pl.member_id = #{memberId}
+            ) as libraryBookCount,
+            (select
+                 (select count(*)
+                  from reading_record rr
+                  join reading_session rs on rr.reading_id = rs.reading_id
+                  where rs.member_id = #{memberId}
+                and rr.visibility = 'PUBLIC')
+             +
+                 (select count(*)
+                  from reading_note rn
+                  join reading_session rs on rn.reading_id = rs.reading_id
+                  where rs.member_id = #{memberId} and rn.visibility = 'PUBLIC')
+            ) as publicRecordCount,
+               -- 받은 하트 반응 수
+               (
+                   (select count(*)
+                    from record_reaction rre
+                    join reading_record rr on rre.record_id = rr.record_id
+                    join reading_session rs on rr.reading_id = rs.reading_id
+                    where rs.member_id = #{memberId} and rre.member_id != #{memberId} and rre.emoji_code = 'HEART')
+                       +
+                   (select count(*)
+                    from note_reaction nr
+                    join reading_note rn on nr.note_id = rn.note_id
+                    join reading_session rs on rn.reading_id = rs.reading_id
+                    where rs.member_id = #{memberId} and nr.member_id != #{memberId} and nr.emoji_code = 'HEART')
+                   ) as heartReactionCount,
+
+               -- 받은 행복 반응 수
+               (
+                   (select count(*)
+                    from record_reaction rre
+                    join reading_record rr on rre.record_id = rr.record_id
+                    join reading_session rs on rr.reading_id = rs.reading_id
+                    where rs.member_id = #{memberId} and rre.member_id != #{memberId} and rre.emoji_code = 'HAPPY')
+                       +
+                   (select count(*)
+                    from note_reaction nr
+                    join reading_note rn on nr.note_id = rn.note_id
+                    join reading_session rs on rn.reading_id = rs.reading_id
+                    where rs.member_id = #{memberId} and nr.member_id != #{memberId} and nr.emoji_code = 'HAPPY')
+                   ) as happyReactionCount,
+
+               -- 받은 책 반응 수
+               (
+                   (select count(*)
+                    from record_reaction rre
+                    join reading_record rr on rre.record_id = rr.record_id
+                    join reading_session rs on rr.reading_id = rs.reading_id
+                    where rs.member_id = #{memberId} and rre.member_id != #{memberId} and rre.emoji_code = 'BOOK')
+                       +
+                   (select count(*)
+                    from note_reaction nr
+                    join reading_note rn on nr.note_id = rn.note_id
+                    join reading_session rs on rn.reading_id = rs.reading_id
+                    where rs.member_id = #{memberId} and nr.member_id != #{memberId} and nr.emoji_code = 'BOOK')
+                   ) as bookReactionCount
+    </select>
+
+    <!-- 현재 회원을 제외한 닉네임 중복 확인 -->
+    <select id="countByNicknameExceptMember" resultType="int">
+        select count(*) from member where nickname = #{nickname} and member_id != #{memberId}
+    </select>
+
+    <!-- 마이페이지 프로필 수정 -->
+    <update id="updateProfile">
+        update member
+        <set>
+            <if test="nickname != null">nickname = #{nickname},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="profileImage != null">profile_image = #{profileImage},</if>
+            <if test="password != null and password != ''">password = #{password},</if>
+            updated_at = now()
+        </set>
+        where member_id = #{memberId}
+    </update>
+
+    <!-- 현재 회원을 제외한 이메일 중복 확인 -->
+    <select id="countByEmailExceptMember" resultType="int">
+        select count(*) from member where email = #{email} and member_id != #{memberId}
+    </select>
+
+    <!-- 회원 탈퇴: 계정 비활성화 -->
+    <update id="withdrawMember">
+        update member
+        set enabled = 0, updated_at = now()
+        where member_id = #{memberId} and enabled = 1
+    </update>
+
+</mapper>

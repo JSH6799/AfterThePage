@@ -1,0 +1,499 @@
+
+/* ========================================
+   공개 독서 기록 페이지
+======================================== */
+
+/* ===== 기본 페이지 ===== */
+
+.record-main {
+    background-color: #F7F6F4;
+    min-height: calc(100vh - 150px);
+    padding: 42px 20px 70px;
+}
+
+.record-main .container {
+    max-width: 1140px;
+}
+
+/* ===== 페이지 제목 ===== */
+
+.record-header {
+    margin-bottom: 36px;
+}
+
+.record-header h1 {
+    margin: 0 0 10px;
+    color: #333333;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.record-header p {
+    margin: 0;
+    color: #99918B;
+    font-size: 15px;
+}
+
+/* ===== 검색 영역 ===== */
+
+.record-search-section {
+    max-width: 640px;
+    margin: 0 auto 40px;
+}
+
+.record-search-bar {
+    display: flex;
+    width: 100%;
+    height: 52px;
+    overflow: hidden;
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.record-search-bar input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 18px;
+    border: none;
+    outline: none;
+    color: #444444;
+    font-size: 14px;
+}
+
+.record-search-bar input::placeholder {
+    color: #B5ADA6;
+}
+
+.record-search-bar button {
+    width: 56px;
+    flex-shrink: 0;
+    border: none;
+    background-color: #B49A65;
+    color: #FFFFFF;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.record-search-bar button:hover {
+    background-color: #A58A56;
+}
+
+/* ===== 목록 제목 ===== */
+
+.record-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.record-list-header h2 {
+    margin: 0 0 7px;
+    color: #38332F;
+    font-size: 21px;
+    font-weight: 600;
+}
+
+.record-list-header p {
+    margin: 0;
+    color: #A39A92;
+    font-size: 14px;
+}
+
+.record-list-header strong {
+    margin: 0 4px;
+    color: #B47C72;
+    font-weight: 600;
+}
+
+/* ===== 기록 목록 ===== */
+
+.record-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ===== 기록 카드 ===== */
+
+.record-list .record-card {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+
+    width: 100%;
+    min-height: 220px;
+
+    padding: 18px 22px;
+    margin: 0;
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 15px;
+}
+
+/* ===== 도서 표지 링크 ===== */
+
+.record-list .record-cover-link {
+    display: block;
+
+    flex: 0 0 130px;
+    width: 130px;
+    height: 184px;
+
+    align-self: center;
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+/* ===== 도서 표지 영역 ===== */
+
+.record-list .record-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    box-sizing: border-box;
+
+    background-color: #F2F0ED;
+    border-radius: 9px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.08);
+}
+
+/* 실제 표지 이미지 */
+
+.record-list .record-cover img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* 표지가 없는 경우 */
+
+.record-list .record-cover-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    color: #C9BFB2;
+    font-size: 38px;
+}
+
+/* ===== 기록 정보 ===== */
+
+.record-list .record-info {
+    flex: 1;
+    min-width: 0;
+
+    padding: 0;
+    margin: 0;
+
+    box-sizing: border-box;
+}
+
+/* 도서 제목 */
+
+.record-book-title {
+    margin: 0 0 12px;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.record-book-title a {
+    color: #333333;
+    text-decoration: none;
+}
+
+.record-book-title a:hover {
+    color: #B47C72;
+}
+
+/* ===== 작성자 ===== */
+
+.record-writer {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin: 0 0 13px;
+
+    color: #93877E;
+    font-size: 13px;
+}
+
+.record-writer img {
+    display: block;
+    width: 30px;
+    height: 30px;
+
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* ===== 독서 기간 ===== */
+
+.record-period {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin: 0 0 16px;
+
+    color: #A39A92;
+    font-size: 13px;
+}
+
+.record-period i {
+    font-size: 14px;
+}
+
+/* ===== 감상 미리보기 ===== */
+
+.record-content {
+    display: -webkit-box;
+
+    overflow: hidden;
+    margin: 0 0 14px;
+
+    color: #655D56;
+    font-size: 14px;
+    line-height: 1.6;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+/* ===== 공감 수 ===== */
+
+.record-reaction {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    color: #B47C72;
+    font-size: 14px;
+}
+
+.record-reaction i {
+    font-size: 16px;
+}
+
+/* ========================================
+   검색 결과 없음
+======================================== */
+
+.record-empty {
+    padding: 65px 20px;
+    text-align: center;
+
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 15px;
+}
+
+.record-empty > i {
+    color: #C9BFB2;
+    font-size: 42px;
+}
+
+.record-empty h2 {
+    margin: 18px 0 10px;
+    color: #49413B;
+    font-size: 19px;
+}
+
+.record-empty p {
+    margin-bottom: 20px;
+    color: #99918B;
+    font-size: 14px;
+}
+
+.record-empty a {
+    display: inline-block;
+    padding: 9px 18px;
+
+    color: #FFFFFF;
+    background-color: #B49A65;
+    border-radius: 8px;
+
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* ========================================
+   페이지네이션
+======================================== */
+
+.record-pagination {
+    display: flex;
+    justify-content: center;
+    margin-top: 38px;
+}
+
+.record-pagination .pagination {
+    gap: 5px;
+    margin: 0;
+}
+
+.record-pagination .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 39px;
+    height: 39px;
+    padding: 0 11px;
+
+    color: #8F857B;
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 9px !important;
+
+    font-size: 14px;
+    text-decoration: none;
+    box-shadow: none;
+}
+
+.record-pagination .page-link:hover {
+    color: #A58A56;
+    background-color: #F5F1E9;
+    border-color: #D8C9A8;
+}
+
+.record-pagination .page-item.active .page-link {
+    color: #FFFFFF;
+    background-color: #B49A65;
+    border-color: #B49A65;
+}
+
+.record-pagination .page-item.disabled .page-link {
+    color: #CFC8C1;
+    background-color: #FAF9F7;
+    border-color: #E8E3DE;
+}
+
+/* ========================================
+   태블릿
+======================================== */
+
+@media (max-width: 768px) {
+
+    .record-main {
+        padding: 32px 15px 50px;
+    }
+
+    .record-header h1 {
+        font-size: 25px;
+    }
+
+    .record-search-section {
+        margin-bottom: 32px;
+    }
+
+    .record-list .record-card {
+        gap: 16px;
+        min-height: 170px;
+        padding: 15px;
+    }
+
+    .record-list .record-cover-link {
+        flex-basis: 105px;
+        width: 105px;
+        height: 145px;
+    }
+
+    .record-book-title {
+        margin-bottom: 9px;
+        font-size: 17px;
+    }
+
+    .record-writer {
+        margin-bottom: 9px;
+    }
+
+    .record-period {
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-bottom: 10px;
+        font-size: 12px;
+    }
+
+    .record-content {
+        font-size: 13px;
+        -webkit-line-clamp: 2;
+    }
+}
+
+/* ========================================
+   모바일
+======================================== */
+
+@media (max-width: 480px) {
+
+    .record-list .record-card {
+        gap: 13px;
+        padding: 12px;
+    }
+
+    .record-list .record-cover-link {
+        flex-basis: 85px;
+        width: 85px;
+        height: 125px;
+    }
+
+    .record-cover-empty {
+        font-size: 30px;
+    }
+
+    .record-book-title {
+        font-size: 15px;
+    }
+
+    .record-writer img {
+        width: 25px;
+        height: 25px;
+    }
+
+    .record-writer,
+    .record-period {
+        font-size: 11px;
+    }
+
+    .record-content {
+        font-size: 12px;
+    }
+}
+
+
+/* ===== 배경색·본문 폭·글씨 크기 통일 ===== */
+main.record-main { padding:48px 0 65px; }
+main.record-main .container { max-width:1080px; }
+main .record-header { margin-bottom:28px; }
+@media (max-width:575.98px) { main.record-main { padding:35px 0 50px; } }
+main .record-header h1 { font-size:28px; font-weight:600; margin-bottom:8px; }
+main .record-header p { font-size:14px; }
+@media (max-width:575.98px) { main .record-header h1 { font-size:23px; } }
+main .record-list-header h2, main .record-empty h2 { font-size:19px; }
+main .record-book-title { font-size:16px; }
+main .record-search-bar input, main .record-content, main .record-empty p { font-size:14px; }
+main .record-list-header p, main .record-reaction { font-size:13px; }
+main .record-writer, main .record-period { font-size:12px; }

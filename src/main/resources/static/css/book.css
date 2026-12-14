@@ -1,0 +1,1015 @@
+/* ===== 도서 목록 페이지 ===== */
+
+.book-main {
+    background-color: #F7F6F4;
+    min-height: calc(100vh - 150px);
+    padding: 48px 0 65px;
+}
+
+.book-main > .container {
+    max-width: 1080px;
+}
+
+/* ===== 페이지 제목 ===== */
+
+.book-header {
+    margin-bottom: 28px;
+}
+
+.book-header h1 {
+    font-size: 27px;
+    font-weight: 600;
+    color: #3F4146;
+    margin-bottom: 8px;
+}
+
+.book-header p {
+    color: #737B89;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* ===== 검색 영역 ===== */
+
+.book-search-section {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 32px;
+}
+
+/* 통합 검색바 (유형 + 검색어 + 버튼) */
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 999px;
+    padding: 4px 4px 4px 8px;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.search-bar:focus-within {
+    border-color: #B49A65;
+    box-shadow: 0 0 0 4px rgba(180, 154, 101, .15);
+}
+
+.search-bar__type {
+    flex-shrink: 0;
+    border: 0;
+    border-right: 1px solid #E8E3DE;
+    border-radius: 0;
+    background-color: transparent;
+    color: #3F4146;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+.search-bar__input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background-color: transparent;
+    color: #3F4146;
+    font-size: 14px;
+    padding: 10px 14px;
+}
+
+.search-bar__input::placeholder {
+    color: #A3A8B1;
+}
+
+.search-bar__btn {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    background-color: #B49A65;
+    color: #FFFFFF;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color .15s;
+}
+
+.search-bar__btn:hover {
+    background-color: #9F8553;
+}
+
+.search-bar__btn:focus-visible {
+    outline: 2px solid #9F8553;
+    outline-offset: 2px;
+}
+
+/* 태그 칩 + 정렬 */
+
+.search-filter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-top: 18px;
+}
+
+.tag-chips {
+    display: flex;
+    gap: 8px;
+    min-width: 0;
+    overflow-x: auto;
+    padding-bottom: 4px;
+}
+
+.chip {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.chip input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.chip span {
+    display: inline-block;
+    padding: 5px 13px;
+    border: 1px solid #E8E3DE;
+    border-radius: 999px;
+    background-color: #FFFFFF;
+    color: #777777;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: border-color .15s, background-color .15s, color .15s;
+}
+
+.chip span:hover {
+    border-color: #B49A65;
+    color: #9F8553;
+}
+
+.chip input:checked + span {
+    background-color: #B49A65;
+    border-color: #B49A65;
+    color: #FFFFFF;
+}
+
+.chip input:focus-visible + span {
+    outline: 2px solid #9F8553;
+    outline-offset: 2px;
+}
+
+.search-filter__sort {
+    flex-shrink: 0;
+    width: auto;
+    border: 0;
+    background-color: transparent;
+    color: #777777;
+    font-size: 13px;
+    padding: 6px 28px 6px 8px;
+    cursor: pointer;
+}
+
+.search-filter__sort:focus {
+    box-shadow: none;
+    color: #3F4146;
+}
+
+/* ===== 검색 결과 ===== */
+
+.book-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.book-result-header h2 {
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.book-result-header p {
+    color: #737B89;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.book-result-header strong {
+    color: #B47C72;
+    margin: 0 3px;
+}
+
+/* ===== 도서 카드 ===== */
+
+.book-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 28px 20px;
+}
+
+.book-card {
+    min-width: 0;
+}
+
+.book-cover {
+    width: 70%;
+    aspect-ratio: 3 / 4;
+    background-color: #EEEAE5;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 0 auto 12px;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-cover-empty {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #B49A65;
+    font-size: 30px;
+}
+
+.book-info {
+    min-width: 0;
+}
+
+.book-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #3F4146;
+    margin-bottom: 5px;
+    overflow-wrap: break-word;
+}
+
+.book-author,
+.book-publisher {
+    font-size: 12px;
+    color: #737B89;
+    margin-bottom: 4px;
+}
+
+.book-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.book-tag {
+    font-size: 11px;
+    color: #9B8060;
+    background-color: #F1ECE4;
+    border-radius: 4px;
+    padding: 3px 6px;
+}
+
+/* ===== 검색 결과 없음 ===== */
+
+.book-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: #737B89;
+}
+
+.book-empty i {
+    font-size: 34px;
+    color: #B49A65;
+}
+
+.book-empty p {
+    font-size: 14px;
+    margin-top: 14px;
+    margin-bottom: 0;
+}
+
+/* ===== 페이지네이션 ===== */
+
+.book-pagination {
+    margin-top: 38px;
+}
+
+.book-pagination .pagination {
+    justify-content: center;
+    gap: 5px;
+}
+
+.book-pagination .page-link {
+    color: #737B89;
+    border: none;
+    border-radius: 5px;
+    min-width: 32px;
+    padding: 6px 10px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.book-pagination .page-item.active .page-link {
+    background-color: #B49A65;
+    color: #FFFFFF;
+}
+
+.book-pagination .page-item.disabled .page-link {
+    color: #C5C5C5;
+    background-color: transparent;
+}
+
+/* ===== 태블릿 ===== */
+
+@media (max-width: 991.98px) {
+
+    .book-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px 18px;
+    }
+
+}
+
+/* ===== 모바일 ===== */
+
+@media (max-width: 767.98px) {
+
+    .book-main {
+        padding: 36px 0 50px;
+    }
+
+    .book-header h1 {
+        font-size: 24px;
+    }
+
+    .book-search-section {
+        padding: 18px;
+    }
+
+    .search-bar__type {
+        padding: 8px 8px;
+    }
+
+    .search-filter {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .search-filter__sort {
+        align-self: flex-end;
+    }
+
+    .book-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 14px;
+    }
+
+    .book-title {
+        font-size: 14px;
+    }
+
+}
+/* ===== 도서 상세 페이지 링크 ===== */
+
+.book-cover-link {
+    display: block;
+    text-decoration: none;
+}
+
+.book-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.book-title a:hover {
+    color: #B49A65;
+}
+/* ===== 도서 상세 페이지 ===== */
+
+/* 기본 정보 */
+
+.book-detail-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 36px;
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+    padding: 36px;
+    margin-bottom: 24px;
+}
+
+/* 도서 표지 */
+
+.book-detail-cover {
+    flex-shrink: 0;
+    width: 190px;
+    aspect-ratio: 3 / 4;
+    background-color: #EEEAE5;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.book-detail-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-detail-cover .book-cover-empty {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #B49A65;
+    font-size: 42px;
+}
+
+/* 도서 기본 정보 */
+
+.book-detail-info {
+    flex: 1;
+    min-width: 0;
+    padding-top: 8px;
+}
+
+.book-detail-info h1 {
+    font-size: 27px;
+    font-weight: 600;
+    color: #3F4146;
+    margin-bottom: 12px;
+}
+
+.book-detail-author {
+    font-size: 15px;
+    color: #737B89;
+    margin-bottom: 18px;
+}
+
+.book-detail-original {
+    font-size: 13px;
+    color: #999999;
+    margin-bottom: 18px;
+}
+
+.book-detail-publisher {
+    border-top: 1px solid #E8E3DE;
+    padding-top: 16px;
+}
+
+.book-detail-publisher p {
+    display: flex;
+    gap: 14px;
+    font-size: 13px;
+    color: #737B89;
+    margin-bottom: 8px;
+}
+
+.book-detail-publisher p span:first-child {
+    width: 55px;
+    flex-shrink: 0;
+    color: #999999;
+}
+
+.book-detail-publisher p span:last-child {
+    color: #454545;
+}
+
+/* 도서 태그 */
+
+.book-detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 18px;
+}
+/* ===== 상세 정보 공통 영역 ===== */
+
+.book-detail-section {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+}
+
+.book-detail-section h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #3F4146;
+    margin-bottom: 20px;
+}
+
+/* 아코디언 */
+
+.book-edition-accordion .accordion-item {
+    border: 1px solid #E8E3DE;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.book-edition-accordion .accordion-item:last-child {
+    margin-bottom: 0;
+}
+
+.book-edition-accordion .accordion-button {
+    background-color: #F7F6F4;
+    color: #454545;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 17px 20px;
+    box-shadow: none;
+}
+
+.book-edition-accordion .accordion-button:not(.collapsed) {
+    background-color: #F1ECE4;
+    color: #8F7448;
+}
+
+.book-edition-accordion .accordion-button:focus {
+    box-shadow: none;
+    border-color: #E8E3DE;
+}
+
+.book-edition-accordion .accordion-button::after {
+    width: 16px;
+    height: 16px;
+    background-size: 16px;
+}
+
+.edition-number {
+    color: #999999;
+    font-size: 13px;
+}
+
+/* 판본 상세 정보 */
+
+.book-edition-accordion .accordion-body {
+    padding: 22px 20px;
+}
+
+.book-edition-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 30px;
+    margin: 0;
+}
+
+.book-edition-info > div {
+    display: flex;
+    gap: 14px;
+    min-width: 0;
+}
+
+.book-edition-info dt {
+    width: 75px;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: #999999;
+}
+
+.book-edition-info dd {
+    min-width: 0;
+    font-size: 13px;
+    color: #454545;
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+.book-detail-empty {
+    font-size: 13px;
+    color: #999999;
+    margin: 0;
+}
+/* ===== 구매 링크 ===== */
+
+.book-purchase-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.book-purchase-item {
+    padding: 16px 18px;
+    background-color: #F7F6F4;
+    border-radius: 8px;
+}
+
+.book-purchase-item h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #454545;
+    margin-bottom: 12px;
+}
+
+.book-purchase-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 8px;
+    margin-bottom: 4px;
+    padding: 7px 13px;
+    border: 1px solid #E8E3DE;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #8F7448;
+    font-size: 13px;
+    text-decoration: none;
+    transition: background-color .15s, border-color .15s;
+}
+
+.book-purchase-link:hover {
+    background-color: #F1ECE4;
+    border-color: #B49A65;
+    color: #8F7448;
+}
+/* ===== 상세 페이지 하단 버튼 ===== */
+
+.book-detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 28px;
+}
+
+.book-detail-actions .btn {
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #737B89;
+    border-color: #D8D3CC;
+}
+
+.book-detail-actions .btn:hover {
+    background-color: #EEEAE5;
+    border-color: #C9BDAA;
+    color: #454545;
+}
+/* ===== 상세 페이지 반응형 ===== */
+
+@media (max-width: 767.98px) {
+
+    .book-detail-header {
+        gap: 20px;
+        padding: 22px;
+    }
+
+    .book-detail-cover {
+        width: 120px;
+    }
+
+    .book-detail-info {
+        padding-top: 0;
+    }
+
+    .book-detail-info h1 {
+        font-size: 20px;
+    }
+
+    .book-detail-author {
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .book-detail-publisher {
+        padding-top: 12px;
+    }
+
+    .book-detail-publisher p {
+        font-size: 12px;
+        gap: 8px;
+    }
+
+    .book-detail-tags {
+        margin-top: 12px;
+    }
+
+    .book-detail-section {
+        padding: 22px 18px;
+    }
+
+    .book-detail-section h2 {
+        font-size: 18px;
+    }
+
+    .book-edition-info {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .book-detail-header {
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .book-detail-cover {
+        width: 150px;
+    }
+
+    .book-detail-info {
+        width: 100%;
+    }
+
+    .book-detail-info h1 {
+        font-size: 22px;
+    }
+
+    .book-detail-actions .btn {
+        width: 100%;
+    }
+
+}
+/* ===== 도서 상세 페이지 크기 조정 (PC) ===== */
+
+@media (min-width: 768px) {
+
+    /* 상세 페이지 전체 너비 */
+    .book-detail-main > .container {
+        max-width: 960px;
+    }
+
+    /* 기본 정보 */
+    .book-detail-header {
+        gap: 28px;
+        padding: 28px;
+        margin-bottom: 20px;
+    }
+
+    .book-detail-cover {
+        width: 155px;
+    }
+
+    .book-detail-info {
+        padding-top: 4px;
+    }
+
+    .book-detail-info h1 {
+        font-size: 23px;
+        margin-bottom: 10px;
+    }
+
+    .book-detail-author {
+        font-size: 14px;
+        margin-bottom: 14px;
+    }
+
+    .book-detail-publisher {
+        padding-top: 13px;
+    }
+
+    .book-detail-tags {
+        margin-top: 14px;
+    }
+
+    /* 판본 및 구매 링크 영역 */
+    .book-detail-section {
+        padding: 22px 26px;
+        margin-bottom: 20px;
+    }
+
+    .book-detail-section h2 {
+        font-size: 18px;
+        margin-bottom: 16px;
+    }
+
+    /* 판본 아코디언 */
+    .book-edition-accordion .accordion-button {
+        padding: 14px 18px;
+        font-size: 13px;
+    }
+
+    .book-edition-accordion .accordion-body {
+        padding: 18px;
+    }
+
+    .book-edition-info {
+        gap: 15px 24px;
+    }
+
+    /* 구매 링크 */
+    .book-purchase-item {
+        padding: 13px 16px;
+    }
+
+    .book-purchase-link {
+        padding: 6px 11px;
+        font-size: 12px;
+    }
+
+    /* 목록으로 돌아가기 */
+    .book-detail-actions {
+        margin-top: 22px;
+    }
+
+}
+
+/* ===== 내 서재 추가 버튼 ===== */
+
+.book-detail-library-action {
+    margin-top: 22px;
+}
+
+.book-detail-library-action .btn {
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    background-color: #B49A65;
+    border-color: #B49A65;
+    color: #FFFFFF;
+}
+
+.book-detail-library-action .btn:hover {
+    background-color: #9F8553;
+    border-color: #9F8553;
+    color: #FFFFFF;
+}
+
+/* ===== 내 서재 추가 모달 ===== */
+
+#libraryAddModal .modal-content {
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+#libraryAddModal .modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #E8E3DE;
+}
+
+#libraryAddModal .modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #3F4146;
+}
+
+#libraryAddModal .modal-body {
+    padding: 22px 24px;
+}
+
+#libraryAddModal .modal-body > p {
+    font-size: 13px;
+    color: #737B89;
+    margin-bottom: 16px;
+}
+
+/* 판본 선택 목록 */
+
+.library-edition-select {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.library-edition-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid #E8E3DE;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    cursor: pointer;
+    transition: border-color .15s, background-color .15s;
+}
+
+.library-edition-option:hover {
+    border-color: #B49A65;
+    background-color: #FAF8F4;
+}
+
+.library-edition-option input {
+    flex-shrink: 0;
+    accent-color: #B49A65;
+    cursor: pointer;
+}
+
+/* 판본 정보 */
+
+.library-edition-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.library-edition-info strong {
+    font-size: 14px;
+    font-weight: 600;
+    color: #454545;
+}
+
+.library-edition-info span {
+    font-size: 12px;
+    color: #737B89;
+    overflow-wrap: break-word;
+}
+
+/* 이미 등록한 판본 */
+
+.library-edition-option.registered {
+    background-color: #F7F6F4;
+    cursor: default;
+}
+
+.library-edition-option.registered:hover {
+    border-color: #E8E3DE;
+    background-color: #F7F6F4;
+}
+
+.library-edition-option.registered .library-edition-info strong,
+.library-edition-option.registered .library-edition-info span {
+    color: #AAAAAA;
+}
+
+.library-edition-registered {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: #9F8553;
+    font-weight: 600;
+}
+
+/* 모달 하단 버튼 */
+
+#libraryAddModal .modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #E8E3DE;
+}
+
+#libraryAddModal .modal-footer .btn {
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+#libraryAddModal .modal-footer .btn-primary {
+    background-color: #B49A65;
+    border-color: #B49A65;
+}
+
+#libraryAddModal .modal-footer .btn-primary:hover {
+    background-color: #9F8553;
+    border-color: #9F8553;
+}
+
+/* ===== 내 서재 추가 모달 반응형 ===== */
+
+@media (max-width: 480px) {
+
+    #libraryAddModal .modal-body {
+        padding: 18px;
+    }
+
+    .library-edition-option {
+        padding: 12px;
+        gap: 9px;
+    }
+
+    .library-edition-registered {
+        font-size: 11px;
+    }
+
+    #libraryAddModal .modal-footer {
+        padding: 14px 18px;
+    }
+
+}
+
+/* ===== 도서 상세 태그 제안 링크 ===== */
+
+.book-tag-proposal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border: 1px dashed #B49A65;
+    border-radius: 5px;
+    color: #9B8060;
+    background-color: #FFFFFF;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.book-tag-proposal-link:hover {
+    color: #FFFFFF;
+    background-color: #B49A65;
+    border-color: #B49A65;
+}

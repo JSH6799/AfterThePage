@@ -1,0 +1,194 @@
+<header th:fragment="header"
+        xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <nav class="navbar navbar-expand-lg bg-white border-bottom">
+        <div class="container">
+            <!-- 브랜드 로고 -->
+            <a class="navbar-brand fw-bold" th:href="@{/}" style="color: #B47C72;">
+                After the Page
+            </a>
+
+            <!-- 모바일: 언어 + 햄버거 -->
+            <div class="d-flex align-items-center ms-auto d-lg-none">
+                <div class="dropdown me-2">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <span th:if="${#locale.language == 'ja'}">
+                            <i class="bi bi-globe2"></i> 日本語
+                        </span>
+                        <span th:unless="${#locale.language == 'ja'}">
+                            <i class="bi bi-globe2"></i> 한국어
+                        </span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" th:href="@{''(lang='ko')}">한국어</a></li>
+                        <li><a class="dropdown-item" th:href="@{''(lang='ja')}">日本語</a></li>
+                    </ul>
+                </div>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <!-- 네비게이션 메뉴 -->
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <!-- 가운데 메뉴 -->
+                <ul class="navbar-nav main-nav mb-2 mb-lg-0">
+                    <!-- 홈 -->
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/}" th:text="#{menu.home}">홈</a>
+                    </li>
+
+                    <!-- 도서 검색 -->
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/books}" th:text="#{menu.search}">도서 검색</a>
+                    </li>
+
+                    <!-- 도서 신청 -->
+                    <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                           aria-expanded="false" th:text="#{menu.bookRequest}">
+                            도서 신청
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" th:href="@{/book-requests/new}" th:text="#{menu.bookRequestWrite}">
+                                    도서 신청하기
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" th:href="@{/book-requests/my}" th:text="#{menu.myBookRequests}">
+                                    내 신청 내역
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- 독서 -->
+                    <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                           aria-expanded="false" th:text="#{menu.reading}">
+                            독서
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" th:href="@{/library}" th:text="#{menu.library}">
+                                    내 서재
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" th:href="@{/reading}" th:text="#{menu.records}">
+                                    독서 기록
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- 공개 기록 -->
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/records}" th:text="#{menu.publicRecords}">
+                            공개 기록
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a th:href="@{/notices}" class="nav-link" th:text="#{notice.list.title}">
+                            공지사항
+                        </a>
+                    </li>
+
+                    <!-- 고객 문의 -->
+                    <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                           aria-expanded="false" th:text="#{menu.inquiry}">
+                            고객 문의
+                        </a>
+
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a class="dropdown-item" th:href="@{/inquiries/new}" sec:authorize="isAuthenticated()" th:text="#{inquiry.new.title}">
+                                    문의하기
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" th:href="@{/inquiries/my}" sec:authorize="isAuthenticated()" th:text="#{inquiry.my.title}">
+                                    내 문의 내역
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- 오른쪽 메뉴 -->
+                <ul class="navbar-nav account-nav ms-auto align-items-lg-center">
+
+                    <!-- PC 언어 선택 -->
+                    <li class="nav-item dropdown me-lg-3 d-none d-lg-block">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span th:if="${#locale.language == 'ja'}">
+                                <i class="bi bi-globe2"></i> 日本語
+                            </span>
+                            <span th:unless="${#locale.language == 'ja'}">
+                                <i class="bi bi-globe2"></i> 한국어
+                            </span>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" th:href="@{''(lang='ko')}">한국어</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" th:href="@{''(lang='ja')}">日本語</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- 비로그인 사용자 -->
+                    <li class="nav-item" sec:authorize="isAnonymous()">
+                        <a class="nav-link" th:href="@{/members/login}" th:text="#{menu.login}">로그인</a>
+                    </li>
+
+                    <li class="nav-item" sec:authorize="isAnonymous()">
+                        <a class="btn btn-primary ms-lg-2" th:href="@{/members/signup}" th:text="#{menu.signup}"
+                           style="background-color: #B47C72; border-color: #B47C72;">
+                            회원가입
+                        </a>
+                    </li>
+
+                    <!-- 로그인 사용자 -->
+                    <li class="nav-item dropdown" sec:authorize="isAuthenticated()">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span sec:authentication="name"></span>
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" th:href="@{/members/mypage}" th:text="#{menu.mypage}">
+                                    마이페이지
+                                </a>
+                            </li>
+
+                            <!-- 관리자 메뉴 -->
+                            <li sec:authorize="hasRole('ADMIN')">
+                                <a class="dropdown-item" th:href="@{/admin}" th:text="#{menu.admin}">
+                                    관리자 페이지
+                                </a>
+                            </li>
+
+                            <li><hr class="dropdown-divider"></li>
+
+                            <li>
+                                <form th:action="@{/logout}" method="post">
+                                    <button class="dropdown-item" type="submit" th:text="#{menu.logout}">
+                                        로그아웃
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

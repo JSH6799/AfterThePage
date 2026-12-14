@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}">
+<head>
+    <title th:text="#{reading.calendar.title}">독서 캘린더</title>
+    <th:block th:replace="~{fragments/head :: commonHead}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/reading-calendar.css}">
+    <script th:src="@{/js/reading-calendar.js}" defer></script>
+</head>
+<body>
+
+    <header th:replace="~{fragments/header :: header}"></header>
+
+    <main class="reading-calendar-main">
+        <div class="container reading-calendar-container">
+            <!-- 페이지 제목 -->
+            <div class="reading-calendar-header">
+                <div>
+                    <h1 th:text="#{reading.calendar.title}">독서 캘린더</h1>
+                    <p th:text="#{reading.calendar.description}">
+                        독서 기간과 기록을 달력에서 확인해 보세요.
+                    </p>
+                </div>
+                <a th:href="@{/reading}" class="calendar-list-link" th:text="#{reading.calendar.list}">
+                    독서 기록 목록
+                </a>
+            </div>
+
+            <!-- 달력 -->
+            <section class="calendar-box">
+                <!-- 월 이동 -->
+                <div class="calendar-toolbar">
+                    <a th:href="@{/reading/calendar(year=${previousMonth.year}, month=${previousMonth.monthValue})}"
+                       class="calendar-month-arrow" th:attr="aria-label=#{reading.calendar.previous}">
+                        ‹
+                    </a>
+
+                    <div class="calendar-current-month">
+                        <strong th:text="${currentMonth.year}">2026</strong>
+                        <strong th:text="${currentMonth.monthValue}">12</strong>
+                    </div>
+
+                    <a th:href="@{/reading/calendar(year=${nextMonth.year}, month=${nextMonth.monthValue})}"
+                       class="calendar-month-arrow" th:attr="aria-label=#{reading.calendar.next}">
+                        ›
+                    </a>
+
+                    <a th:href="@{/reading/calendar}" class="calendar-today-link" th:text="#{reading.calendar.today}">
+                        오늘
+                    </a>
+                </div>
+
+                <!-- 활동 표시 안내 -->
+                <div class="calendar-legend">
+                    <span>
+                        <i class="legend-dot legend-period"></i>
+                        <span th:text="#{reading.calendar.legend.period}">독서 기간</span>
+                    </span>
+                    <span>
+                        <i class="legend-dot legend-record"></i>
+                        <span th:text="#{reading.calendar.legend.record}">독서 기록</span>
+                    </span>
+                    <span>
+                        <i class="legend-dot legend-start"></i>
+                        <span th:text="#{reading.calendar.legend.start}">독서 시작</span>
+                    </span>
+                    <span>
+                        <i class="legend-dot legend-end"></i>
+                        <span th:text="#{reading.calendar.legend.end}">독서 종료</span>
+                    </span>
+                </div>
+
+                <!-- 요일 -->
+                <div class="calendar-weekdays">
+                    <div th:text="#{reading.calendar.week.sun}">일</div>
+                    <div th:text="#{reading.calendar.week.mon}">월</div>
+                    <div th:text="#{reading.calendar.week.tue}">화</div>
+                    <div th:text="#{reading.calendar.week.wed}">수</div>
+                    <div th:text="#{reading.calendar.week.thu}">목</div>
+                    <div th:text="#{reading.calendar.week.fri}">금</div>
+                    <div th:text="#{reading.calendar.week.sat}">토</div>
+                </div>
+
+                <!-- 날짜 -->
+                <div class="calendar-grid">
+                    <div class="calendar-day" th:each="date : ${calendarDates}"
+                         th:classappend="${date.monthValue != currentMonth.monthValue} ? ' other-month' : ''">
+
+                        <button type="button" class="calendar-day-button"
+                                th:classappend="${date.equals(today)} ? ' is-today' : ''"
+                                th:attr="data-date=${date}, aria-label=${#temporals.format(date, 'yyyy-MM-dd')}">
+                            <span class="calendar-day-number" th:text="${date.dayOfMonth}">1</span>
+                            <div class="calendar-day-markers">
+                                <!-- 독서 기간 및 시작일·종료일 -->
+                                <span class="calendar-marker marker-period"
+                                      th:each="reading : ${calendarSessions}"
+                                      th:if="${date.compareTo(reading.startedAt) >= 0 and (reading.endedAt == null
+                                            or date.compareTo(reading.endedAt) <= 0)}"
+                                      th:classappend="${date.equals(reading.startedAt) and reading.endedAt != null
+                                          and date.equals(reading.endedAt)} ? ' marker-start-end'
+                                          : (${date.equals(reading.startedAt)} ? ' marker-start'
+                                          : (${reading.endedAt != null and date.equals(reading.endedAt)} ? ' marker-end' : ''))"
+                                      th:title="${reading.title}"
+                                      th:text="${reading.title}">
+                                    도서 제목
+                                </span>
+                                <!-- 중간 독서 기록 표시 -->
+                                <span class="calendar-record-dot" th:each="record : ${calendarRecords}"
+                                      th:if="${record.recordDate != null and record.recordDate.equals(date)}"
+                                      th:title="#{reading.calendar.record}">
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 날짜별 활동 모달 -->
+            <div class="modal fade" id="calendarActivityModal" tabindex="-1"
+                 aria-labelledby="calendarActivityModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                    <div class="modal-content calendar-modal-content">
+                        <!-- 모달 헤더 -->
+                        <div class="modal-header calendar-modal-header">
+                            <div>
+                                <h2 class="modal-title" id="calendarActivityModalLabel" th:text="#{reading.calendar.activity.title}">
+                                    날짜별 독서 활동
+                                </h2>
+                                <strong id="selectedCalendarDate">2026.12.10</strong>
+                            </div>
+
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    th:attr="aria-label=#{reading.calendar.activity.close}">
+                            </button>
+                        </div>
+
+                        <!-- 모달 본문 -->
+                        <div class="modal-body calendar-modal-body">
+                            <!-- 선택한 날짜의 독서 기록 작성 안내 -->
+                            <div class="calendar-record-create-area">
+                                <p th:text="#{reading.calendar.record.create.description}">
+                                    해당 날짜에 읽은 책을 선택하고 독서 기록을 남겨보세요.
+                                </p>
+                            </div>
+
+                            <!-- 활동이 없는 경우 -->
+                            <p id="calendarActivityEmpty" class="calendar-activity-empty" th:text="#{reading.calendar.activity.empty}">
+                                선택한 날짜에 독서 활동이 없습니다.
+                            </p>
+
+                            <div class="calendar-activity-list">
+
+                                <!-- 독서 세션 활동 -->
+                                <div th:each="reading : ${calendarSessions}"
+                                     class="calendar-activity-item calendar-session-activity"
+                                     th:attr="data-start=${reading.startedAt}, data-end=${reading.endedAt}"
+                                     hidden>
+
+                                    <span class="activity-type activity-period" th:text="#{reading.calendar.activity.period}">
+                                        독서 기간
+                                    </span>
+
+                                    <div class="activity-content">
+                                        <strong th:text="${reading.title}">
+                                            도서 제목
+                                        </strong>
+                                        <span>
+                                            <span th:text="${#temporals.format(reading.startedAt, 'yyyy.MM.dd')}">
+                                                시작일
+                                            </span>
+
+                                            <span> ~ </span>
+
+                                            <span th:if="${reading.endedAt != null}"
+                                                  th:text="${#temporals.format(reading.endedAt, 'yyyy.MM.dd')}">
+                                                종료일
+                                            </span>
+
+                                            <span th:if="${reading.endedAt == null}"
+                                                  th:text="#{reading.date.in.progress}">
+                                                진행 중
+                                            </span>
+                                        </span>
+
+                                        <div class="calendar-session-actions">
+                                            <a th:href="@{/reading/{readingId}(readingId=${reading.readingId})}"
+                                               class="calendar-detail-link"
+                                               th:text="#{reading.calendar.activity.detail}">
+                                                독서 상세 보기
+                                            </a>
+
+                                            <a th:href="@{/reading/{readingId}/records/new(readingId=${reading.readingId})}"
+                                               class="calendar-record-create-link"
+                                               th:attr="data-base-url=@{/reading/{readingId}/records/new(readingId=${reading.readingId})}"
+                                               th:text="#{reading.calendar.record.create}">
+                                                기록 작성
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 중간 독서 기록 활동 -->
+                                <div th:each="record : ${calendarRecords}"
+                                     class="calendar-activity-item calendar-record-activity"
+                                     th:attr="data-date=${record.recordDate}"
+                                     hidden>
+
+                                    <span class="activity-type activity-record"
+                                          th:text="#{reading.calendar.activity.record}">
+                                        독서 기록
+                                    </span>
+
+                                    <div class="activity-content">
+                                        <strong th:text="${record.content != null and !#strings.isEmpty(record.content)
+                                                ? record.content : #messages.msg('reading.calendar.record')}">
+                                            독서 기록 내용
+                                        </strong>
+
+                                        <span th:text="${#temporals.format(record.createdAt, 'HH:mm')}">
+                                            10:30
+                                        </span>
+
+                                        <div class="calendar-record-actions">
+
+                                            <a th:href="@{/reading/records/{recordId}/edit(recordId=${record.recordId})}"
+                                               class="calendar-record-edit-link"
+                                               th:text="#{reading.calendar.record.edit}">
+                                                수정
+                                            </a>
+
+                                            <form th:action="@{/reading/records/{recordId}/delete(recordId=${record.recordId})}"
+                                                  method="post" class="calendar-record-delete-form"
+                                                  th:attr="data-confirm=#{reading.calendar.record.delete.confirm}">
+
+                                                <button type="submit" class="calendar-record-delete-button"
+                                                        th:text="#{reading.calendar.record.delete}"
+                                                        th:attr="onclick=|return confirm('#{reading.calendar.record.delete.confirm}')|">
+                                                    삭제
+                                                </button>
+                                            </form>
+
+                                        </div>
+                                    </div>
+
+                                    <a th:href="@{/reading/{readingId}(readingId=${record.readingId})}"
+                                       class="activity-arrow"
+                                       th:attr="aria-label=#{reading.calendar.activity.detail}">
+                                        ›
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>

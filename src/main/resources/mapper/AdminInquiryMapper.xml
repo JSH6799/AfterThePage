@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.afterthepage.mapper.AdminInquiryMapper">
+
+    <!-- 전체 문의 목록 조회 -->
+    <select id="findAllInquiries" resultType="com.afterthepage.dto.InquiryDTO">
+        select i.inquiry_id as inquiryId, i.member_id as memberId, i.title, i.content, i.status, i.enabled,
+               i.created_at as createdAt, i.updated_at as updatedAt, m.user_id as userId, m.nickname
+        from inquiry i
+        join member m on i.member_id = m.member_id
+        where i.enabled = true
+        order by i.created_at desc
+    </select>
+
+    <!-- 문의 상태별 목록 조회 -->
+    <select id="findInquiriesByStatus" resultType="com.afterthepage.dto.InquiryDTO">
+        select i.inquiry_id as inquiryId, i.member_id as memberId, i.title, i.content, i.status, i.enabled,
+               i.created_at as createdAt, i.updated_at as updatedAt, m.user_id as userId, m.nickname
+        from inquiry i
+        join member m on i.member_id = m.member_id
+        where i.enabled = true and i.status = #{status}
+        order by i.created_at desc
+    </select>
+
+    <!-- 문의 상세 조회 -->
+    <select id="findInquiryById" resultType="com.afterthepage.dto.InquiryDTO">
+        select i.inquiry_id as inquiryId, i.member_id as memberId, i.title, i.content, i.status, i.enabled,
+               i.created_at as createdAt, i.updated_at as updatedAt, m.user_id as userId, m.nickname, m.email,
+               r.reply_id as replyId, r.admin_id as adminId, r.content as replyContent, r.enabled as replyEnabled,
+               r.created_at as replyCreatedAt, r.updated_at as replyUpdatedAt, a.nickname as adminNickname
+        from inquiry i
+        join member m on i.member_id = m.member_id
+        left join inquiry_reply r on i.inquiry_id = r.inquiry_id
+        left join member a on r.admin_id = a.member_id
+        where i.inquiry_id = #{inquiryId} and i.enabled = true
+    </select>
+
+    <!-- 관리자 답변 등록 -->
+    <insert id="insertInquiryReply" parameterType="com.afterthepage.dto.InquiryDTO">
+        insert into inquiry_reply (inquiry_id, admin_id, content)
+        values (#{inquiryId}, #{adminId}, #{replyContent})
+    </insert>
+
+    <!-- 관리자 답변 수정 -->
+    <update id="updateInquiryReply" parameterType="com.afterthepage.dto.InquiryDTO">
+        update inquiry_reply
+        set content = #{replyContent},
+            enabled = true,
+            updated_at = current_timestamp
+        where reply_id = #{replyId}
+    </update>
+
+    <!-- 문의 상태 변경 -->
+    <update id="updateInquiryStatus">
+        update inquiry
+        set status = #{status},
+            updated_at = current_timestamp
+        where inquiry_id = #{inquiryId}
+          and enabled = true
+    </update>
+
+    <!-- 문의 표시 여부 변경 -->
+    <update id="updateInquiryEnabled">
+        update inquiry
+        set enabled = #{enabled},
+            updated_at = current_timestamp
+        where inquiry_id = #{inquiryId}
+    </update>
+
+</mapper>
