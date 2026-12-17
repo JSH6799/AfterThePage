@@ -86,8 +86,10 @@
 /* 검색 유형 */
 
 .library-search-keyword select {
-    width: auto;
+    width: 110px;
+    min-width: 110px;
     flex-shrink: 0;
+    box-sizing: border-box;
     border: 0;
     border-right: 1px solid #E8E3DE;
     border-radius: 0;
