@@ -109,7 +109,10 @@
 
                                 <!-- 도서 정보 -->
                                 <td>
-                                    <div class="admin-book-title" th:text="${book.title}">도서 제목</div>
+                                    <a th:href="@{/admin/books/{bookId}(bookId=${book.bookId})}"
+                                       class="admin-book-title admin-book-title-link" th:text="${book.title}">
+                                        도서 제목
+                                    </a>
                                     <div class="admin-book-authors">
                                         <span th:each="author, stat : ${book.authors}" th:text="${author.authorName + (stat.last ? '' : ', ')}">
                                             저자

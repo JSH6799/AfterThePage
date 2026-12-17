@@ -55,4 +55,57 @@ public interface BookMapper {
     // 메인 인기 태그 조회
     List<TagDTO> findPopularTags();
 
+    // 도서 기본 정보 수정
+    int updateBookInfo(@Param("bookId") Long bookId,
+                       @Param("title") String title,
+                       @Param("originalTitle") String originalTitle);
+
+    // 저자 ID 조회
+    Long findAuthorIdByName(@Param("authorName") String authorName);
+
+    // 저자 추가
+    int insertAuthor(@Param("authorName") String authorName);
+
+    // 도서 저자 연결 전체 삭제
+    int deleteBookAuthors(@Param("bookId") Long bookId);
+
+    // 도서 저자 연결 추가
+    int insertBookAuthor(@Param("bookId") Long bookId,
+                         @Param("authorId") Long authorId,
+                         @Param("sortOrder") int sortOrder);
+
+    // 도서 태그 연결 전체 삭제
+    int deleteBookTags(@Param("bookId") Long bookId);
+
+    // 활성화된 태그인지 확인
+    int countEnabledTag(@Param("tagId") Long tagId);
+
+    // 도서 태그 연결 추가
+    int insertBookTag(@Param("bookId") Long bookId,
+                      @Param("tagId") Long tagId);
+
+    // 판본 추가
+    int insertBookEdition(BookEditionDTO edition);
+
+    // 판본 수정
+    int updateBookEdition(@Param("bookId") Long bookId,
+                          @Param("edition") BookEditionDTO edition);
+
+    // 판본이 해당 도서에 속하는지 확인
+    int countBookEdition(@Param("bookId") Long bookId,
+                         @Param("editionId") Long editionId);
+
+    // 판본이 서재에서 사용 중인지 확인
+    int countEditionInLibrary(@Param("editionId") Long editionId);
+
+    // 판본 구매 링크 전체 삭제
+    int deletePurchaseLinksByEditionId(@Param("editionId") Long editionId);
+
+    // 구매 링크 추가
+    int insertPurchaseLink(BookPurchaseLinkDTO link);
+
+    // 판본 삭제
+    int deleteBookEdition(@Param("bookId") Long bookId,
+                          @Param("editionId") Long editionId);
+
 }

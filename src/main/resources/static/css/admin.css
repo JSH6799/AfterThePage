@@ -2369,3 +2369,588 @@
         font-size: 16px;
     }
 }
+/* ==============================
+   관리자 도서 상세
+============================== */
+
+.admin-book-title-link {
+    display: inline-block;
+    color: #383838;
+    text-decoration: none;
+}
+
+.admin-book-title-link:hover {
+    color: #B49A65;
+    text-decoration: underline;
+}
+
+.admin-book-detail-section {
+    padding: 25px;
+    margin-bottom: 25px;
+    background-color: #FFFFFF;
+    border: 1px solid #E8E3DE;
+    border-radius: 14px;
+}
+
+.admin-book-detail-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.admin-book-detail-cover {
+    width: 150px;
+    min-width: 150px;
+    height: 215px;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #F7F6F4;
+}
+
+.admin-book-detail-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-book-detail-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.admin-book-detail-id {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #888888;
+    font-size: 12px;
+}
+
+.admin-book-detail-info h3 {
+    margin: 0 0 12px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #383838;
+}
+
+.admin-book-detail-original {
+    margin-bottom: 10px;
+    color: #888888;
+    font-size: 13px;
+}
+
+.admin-book-detail-authors {
+    margin-bottom: 15px;
+    color: #666666;
+    font-size: 14px;
+}
+
+.admin-book-detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.admin-book-detail-tags span {
+    padding: 5px 10px;
+    border-radius: 20px;
+    background-color: #F7F6F4;
+    color: #88765A;
+    font-size: 12px;
+}
+
+.admin-book-detail-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.admin-book-detail-section-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.admin-book-detail-section-header > span {
+    color: #888888;
+    font-size: 13px;
+}
+
+.admin-book-edition-card {
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid #E8E3DE;
+    border-radius: 10px;
+}
+
+.admin-book-edition-card:last-child {
+    margin-bottom: 0;
+}
+
+.admin-book-edition-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.admin-book-edition-heading h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.admin-book-edition-format {
+    padding: 5px 10px;
+    border-radius: 6px;
+    background-color: #F7F6F4;
+    color: #88765A;
+    font-size: 12px;
+}
+
+.admin-book-detail-list {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    margin: 0;
+}
+
+.admin-book-detail-list dt,
+.admin-book-detail-list dd {
+    padding: 12px;
+    margin: 0;
+    border-bottom: 1px solid #F0EDE9;
+    font-size: 13px;
+}
+
+.admin-book-detail-list dt {
+    color: #888888;
+    font-weight: 500;
+}
+
+.admin-book-detail-list dd {
+    color: #555555;
+    overflow-wrap: anywhere;
+}
+
+.admin-book-edition-description {
+    white-space: pre-line;
+    line-height: 1.7;
+}
+
+.admin-book-purchase-section {
+    margin-top: 22px;
+}
+
+.admin-book-purchase-section h5 {
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.admin-book-purchase-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-book-purchase-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    background-color: #F7F6F4;
+}
+
+.admin-book-purchase-item strong {
+    margin-right: 8px;
+    font-size: 13px;
+}
+
+.admin-book-purchase-item span {
+    color: #888888;
+    font-size: 12px;
+}
+
+.admin-book-purchase-item a {
+    color: #A58A50;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.admin-book-purchase-item a:hover {
+    text-decoration: underline;
+}
+
+.admin-book-detail-empty {
+    margin: 0;
+    padding: 15px;
+    color: #999999;
+    font-size: 13px;
+    text-align: center;
+}
+
+.admin-book-detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.admin-book-detail-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 110px;
+    height: 42px;
+    padding: 0 20px;
+    border: 1px solid #E8E3DE;
+    border-radius: 7px;
+    color: #666666;
+    background-color: #FFFFFF;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.admin-book-detail-back:hover {
+    background-color: #F7F6F4;
+    color: #383838;
+}
+
+@media (max-width: 768px) {
+    .admin-book-detail-section {
+        padding: 18px 15px;
+    }
+
+    .admin-book-detail-header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .admin-book-detail-cover {
+        width: 120px;
+        min-width: 120px;
+        height: 175px;
+    }
+
+    .admin-book-detail-info h3 {
+        font-size: 19px;
+    }
+
+    .admin-book-edition-card {
+        padding: 15px 12px;
+    }
+
+    .admin-book-detail-list {
+        grid-template-columns: 90px minmax(0, 1fr);
+    }
+
+    .admin-book-detail-list dt,
+    .admin-book-detail-list dd {
+        padding: 10px 7px;
+    }
+
+    .admin-book-purchase-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ==============================
+   관리자 도서 상세 - 수정 모드
+============================== */
+
+/* 수정 모드 카드 */
+#bookEditMode .admin-book-detail-section {
+    padding: 25px;
+}
+
+/* 섹션 제목 */
+#bookEditMode .admin-book-detail-section > h3,
+#bookEditMode .admin-book-detail-section > .d-flex h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #383838;
+}
+
+/* 입력 항목 간격 */
+#bookEditMode .mb-3 {
+    margin-bottom: 20px !important;
+}
+
+/* 입력 항목 제목 */
+#bookEditMode .form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555555;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* 입력창 */
+#bookEditMode .form-control,
+#bookEditMode .form-select {
+    min-height: 42px;
+    padding: 9px 12px;
+    border: 1px solid #E8E3DE;
+    border-radius: 7px;
+    background-color: #FFFFFF;
+    color: #555555;
+    font-size: 13px;
+    box-shadow: none;
+}
+
+#bookEditMode textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+}
+
+#bookEditMode .form-control:focus,
+#bookEditMode .form-select:focus {
+    border-color: #B49A65;
+    box-shadow: 0 0 0 3px rgba(180, 154, 101, 0.12);
+}
+
+
+/* 표지 이미지 파일 선택 */
+#bookEditMode input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #E8E3DE;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #888888;
+    font-size: 13px;
+}
+
+/* 파일 선택 버튼 */
+#bookEditMode input[type="file"]::file-selector-button {
+    margin: 0 12px 0 0;
+    padding: 8px 16px;
+    border: 1px solid #B49A65;
+    border-radius: 6px;
+    background-color: #B49A65;
+    color: #FFFFFF;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#bookEditMode input[type="file"]::file-selector-button:hover {
+    border-color: #9F8757;
+    background-color: #9F8757;
+}
+
+#bookEditMode .text-muted {
+    display: block;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+}
+
+/* 저자 입력 영역 */
+#authorList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#authorList .author-row {
+    margin-bottom: 0 !important;
+}
+
+/* 태그 선택 영역 */
+#bookEditMode .form-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    padding: 7px 11px;
+    border: 1px solid #E8E3DE;
+    border-radius: 7px;
+    background-color: #FFFFFF;
+}
+
+#bookEditMode .form-check-input {
+    margin: 0;
+    cursor: pointer;
+}
+
+#bookEditMode .form-check-input:checked {
+    background-color: #B49A65;
+    border-color: #B49A65;
+}
+
+#bookEditMode .form-check-label {
+    color: #666666;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* 판본 카드 */
+#bookEditMode .edit-edition-card {
+    padding: 22px;
+    margin-bottom: 18px;
+    border: 1px solid #E8E3DE;
+    border-radius: 10px;
+    background-color: #FFFFFF;
+}
+
+#bookEditMode .edit-edition-card h4 {
+    margin: 0;
+    color: #383838;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#bookEditMode .edit-edition-card > .d-flex {
+    padding-bottom: 15px;
+    margin-bottom: 20px !important;
+    border-bottom: 1px solid #E8E3DE;
+}
+
+/* 판본 삭제 체크 */
+#bookEditMode .edit-edition-card > .d-flex .form-check {
+    padding: 5px 9px;
+    border: 0;
+    background: #F9F1EF;
+    color: #A45F56;
+    font-size: 12px;
+}
+
+/* 구매 링크 영역 */
+#bookEditMode .purchase-edit-section {
+    padding: 18px;
+    margin-top: 25px;
+    border-radius: 9px;
+    background-color: #F7F6F4;
+}
+
+#bookEditMode .purchase-edit-section h5 {
+    margin-bottom: 15px;
+    color: #555555;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#bookEditMode .purchase-link-row {
+    padding: 18px !important;
+    margin-bottom: 12px !important;
+    border: 1px solid #E8E3DE !important;
+    border-radius: 8px !important;
+    background-color: #FFFFFF;
+}
+
+#bookEditMode .purchase-link-row:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* 버튼 공통 */
+#bookEditMode .btn,
+#bookViewMode .admin-book-detail-actions .btn,
+#bookViewMode .admin-book-detail-back {
+    min-height: 40px;
+    padding: 8px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* 추가 버튼 */
+#bookEditMode .btn-outline-secondary {
+    border-color: #D8C9A7;
+    color: #927A4B;
+    background-color: #FFFFFF;
+}
+
+#bookEditMode .btn-outline-secondary:hover {
+    border-color: #B49A65;
+    background-color: #F7F3EA;
+    color: #806A40;
+}
+
+/* 삭제 버튼 */
+#bookEditMode .btn-outline-danger {
+    border-color: #E5C9C4;
+    color: #A45F56;
+    background-color: #FFFFFF;
+}
+
+#bookEditMode .btn-outline-danger:hover {
+    border-color: #B47C72;
+    background-color: #F9F1EF;
+    color: #96564D;
+}
+
+/* 저장 버튼 */
+#bookEditMode button[type="submit"],
+#bookViewMode #editBookButton {
+    border-color: #B49A65;
+    background-color: #B49A65;
+    color: #FFFFFF;
+}
+
+#bookEditMode button[type="submit"]:hover,
+#bookViewMode #editBookButton:hover {
+    border-color: #9F8757;
+    background-color: #9F8757;
+}
+
+/* 취소 버튼 */
+#bookEditMode #cancelEditButton {
+    border-color: #D8D0C9;
+    background-color: #FFFFFF;
+    color: #766B63;
+}
+
+#bookEditMode #cancelEditButton:hover {
+    background-color: #F7F6F4;
+}
+
+/* 하단 버튼 정렬 */
+#bookEditMode .admin-book-detail-actions,
+#bookViewMode .admin-book-detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+    #bookEditMode .admin-book-detail-section {
+        padding: 18px 15px;
+    }
+
+    #bookEditMode .edit-edition-card {
+        padding: 17px 13px;
+    }
+
+    #bookEditMode .purchase-edit-section {
+        padding: 14px 11px;
+    }
+
+    #bookEditMode .purchase-link-row {
+        padding: 14px !important;
+    }
+
+    #bookEditMode .edit-edition-card > .d-flex {
+        align-items: flex-start !important;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    #bookEditMode .admin-book-detail-actions,
+    #bookViewMode .admin-book-detail-actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    #bookEditMode .admin-book-detail-actions > *,
+    #bookViewMode .admin-book-detail-actions > * {
+        flex: 1;
+        text-align: center;
+    }
+}

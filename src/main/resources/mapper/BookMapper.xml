@@ -335,4 +335,107 @@
         limit 6
     </select>
 
+    <!-- 도서 기본 정보 수정 -->
+    <update id="updateBookInfo">
+        update book
+        set title = #{title}, original_title = #{originalTitle}
+        where book_id = #{bookId}
+    </update>
+
+    <!-- 저자 ID 조회 -->
+    <select id="findAuthorIdByName" resultType="long">
+        select author_id
+        from author
+        where author_name = #{authorName}
+        limit 1
+    </select>
+
+    <!-- 저자 추가 -->
+    <insert id="insertAuthor">
+        insert into author (author_name) values (#{authorName})
+    </insert>
+
+    <!-- 도서 저자 연결 전체 삭제 -->
+    <delete id="deleteBookAuthors">
+        delete from book_author where book_id = #{bookId}
+    </delete>
+
+    <!-- 도서 저자 연결 추가 -->
+    <insert id="insertBookAuthor">
+        insert into book_author (book_id, author_id, sort_order)
+        values (#{bookId}, #{authorId}, #{sortOrder})
+    </insert>
+
+    <!-- 도서 태그 연결 전체 삭제 -->
+    <delete id="deleteBookTags">
+        delete from book_tag where book_id = #{bookId}
+    </delete>
+
+    <!-- 활성화된 태그 확인 -->
+    <select id="countEnabledTag" resultType="int">
+        select count(*)
+        from tag
+        where tag_id = #{tagId}
+          and enabled = 1
+          and proposal_status = 'APPROVED'
+    </select>
+
+    <!-- 도서 태그 연결 추가 -->
+    <insert id="insertBookTag">
+        insert into book_tag (book_id, tag_id) values (#{bookId}, #{tagId})
+    </insert>
+
+    <!-- 판본 추가 -->
+    <insert id="insertBookEdition" parameterType="com.afterthepage.dto.BookEditionDTO" useGeneratedKeys="true" keyProperty="editionId">
+        insert into book_edition (book_id, isbn, publisher, translator,
+                                  published_at, format, description, cover_image)
+        values (#{bookId}, #{isbn}, #{publisher}, #{translator},
+                #{publishedAt}, #{format}, #{description}, #{coverImage})
+    </insert>
+
+    <!-- 판본 수정 -->
+    <update id="updateBookEdition">
+        update book_edition
+        set isbn = #{edition.isbn},
+            publisher = #{edition.publisher},
+            translator = #{edition.translator},
+            published_at = #{edition.publishedAt},
+            format = #{edition.format},
+            description = #{edition.description},
+            cover_image = #{edition.coverImage}
+        where edition_id = #{edition.editionId}
+          and book_id = #{bookId}
+    </update>
+
+    <!-- 해당 도서의 판본인지 확인 -->
+    <select id="countBookEdition" resultType="int">
+        select count(*)
+        from book_edition
+        where book_id = #{bookId} and edition_id = #{editionId}
+    </select>
+
+    <!-- 서재에서 사용 중인 판본인지 확인 -->
+    <select id="countEditionInLibrary" resultType="int">
+        select count(*)
+        from personal_library
+        where edition_id = #{editionId}
+    </select>
+
+    <!-- 구매 링크 전체 삭제 -->
+    <delete id="deletePurchaseLinksByEditionId">
+        delete from book_purchase_link where edition_id = #{editionId}
+    </delete>
+
+    <!-- 구매 링크 추가 -->
+    <insert id="insertPurchaseLink" parameterType="com.afterthepage.dto.BookPurchaseLinkDTO">
+        insert into book_purchase_link (edition_id, store_name, book_type, purchase_url)
+        values (#{editionId}, #{storeName}, #{bookType}, #{purchaseUrl})
+    </insert>
+
+    <!-- 판본 삭제 -->
+    <delete id="deleteBookEdition">
+        delete from book_edition
+        where book_id = #{bookId} and edition_id = #{editionId}
+    </delete>
+
 </mapper>
