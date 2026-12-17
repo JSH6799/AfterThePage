@@ -25,7 +25,7 @@ public class SecurityConfig {
                                 "/css/**",
                                 "/js/**",
                                 "/images/**",
-                                "/uploads/admin/**",
+                                "/uploads/**",
                                 "/books/**",
                                 "/records/**"
                         ).permitAll()

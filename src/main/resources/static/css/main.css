@@ -215,7 +215,7 @@
 
 .record-writer,
 .record-date {
-    font-size: 13px;
+    font-size: 12px;
     color: #737B89;
     margin-bottom: 0;
 }
@@ -227,14 +227,15 @@
 }
 
 .record-title {
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
+    line-height: 1.6;
     color: #374151;
     margin-bottom: 6px;
 }
 
 .record-book {
-    font-size: 14px;
+    font-size: 13px;
     color: #B47C72;
     margin-bottom: 6px;
 }
@@ -390,12 +391,17 @@
         padding: 16px 0;
     }
 
+    .record-writer,
+    .record-date {
+        font-size: 12px;
+    }
+
     .record-title {
-        font-size: 15px;
+        font-size: 13px;
     }
 
     .record-book {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     /* 인기 태그 */
