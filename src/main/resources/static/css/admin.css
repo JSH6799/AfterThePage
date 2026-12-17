@@ -2954,3 +2954,26 @@
         text-align: center;
     }
 }
+/* 저자 수정 영역 간격 */
+#authorList .author-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+/* 저자 입력칸 */
+#authorList .author-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* 저자 삭제 버튼 */
+#authorList .author-row .remove-row {
+    flex-shrink: 0;
+}
+
+/* 저자 추가 버튼 */
+#addAuthorButton {
+    margin-top: 10px;
+}
