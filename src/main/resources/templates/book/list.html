@@ -32,25 +32,40 @@
                         </button>
                     </div>
 
-                    <!-- 태그 칩 + 정렬 -->
+                    <!-- 태그 검색 + 정렬 -->
                     <div class="search-filter">
-                        <div class="tag-chips">
-                            <label class="chip">
-                                <input type="radio" name="tagId" value="" th:checked="${search.tagId == null}" onchange="this.form.submit()">
-                                <span th:text="#{book.search.tagAll}">전체</span>
-                            </label>
-                            <label class="chip" th:each="tag : ${tagList}">
-                                <input type="radio" name="tagId" th:value="${tag.tagId}" th:checked="${search.tagId == tag.tagId}" onchange="this.form.submit()">
-                                <span th:text="'#' + ${tag.tagName}">#태그</span>
-                            </label>
+                        <div class="tag-filter">
+                            <!-- 태그 검색창 + 정렬 -->
+                            <div class="tag-filter-header">
+                                <div class="tag-search">
+                                    <i class="bi bi-search"></i>
+                                    <input type="text" id="tagSearchInput" th:placeholder="#{book.search.tagPlaceholder}" autocomplete="off" aria-label="태그 검색">
+                                </div>
+                                <select class="search-filter__sort" th:field="*{sortType}" onchange="this.form.submit()">
+                                    <option value="NEWEST" th:text="#{book.sort.newest}">최신 등록순</option>
+                                    <option value="OLDEST" th:text="#{book.sort.oldest}">오래된 등록순</option>
+                                    <option value="TITLE_ASC" th:text="#{book.sort.titleAsc}">제목 오름차순</option>
+                                    <option value="TITLE_DESC" th:text="#{book.sort.titleDesc}">제목 내림차순</option>
+                                </select>
+                            </div>
+                            <!-- 태그 칩 -->
+                            <div class="tag-chips" id="tagChips">
+                                <label class="chip">
+                                    <input type="radio" name="tagId" value="" th:checked="${search.tagId == null}" onchange="this.form.submit()">
+                                    <span th:text="#{book.search.tagAll}">전체</span>
+                                </label>
+                                <label class="chip" th:each="tag : ${tagList}">
+                                    <input type="radio" name="tagId" th:value="${tag.tagId}" th:checked="${search.tagId == tag.tagId}" onchange="this.form.submit()">
+                                    <span th:text="'#' + ${tag.tagName}">#태그</span>
+                                </label>
+                            </div>
+                            <!-- 검색 결과 없음 -->
+                            <p class="tag-search-empty" id="tagSearchEmpty" th:text="#{book.search.tagEmpty}">
+                                검색된 태그가 없습니다.
+                            </p>
                         </div>
-                        <select class="search-filter__sort" th:field="*{sortType}" onchange="this.form.submit()">
-                            <option value="NEWEST" th:text="#{book.sort.newest}">최신 등록순</option>
-                            <option value="OLDEST" th:text="#{book.sort.oldest}">오래된 등록순</option>
-                            <option value="TITLE_ASC" th:text="#{book.sort.titleAsc}">제목 오름차순</option>
-                            <option value="TITLE_DESC" th:text="#{book.sort.titleDesc}">제목 내림차순</option>
-                        </select>
                     </div>
+
                     <input type="hidden" name="page" value="1">
                 </form>
             </section>
@@ -140,5 +155,41 @@
     </main>
 
     <footer th:replace="~{fragments/footer :: footer}"></footer>
+
+<script>
+    /* ===== 도서 목록 태그 검색 ===== */
+    document.addEventListener('DOMContentLoaded', function () {
+        const tagSearchInput = document.getElementById('tagSearchInput');
+        const tagChips = document.getElementById('tagChips');
+        const tagSearchEmpty = document.getElementById('tagSearchEmpty');
+        if (!tagSearchInput || !tagChips || !tagSearchEmpty) {
+            return;
+        }
+        const tagItems = tagChips.querySelectorAll('.chip');
+
+        tagSearchInput.addEventListener('input', function () {
+            const keyword = this.value.trim().toLowerCase();
+            let visibleCount = 0;
+            tagItems.forEach(function (item) {
+                // 전체 태그는 항상 표시
+                const radio = item.querySelector('input[type="radio"]');
+                if (radio.value === '') {
+                    item.hidden = false;
+                    return;
+                }
+                const tagName = item.querySelector('span').textContent.toLowerCase();
+                const isVisible = tagName.includes(keyword);
+                item.hidden = !isVisible;
+                if (isVisible) {
+                    visibleCount++;
+                }
+            });
+
+            // 검색 결과가 없으면 안내 문구 표시
+            tagSearchEmpty.classList.toggle('show', keyword !== '' && visibleCount === 0);
+        });
+    });
+
+</script>
 </body>
 </html>

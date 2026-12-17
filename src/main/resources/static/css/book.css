@@ -126,6 +126,7 @@
 }
 
 .chip {
+    position: relative;
     flex-shrink: 0;
     margin: 0;
 }
@@ -1012,4 +1013,128 @@
     color: #FFFFFF;
     background-color: #B49A65;
     border-color: #B49A65;
+}
+
+/* ===== 태그 검색 ===== */
+
+.tag-filter {
+    flex: 1;
+    min-width: 0;
+}
+
+.tag-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 260px;
+    max-width: 100%;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    border: 1px solid #E8E3DE;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #999999;
+}
+
+.tag-search:focus-within {
+    border-color: #B49A65;
+    box-shadow: 0 0 0 3px rgba(180, 154, 101, .12);
+}
+
+.tag-search i {
+    font-size: 13px;
+}
+
+.tag-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #3F4146;
+    font-size: 13px;
+}
+
+.tag-search input::placeholder {
+    color: #A3A8B1;
+}
+
+/* 태그 여러 줄 표시 */
+
+.tag-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+    overflow: visible;
+    padding-bottom: 0;
+}
+
+.chip {
+    flex-shrink: 0;
+}
+
+.chip[hidden] {
+    display: none;
+}
+
+/* 검색 결과 없음 */
+
+.tag-search-empty {
+    display: none;
+    margin: 4px 0 0;
+    color: #999999;
+    font-size: 12px;
+}
+
+.tag-search-empty.show {
+    display: block;
+}
+
+/* 모바일 */
+
+@media (max-width: 767.98px) {
+
+    .tag-search {
+        width: 100%;
+    }
+
+}
+
+/* ===== 태그 검색창 + 정렬 ===== */
+
+.search-filter {
+    display: block;
+}
+
+.tag-filter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.tag-search {
+    margin-bottom: 0;
+}
+
+/* 정렬 위치 */
+.search-filter__sort {
+    flex-shrink: 0;
+    margin-left: auto;
+}
+
+/* 모바일 */
+@media (max-width: 767.98px) {
+
+    .tag-filter-header {
+        gap: 8px;
+    }
+
+    .tag-search {
+        flex: 1;
+        min-width: 0;
+    }
+
 }
