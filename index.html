@@ -44,6 +44,7 @@ figure{margin:0}figure a{display:block;border:1px solid var(--line);border-radiu
 figure img{display:block;width:100%;height:auto}figcaption{font-size:14px;color:var(--sub);margin-top:6px}figcaption b{color:var(--ink)}
 .erd{margin-bottom:16px}.links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs-break{flex-basis:100%;height:0}
 .tab{font:inherit;font-size:14px;background:none;color:var(--rose);border:1px solid var(--rose);border-radius:20px;padding:3px 14px;cursor:pointer}
 .tab.on{background:var(--rose);color:#fff}
 .video{max-width:800px}
@@ -202,7 +203,7 @@ footer{background:var(--soft);text-align:center;padding:40px 24px;color:var(--su
 <h2><span lang="ko">시연 영상</span><span lang="ja">デモ動画</span></h2>
 <p class="lead"><span lang="ko">주요 기능을 화면별로 시연합니다.</span><span lang="ja">主な機能を画面ごとにデモします。</span></p>
 <div class="tabs"><button class="tab on" data-video="https://youtu.be/ixwyYLXPi3E"><span lang="ko">메인페이지</span><span lang="ja">メインページ</span></button><button class="tab" data-video="https://youtu.be/Rp_xRcy8Y6E"><span lang="ko">도서 목록 · 도서 상세</span><span lang="ja">図書一覧・図書詳細</span></button><button class="tab" data-video="https://youtu.be/rim9w0x4YBQ"><span lang="ko">내 서재 · 독서 캘린더 · 독서 기록</span><span lang="ja">マイライブラリ・読書カレンダー・読書記録</span></button><button class="tab" data-video="https://youtu.be/IZ2ray0gNSU"><span lang="ko">공개 기록</span><span lang="ja">公開記録</span></button><button class="tab" data-video="https://youtu.be/OcqlqsC7Cv4
-"><span lang="ko">도서 신청 · 태그 제안 · 문의</span><span lang="ja">図書申請・タグ提案・問い合わせ</span></button><button class="tab" data-video="https://youtu.be/-3j-kSrV8OE"><span lang="ko">마이페이지</span><span lang="ja">マイページ</span></button><button class="tab" data-video="https://youtu.be/z1iuBJYV514"><span lang="ko">관리자 페이지</span><span lang="ja">管理者ページ</span></button></div>
+"><span lang="ko">도서 신청 · 태그 제안 · 문의</span><span lang="ja">図書申請・タグ提案・問い合わせ</span></button><span class="tabs-break"></span><button class="tab" data-video="https://youtu.be/-3j-kSrV8OE"><span lang="ko">마이페이지</span><span lang="ja">マイページ</span></button><button class="tab" data-video="https://youtu.be/z1iuBJYV514"><span lang="ko">관리자 페이지</span><span lang="ja">管理者ページ</span></button></div>
 <div class="video" id="player"><p><span lang="ko">영상이 아직 등록되지 않았습니다</span><span lang="ja">動画はまだ登録されていません</span></p></div>
 </section>
 
@@ -246,7 +247,8 @@ function playTab(b){
   player.replaceChildren(f);
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>playTab(b));
-
+// 첫 화면에서 기본 선택된 메인 페이지 영상 자동 표시
+playTab(document.querySelector('.tab.on'));
 // 화면 갤러리 (이미지: images/shot_번호_언어.jpg)
 const GR=[["메인", "メイン"], ["도서", "図書"], ["내 서재", "マイライブラリ"], ["독서 기록", "読書記録"], ["공개 기록·공감", "公開記録・リアクション"], ["마이페이지", "マイページ"], ["관리자", "管理者"]],SH=[[0, 0, "메인 · 검색", "メイン・検索"], [0, 1, "추천 도서", "おすすめの本"], [0, 2, "인기 도서", "人気の本"], [0, 3, "공개 독서 기록 · 인기 태그", "公開読書記録・人気タグ"], [1, 4, "도서 목록 · 태그 검색", "図書一覧・タグ検索"], [1, 5, "도서 목록 · 필터와 페이징", "図書一覧・絞り込みとページング"], [1, 6, "도서 상세 · 판본과 구매 링크", "図書詳細・版と購入リンク"], [2, 7, "내 서재", "マイライブラリ"], [2, 8, "내 서재 · 읽기 상태 필터", "マイライブラリ・状態で絞り込み"], [3, 9, "독서 기록 목록", "読書記録一覧"], [3, 10, "독서 캘린더", "読書カレンダー"], [3, 11, "독서 상세 · 나의 독서 기록", "読書詳細・私の読書記録"], [3, 12, "인상 깊은 문장", "印象に残った文章"], [3, 13, "인상 깊은 장면", "印象に残った場面"], [4, 14, "공개 독서 기록", "公開読書記録"], [4, 15, "공개 기록 상세", "公開記録の詳細"], [4, 16, "이모지 공감", "絵文字リアクション"], [5, 17, "마이페이지", "マイページ"], [5, 18, "독서 목표 · 받은 반응", "読書目標・受けた反応"], [6, 19, "관리자 대시보드", "管理者ダッシュボード"], [6, 20, "회원 관리", "会員管理"], [6, 21, "도서 관리", "図書管理"], [6, 22, "도서 신청 관리", "図書申請管理"], [6, 23, "태그 관리", "タグ管理"], [6, 24, "문의 관리", "お問い合わせ管理"], [6, 25, "공지사항 관리", "お知らせ管理"]];
 let cur=0;const L=()=>document.documentElement.lang==='ja'?'ja':'ko';
