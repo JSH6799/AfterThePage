@@ -1,4 +1,3 @@
-
 /* ===== 독서 상세 페이지 ===== */
 
 .reading-detail-main {
@@ -66,7 +65,7 @@
     margin-right: 8px;
 }
 
-/* ===== 공통 섹션 ===== */
+/* ===== 공통 섹션 (독서 기록 / 문장 / 장면 모두 동일한 여백) ===== */
 
 .reading-detail-post,
 .reading-detail-quotes,
@@ -122,10 +121,33 @@
 
 .reading-detail-item-actions {
     display: flex;
-    justify-content: flex-end;
     align-items: center;
-    gap: 12px;
+    justify-content: flex-end;
+    gap: 8px;
     margin-top: 16px;
+}
+
+.reading-detail-item-actions a,
+.reading-detail-item-actions button {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid #DDDDDD;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    color: #777777;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.reading-detail-item-actions a:hover {
+    border-color: #B49A65;
+    color: #A58A57;
+}
+
+.reading-detail-item-actions button:hover {
+    border-color: #B47C72;
+    color: #B47C72;
 }
 
 .reading-detail-delete-btn {
@@ -144,18 +166,24 @@
     color: #B47C72;
 }
 
-/* ===== 나의 독서 기록 ===== */
+/* ===== 독서 기록 본문 (텍스트 양에 따라 높이 자동 조절) ===== */
 
 .reading-detail-post-content {
+    height: auto;
+    min-height: 0;
+    padding: 0;
     color: #55504B;
     font-size: 15px;
-    line-height: 1.9;
-    white-space: pre-wrap;
+    line-height: 1.8;
     word-break: break-word;
+    /* 컨테이너에는 pre-wrap을 쓰지 않음 (템플릿 들여쓰기/개행이 공간을 차지하므로) */
+    white-space: normal;
 }
 
 .reading-detail-text p {
-    margin-bottom: 0;
+    margin: 0;
+    /* 사용자가 입력한 줄바꿈만 유지 */
+    white-space: pre-wrap;
 }
 
 /* ===== 인상 깊은 문장 ===== */
@@ -221,21 +249,21 @@
 .reading-detail-scene-photos {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
+    justify-content: flex-start;
+    gap: 12px;
     margin-bottom: 14px;
 }
 
 .reading-detail-scene-photo {
-    text-align: center;
+    text-align: left;
     max-width: 100%;
 }
 
 .reading-detail-scene-photo img {
     display: block;
-    max-width: 100%;
-    max-height: 480px;
-    margin: 0 auto;
+    max-width: 360px;
+    max-height: 280px;
+    margin: 0;
     border-radius: 6px;
     object-fit: contain;
 }
@@ -359,37 +387,9 @@
     .reading-detail-quote blockquote {
         font-size: 15px;
     }
-}
 
-/* ===== 독서 기록 수정 및 삭제 버튼 ===== */
-
-.reading-detail-item-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-top: 16px;
-}
-
-.reading-detail-item-actions a,
-.reading-detail-item-actions button {
-    display: inline-block;
-    padding: 6px 14px;
-    border: 1px solid #DDDDDD;
-    border-radius: 5px;
-    background-color: #FFFFFF;
-    color: #777777;
-    font-size: 13px;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.reading-detail-item-actions a:hover {
-    border-color: #B49A65;
-    color: #A58A57;
-}
-
-.reading-detail-item-actions button:hover {
-    border-color: #B47C72;
-    color: #B47C72;
+    .reading-detail-scene-photo img {
+        max-width: 100%;
+        max-height: 240px;
+    }
 }

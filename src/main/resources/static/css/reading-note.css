@@ -289,3 +289,20 @@
         height: 120px;
     }
 }
+/* ===== 사진 첨부 파일 선택 버튼 ===== */
+
+.note-form input[type="file"]::file-selector-button {
+    padding: 9px 16px;
+    margin-right: 12px;
+    border: 1px solid #B49A65;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    color: #9F8553;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.note-form input[type="file"]::file-selector-button:hover {
+    background-color: #F7F6F4;
+    border-color: #9F8553;
+}

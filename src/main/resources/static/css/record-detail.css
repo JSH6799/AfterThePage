@@ -1,4 +1,3 @@
-
 /* ===== 공개 독서 기록 상세 페이지 ===== */
 
 /* 작성자 정보 */
@@ -23,13 +22,7 @@
     font-weight: 600;
 }
 
-/* 공개 기록 본문 */
-
-.reading-detail-post-content {
-    min-height: 80px;
-}
-
-/* 공개된 인상 깊은 문장 */
+/* 공개된 인상 깊은 문장 / 장면 (비어 있을 때 안내 문구) */
 
 .reading-detail-quote-list > p,
 .reading-detail-scene-list > p {
@@ -52,24 +45,11 @@
     text-align: center;
 }
 
-/* ===== 반응형 ===== */
-
-@media (max-width: 480px) {
-
-    .reading-detail-session-title img {
-        width: 36px;
-        height: 36px;
-    }
-
-    .reading-detail-list-btn {
-        width: 100%;
-    }
-}
 /* ===== 공개 독서 기록 공감 ===== */
 
 .record-reaction-area {
-    margin-top: 24px;
-    padding-top: 18px;
+    margin-top: 18px;
+    padding-top: 14px;
     border-top: 1px solid #E8E3DE;
 }
 
@@ -121,7 +101,19 @@
     text-decoration: underline;
 }
 
+/* ===== 반응형 ===== */
+
 @media (max-width: 480px) {
+
+    .reading-detail-session-title img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .reading-detail-list-btn {
+        width: 100%;
+    }
+
     .record-reaction-list {
         gap: 7px;
     }
@@ -129,9 +121,4 @@
     .record-reaction-button {
         padding: 7px 10px;
     }
-}
-.record-reaction-area {
-    margin-top: 24px;
-    padding-top: 18px;
-    border-top: 1px solid #E8E3DE;
 }
