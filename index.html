@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AfterThePage</title>
+<meta name="description" content="AfterThePage - 독서 기록 웹 애플리케이션 (Spring Boot / MyBatis / MySQL)">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<style>
+:root{--paper:#fffdfc;--soft:#f8f1ef;--ink:#38302e;--sub:#766a66;--rose:#9d625a;--line:#e5d8d4}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:17px;line-height:1.7;word-break:keep-all}
+:lang(ko){font-family:'Gowun Dodum',sans-serif}:lang(ja){font-family:'Zen Maru Gothic',sans-serif;word-break:normal}
+html[lang=ko] [lang=ja],html[lang=ja] [lang=ko]{display:none!important}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,8vw,76px);color:var(--rose);line-height:1.2}
+h2{font-size:30px;color:var(--rose);margin-bottom:6px}h3{font-size:18px;margin-bottom:4px}
+a{color:var(--rose)}code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.88em}
+nav{position:sticky;top:0;z-index:5;background:#fffdfcee;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:6px 18px;align-items:center;padding:10px 24px;font-size:14px;flex-wrap:wrap}
+nav b{color:var(--rose);margin-right:auto;font-size:16px}nav a{text-decoration:none;color:var(--sub)}nav a:hover{color:var(--rose)}
+nav button,.btn{font:inherit;font-size:14px;background:var(--rose);color:#fff;border:0;border-radius:8px;padding:5px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o{background:none;color:var(--rose);border:1px solid var(--rose)}
+header{background:var(--soft);text-align:center;padding:90px 24px 70px;display:flex;flex-direction:column;align-items:center;gap:22px}
+header p{font-size:21px}
+main section{max-width:1040px;margin:0 auto;padding:64px 24px;border-top:1px dashed var(--line)}
+.lead{color:var(--sub);margin-bottom:26px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:inherit;font-size:14px}
+.tags>span{border:1px solid var(--rose);border-radius:20px;padding:1px 12px;color:var(--rose)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--soft);border-radius:12px;padding:18px 20px}.card p{font-size:15px;color:var(--sub)}
+.facts{margin-bottom:24px}.frow{display:flex;justify-content:center;gap:12px;margin-bottom:12px}
+.facts .f{width:170px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px 10px;font-size:14px;color:var(--sub)}.facts .w{width:270px}.facts b{display:block;color:var(--ink);font-size:18px;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:8px 0 22px}
+.flow div{flex:1;min-width:130px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;text-align:center}
+.flow div b{display:block;color:var(--rose)}.flow i{align-self:center;color:var(--rose);font-style:normal}
+.row{display:grid;grid-template-columns:200px 1fr;gap:6px 24px;padding:16px 0;border-top:1px dashed var(--line)}
+.row:first-of-type{border:0}.row p{color:var(--sub);font-size:16px}
+.stack{display:grid;grid-template-columns:120px 1fr;gap:10px 16px;align-items:center}.stack>b{color:var(--rose);font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}th{color:var(--rose);font-size:14px}
+.video{aspect-ratio:16/9;max-width:640px;border:2px dashed var(--rose);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--rose);overflow:hidden}
+.video iframe{width:100%;height:100%;border:0}
+pre{background:#2b2422;color:#f3e9e6;padding:16px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.6}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+figure{margin:0}figure a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft)}
+figure img{display:block;width:100%;height:auto}figcaption{font-size:14px;color:var(--sub);margin-top:6px}figcaption b{color:var(--ink)}
+.erd{margin-bottom:16px}.links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tab{font:inherit;font-size:14px;background:none;color:var(--rose);border:1px solid var(--rose);border-radius:20px;padding:3px 14px;cursor:pointer}
+.tab.on{background:var(--rose);color:#fff}
+.video{max-width:800px}
+#gal .shots{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+#gal .rep{position:relative}#gal .rep em{position:absolute;right:8px;bottom:8px;background:#2b2422cc;color:#fff;font-style:normal;font-size:12px;border-radius:12px;padding:1px 10px}
+#gal button b{display:block;margin-top:6px;font-size:15px;color:var(--ink)}
+#gal button{all:unset;cursor:zoom-in;display:block;width:100%}#gal button img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:8px;background:var(--soft)}
+#lb{position:fixed;inset:0;z-index:20;background:#1d1715ee;display:flex;align-items:center;justify-content:center;gap:12px;padding:16px}#lb[hidden]{display:none}
+#lb figure{max-width:min(1200px,calc(100vw - 150px));text-align:center;color:#f3e9e6}#lb img{max-width:100%;max-height:calc(100vh - 110px);border-radius:8px;background:#fff}
+#lb figcaption{margin-top:8px;font-size:15px}#lb button{font:inherit;background:#ffffff22;color:#fff;border:0;border-radius:8px;width:44px;height:44px;cursor:pointer;flex-shrink:0}
+#lbx{position:absolute;top:12px;right:12px}@media(max-width:640px){.frow{flex-wrap:wrap}.facts .f{width:calc(50% - 6px)}.facts .w{width:100%}#lb{gap:4px}#lb button{width:34px}#lb figure{max-width:calc(100vw - 90px)}}
+footer{background:var(--soft);text-align:center;padding:40px 24px;color:var(--sub);font-size:15px}
+@media(max-width:640px){.row,.stack{grid-template-columns:1fr}nav a{display:none}.flow i{display:none}}
+</style>
+</head>
+<body>
+<nav><b>AfterThePage</b>
+<a href="#features"><span lang="ko">기능</span><span lang="ja">機能</span></a>
+<a href="#screens"><span lang="ko">화면</span><span lang="ja">画面</span></a>
+<a href="#arch"><span lang="ko">구조</span><span lang="ja">構成</span></a>
+<a href="#tech"><span lang="ko">기술</span><span lang="ja">技術</span></a>
+<a href="#db">DB</a>
+<a href="#security"><span lang="ko">보안</span><span lang="ja">セキュリティ</span></a>
+<a href="#demo"><span lang="ko">시연</span><span lang="ja">デモ</span></a>
+<a href="#run"><span lang="ko">실행</span><span lang="ja">実行</span></a>
+<button id="lang"></button></nav>
+
+<header>
+<h1>AfterThePage</h1>
+<p><span lang="ko">책장을 덮은 뒤의 마음을 남기는 독서 기록 웹 애플리케이션</span><span lang="ja">本を閉じた後の気持ちを残す読書記録Webアプリケーション</span></p>
+<div class="tags" style="justify-content:center"><span>Java 21</span><span>Spring Boot 4</span><span>Spring Security</span><span>MyBatis</span><span>MySQL</span><span>Thymeleaf</span></div>
+<div><a class="btn" href="https://github.com/JSH6799/AfterThePage" target="_blank" rel="noopener">GitHub</a> <a class="btn o" href="#demo"><span lang="ko">시연 영상</span><span lang="ja">デモ動画</span></a></div>
+</header>
+
+<main>
+<section id="overview">
+<h2><span lang="ko">프로젝트 개요</span><span lang="ja">プロジェクト概要</span></h2>
+<p class="lead"><span lang="ko">도서 검색, 개인 서재, 독서 기록, 캘린더, 목표 설정을 한 서비스에 담았습니다. 댓글·팔로우·쪽지 없이 공개 기록에 대한 공감만 허용해, 교류보다 기록 자체에 집중하도록 설계했습니다.</span><span lang="ja">図書検索、マイライブラリ、読書記録、カレンダー、目標設定を1つのサービスにまとめました。コメント・フォロー・メッセージはなく、公開記録へのリアクションだけを許可し、記録そのものに集中できる設計にしました。</span></p>
+    <div class="facts">
+        <div class="frow">
+            <div class="f w"><span lang="ko">개발 기간</span><span lang="ja">開発期間</span><b>2026.12.01 – 12.14</b></div>
+            <div class="f"><span lang="ko">인원</span><span lang="ja">人数</span><b><span lang="ko">1명 (개인)</span><span lang="ja">1名（個人）</span></b></div>
+            <div class="f"><span lang="ko">언어</span><span lang="ja">言語</span><b>KO / JA</b></div>
+        </div>
+        <div class="frow">
+            <div class="f"><span lang="ko">DB 테이블</span><span lang="ja">DBテーブル</span><b>25</b></div>
+            <div class="f"><span lang="ko">화면 템플릿</span><span lang="ja">画面テンプレート</span><b>42</b></div>
+            <div class="f"><span lang="ko">기능</span><span lang="ja">機能</span><b>47</b></div>
+            <div class="f">Mapper XML<b>17</b></div>
+        </div>
+    </div>
+</section>
+
+<section id="features">
+<h2><span lang="ko">주요 기능</span><span lang="ja">主な機能</span></h2>
+<p class="lead"><span lang="ko">비회원, 회원, 관리자 세 가지 사용자를 기준으로 구성했습니다.</span><span lang="ja">非会員・会員・管理者の3種類の利用者を基準に構成しました。</span></p>
+<div class="grid">
+<div class="card"><h3><span lang="ko">회원·마이페이지</span><span lang="ja">会員・マイページ</span></h3><p><span lang="ko">가입, 로그인, 프로필·이미지 변경, 통계, 연간·월간 목표, 탈퇴</span><span lang="ja">登録、ログイン、プロフィール・画像変更、統計、年間・月間目標、退会</span></p></div>
+<div class="card"><h3><span lang="ko">도서·내 서재</span><span lang="ja">図書・マイライブラリ</span></h3><p><span lang="ko">제목·저자·태그 검색, 판본별 정보, 읽기 전/중/완독/중단 상태 관리</span><span lang="ja">書名・著者・タグ検索、版ごとの情報、未読/読書中/読了/中断の状態管理</span></p></div>
+<div class="card"><h3><span lang="ko">독서 기록</span><span lang="ja">読書記録</span></h3><p><span lang="ko">세션, 장면 기록(쪽수·사진), 최종 감상, 인상 깊은 문장, 공개 범위 설정</span><span lang="ja">セッション、場面の記録（ページ・写真）、最終感想、印象的な文章、公開範囲</span></p></div>
+<div class="card"><h3><span lang="ko">독서 캘린더</span><span lang="ja">読書カレンダー</span></h3><p><span lang="ko">월별 달력에 독서 기간과 기록일을 표시하고, 날짜별 활동을 모달로 확인</span><span lang="ja">月間カレンダーに読書期間と記録日を表示し、日付ごとの活動をモーダルで確認</span></p></div>
+<div class="card"><h3><span lang="ko">공개 기록·공감</span><span lang="ja">公開記録・リアクション</span></h3><p><span lang="ko">공개 감상 열람과 검색, ❤️ 👍 😊 👏 이모지 공감</span><span lang="ja">公開感想の閲覧・検索、❤️👍😊👏のリアクション</span></p></div>
+<div class="card"><h3><span lang="ko">신청·제안</span><span lang="ja">申請・提案</span></h3><p><span lang="ko">도서 등록 신청과 태그 제안, 관리자 승인·반려</span><span lang="ja">図書登録の申請とタグ提案、管理者による承認・却下</span></p></div>
+<div class="card"><h3><span lang="ko">공지·문의</span><span lang="ja">お知らせ・問い合わせ</span></h3><p><span lang="ko">공지 고정, 1:1 문의와 관리자 답변</span><span lang="ja">お知らせの固定、1対1の問い合わせと管理者の回答</span></p></div>
+<div class="card"><h3><span lang="ko">관리자</span><span lang="ja">管理者</span></h3><p><span lang="ko">대시보드, 회원·도서·신청·태그·문의·공지 관리</span><span lang="ja">ダッシュボード、会員・図書・申請・タグ・問い合わせ・お知らせの管理</span></p></div>
+</div>
+<div class="links"><a class="btn o" href="docs/feature_spec_KO.pdf" target="_blank" rel="noopener"><span lang="ko">기능명세서 (PDF, 한국어)</span><span lang="ja">機能仕様書（PDF・韓国語）</span></a><a class="btn o" href="docs/feature_spec_JA.pdf" target="_blank" rel="noopener"><span lang="ko">기능명세서 (PDF, 일본어)</span><span lang="ja">機能仕様書（PDF・日本語）</span></a><a class="btn o" href="docs/feature_spec_KO.xlsx" download><span lang="ko">원본 xlsx (KO)</span><span lang="ja">元のxlsx（KO）</span></a><a class="btn o" href="docs/feature_spec_JA.xlsx" download><span lang="ko">원본 xlsx (JA)</span><span lang="ja">元のxlsx（JA）</span></a></div>
+</section>
+
+<section id="screens">
+<h2><span lang="ko">화면 구성</span><span lang="ja">画面構成</span></h2>
+<p class="lead"><span lang="ko">대표 화면입니다. 누르면 확대되고, 좌우 화살표·키보드·스와이프로 전체 26장의 화면을 볼 수 있습니다.</span><span lang="ja">代表画面です。クリックすると拡大し、矢印・キーボード・スワイプで全26枚の画面を見られます。</span></p>
+<div id="gal"></div>
+</section>
+<div id="lb" hidden><button id="lbx" aria-label="close">✕</button><button id="lbp" aria-label="prev">◀</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button id="lbn" aria-label="next">▶</button></div>
+
+<section id="arch">
+<h2><span lang="ko">아키텍처</span><span lang="ja">アーキテクチャ</span></h2>
+<p class="lead"><span lang="ko">계층형 구조의 서버 사이드 렌더링 애플리케이션입니다.</span><span lang="ja">階層構造のサーバーサイドレンダリングアプリケーションです。</span></p>
+<div class="flow">
+<div><b>Browser</b>Thymeleaf HTML<br>Bootstrap · JS</div><i>→</i>
+<div><b>Security Filter</b><span lang="ko">인증·권한 검사</span><span lang="ja">認証・認可</span></div><i>→</i>
+<div><b>Controller</b><span lang="ko">요청·검증</span><span lang="ja">リクエスト・検証</span></div><i>→</i>
+<div><b>Service</b>@Transactional<br><span lang="ko">소유자 확인</span><span lang="ja">所有者確認</span></div><i>→</i>
+<div><b>MyBatis Mapper</b>XML SQL</div><i>→</i>
+<div><b>MySQL</b>25 tables</div>
+</div>
+<pre>com.afterthepage
+├─ config/       Security · Locale · WebConfig · Password
+├─ controller/   18  (member / book / reading / admin ...)
+├─ service/      18  (business rules, transactions)
+├─ mapper/       17  (+ resources/mapper/*.xml)
+├─ dto/          31
+└─ security/     CustomUserDetails(Service)</pre>
+</section>
+
+<section id="tech">
+<h2><span lang="ko">기술 스택</span><span lang="ja">技術スタック</span></h2>
+<p class="lead"><span lang="ko">각 기술을 선택한 이유입니다.</span><span lang="ja">各技術を選んだ理由です。</span></p>
+<div class="stack">
+<b>Backend</b><div class="tags"><span>Java 21</span><span>Spring Boot 4.0.10</span><span>Spring Security</span><span>MyBatis 4.0.1</span><span>Validation</span><span>Lombok</span></div>
+<b>Frontend</b><div class="tags"><span>Thymeleaf</span><span>Bootstrap 5.3.8</span><span>JavaScript (fetch)</span><span>CSS3</span></div>
+<b>Database</b><div class="tags"><span>MySQL</span></div>
+<b>Tools</b><div class="tags"><span>Gradle</span><span>Git / GitHub</span><span>IntelliJ IDEA</span></div>
+</div>
+<div style="margin-top:20px">
+<div class="row"><h3>MyBatis</h3><p><span lang="ko">검색 조건·정렬·집계처럼 SQL이 복잡한 화면이 많아, SQL을 XML에서 직접 제어할 수 있는 MyBatis를 선택했습니다.</span><span lang="ja">検索条件・並び替え・集計などSQLが複雑な画面が多く、XMLでSQLを直接制御できるMyBatisを選びました。</span></p></div>
+<div class="row"><h3>Thymeleaf SSR</h3><p><span lang="ko">서버에서 화면을 그려 권한별 노출 제어가 쉽고, 필요한 부분(중복 확인, 캘린더)만 JavaScript로 보완했습니다.</span><span lang="ja">サーバー側で描画することで権限ごとの表示制御が容易です。重複確認やカレンダーなど必要な部分だけJavaScriptで補っています。</span></p></div>
+<div class="row"><h3>Spring Security</h3><p><span lang="ko">폼 로그인과 세션 인증, BCrypt 암호화, URL·역할 기반 접근 제어를 사용합니다.</span><span lang="ja">フォームログインとセッション認証、BCryptによるハッシュ化、URL・ロールベースのアクセス制御を使用します。</span></p></div>
+<div class="row"><h3>i18n</h3><p><span lang="ko"><code>MessageSource</code>와 <code>CookieLocaleResolver</code>로 한국어·일본어를 전환하고, 선택한 언어는 쿠키에 1년간 유지합니다.</span><span lang="ja"><code>MessageSource</code>と<code>CookieLocaleResolver</code>で韓国語・日本語を切り替え、選択は1年間Cookieに保存します。</span></p></div>
+</div>
+</section>
+
+<section id="highlights">
+<h2><span lang="ko">기술적 구현 포인트</span><span lang="ja">技術的な実装ポイント</span></h2>
+<p class="lead"><span lang="ko">기능을 만들며 고민한 문제와 해결 방법입니다.</span><span lang="ja">開発中に考えた課題と解決方法です。</span></p>
+<div class="row"><h3><span lang="ko">남의 기록 접근 차단</span><span lang="ja">他人の記録へのアクセス防止</span></h3><p><span lang="ko">주소의 번호를 바꿔도 접근되지 않도록, 서비스 계층에서 로그인 세션의 회원이 소유자인지 매번 확인합니다. 화면에서 넘긴 회원 번호는 신뢰하지 않습니다.</span><span lang="ja">URLの番号を変えてもアクセスできないよう、サービス層でログイン中の会員が所有者か毎回確認します。画面から渡された会員番号は信用しません。</span></p></div>
+<div class="row"><h3><span lang="ko">비공개는 SQL에서 차단</span><span lang="ja">非公開はSQLで遮断</span></h3><p><span lang="ko">화면에서 숨기지 않고 쿼리 조건에서 <code>PUBLIC</code>만 조회해, 비공개 내용이 응답에 아예 담기지 않습니다.</span><span lang="ja">画面で隠すのではなくクエリ条件で<code>PUBLIC</code>のみ取得し、非公開の内容がレスポンスに含まれません。</span></p></div>
+<div class="row"><h3><span lang="ko">트랜잭션 일관성</span><span lang="ja">トランザクションの一貫性</span></h3><p><span lang="ko">도서 신청 승인은 도서·저자·태그·판본 등록을 하나의 <code>@Transactional</code>로 묶어, 중간에 실패하면 전부 되돌립니다.</span><span lang="ja">図書申請の承認は、図書・著者・タグ・版の登録を1つの<code>@Transactional</code>で処理し、途中で失敗すれば全て元に戻します。</span></p></div>
+<div class="row"><h3><span lang="ko">파일과 DB 불일치 방지</span><span lang="ja">ファイルとDBの不整合防止</span></h3><p><span lang="ko">업로드 파일명은 UUID로 바꾸고, DB 저장이 실패하면 올린 파일도 삭제합니다.</span><span lang="ja">アップロードファイル名はUUIDに変更し、DB保存に失敗したらファイルも削除します。</span></p></div>
+<div class="row"><h3><span lang="ko">공감 요청 위조 방지</span><span lang="ja">リアクションの不正防止</span></h3><p><span lang="ko">대상 감상·장면이 실제로 그 공개 기록에 속하는지 서버에서 재확인하고, 본인 글 공감은 거부합니다. 같은 이모지는 취소, 다른 이모지는 변경됩니다.</span><span lang="ja">対象が実際にその公開記録のものかサーバーで再確認し、自分の投稿へのリアクションは拒否します。同じ絵文字は取消、別の絵文字は変更になります。</span></p></div>
+<div class="row"><h3><span lang="ko">조건 검색과 목록</span><span lang="ja">条件検索と一覧</span></h3><p><span lang="ko">MyBatis 동적 SQL로 검색 대상·태그·정렬을 조합하고 페이징합니다. 독서 이력이 없는 책도 <code>LEFT JOIN</code>과 <code>coalesce</code>로 ‘읽기 전’ 상태로 남깁니다.</span><span lang="ja">MyBatisの動的SQLで検索対象・タグ・並び順を組み合わせてページングします。読書履歴のない本も<code>LEFT JOIN</code>と<code>coalesce</code>で「未読」として残します。</span></p></div>
+<div class="row"><h3><span lang="ko">캘린더 설계</span><span lang="ja">カレンダー設計</span></h3><p><span lang="ko">서버가 6주(42칸)를 만들어 화면 크기를 고정하고, 한 달 치 데이터를 한 번에 받아 날짜 이동 시 재요청하지 않습니다.</span><span lang="ja">サーバーが6週（42マス）を作って画面サイズを固定し、1か月分を一度に受け取って日付移動時に再リクエストしません。</span></p></div>
+<div class="row"><h3><span lang="ko">탈퇴와 데이터</span><span lang="ja">退会とデータ</span></h3><p><span lang="ko">탈퇴 시 삭제하지 않고 <code>enabled</code>를 꺼서 공개 영역과 집계에서 제외합니다. 중복 방지는 <code>insert ignore</code>, 목표 저장은 UPSERT를 사용합니다.</span><span lang="ja">退会時は削除せず<code>enabled</code>を無効にして公開画面と集計から除外します。重複防止は<code>insert ignore</code>、目標保存はUPSERTを使用します。</span></p></div>
+</section>
+
+<section id="db">
+<h2><span lang="ko">데이터베이스</span><span lang="ja">データベース</span></h2>
+<p class="lead"><span lang="ko">MySQL 25개 테이블, SQL은 모두 MyBatis XML Mapper로 관리합니다. 책(book) 아래에 판본(book_edition)을 두어 출판사·번역자·구매 링크가 다른 같은 작품을 구분합니다.</span><span lang="ja">MySQL 25テーブル、SQLはすべてMyBatis XML Mapperで管理します。本(book)の下に版(book_edition)を持たせ、出版社・翻訳者・購入リンクの違いを区別します。</span></p>
+<figure class="erd"><a lang="ko" href="images/erd_ko.jpg" target="_blank" rel="noopener"><img loading="lazy" src="images/erd_ko.jpg" alt="ERD"></a><a lang="ja" href="images/erd_ja.jpg" target="_blank" rel="noopener"><img loading="lazy" src="images/erd_ja.jpg" alt="ERD"></a><figcaption>ERD</figcaption></figure>
+<div class="links"><a class="btn o" href="docs/ERD_diagram_KO.pdf" target="_blank" rel="noopener">ERD (PDF, KO)</a><a class="btn o" href="docs/ERD_diagram_JA.pdf" target="_blank" rel="noopener">ERD (PDF, JA)</a><a class="btn o" href="docs/ERD_tables_KO.pdf" target="_blank" rel="noopener"><span lang="ko">테이블 설계서 (KO)</span><span lang="ja">テーブル設計書（KO）</span></a><a class="btn o" href="docs/ERD_tables_JA.pdf" target="_blank" rel="noopener"><span lang="ko">테이블 설계서 (JA)</span><span lang="ja">テーブル設計書（JA）</span></a></div>
+<table>
+<tr><th><span lang="ko">영역</span><span lang="ja">領域</span></th><th><span lang="ko">주요 테이블</span><span lang="ja">主なテーブル</span></th></tr>
+<tr><td><span lang="ko">회원</span><span lang="ja">会員</span></td><td>member</td></tr>
+<tr><td><span lang="ko">도서</span><span lang="ja">図書</span></td><td>book, book_edition, book_purchase_link, author, book_author, tag, book_tag</td></tr>
+<tr><td><span lang="ko">서재·독서</span><span lang="ja">ライブラリ・読書</span></td><td>personal_library, reading_session, reading_record, reading_record_image, reading_note, reading_quote, reading_goal</td></tr>
+<tr><td><span lang="ko">공감</span><span lang="ja">リアクション</span></td><td>record_reaction, note_reaction</td></tr>
+<tr><td><span lang="ko">신청</span><span lang="ja">申請</span></td><td>book_request, book_request_author, book_request_tag</td></tr>
+<tr><td><span lang="ko">운영</span><span lang="ja">運営</span></td><td>notice, inquiry, inquiry_reply</td></tr>
+</table>
+</section>
+
+<section id="security">
+<h2><span lang="ko">보안과 접근 제어</span><span lang="ja">セキュリティとアクセス制御</span></h2>
+<p class="lead"><span lang="ko">Spring Security의 URL 규칙으로 1차, 서비스 계층의 소유자 확인으로 2차 방어합니다.</span><span lang="ja">Spring SecurityのURLルールで1次、サービス層の所有者確認で2次の防御を行います。</span></p>
+<table>
+<tr><th>URL</th><th><span lang="ko">접근 권한</span><span lang="ja">アクセス権限</span></th></tr>
+<tr><td><code>/admin/**</code></td><td>ADMIN</td></tr>
+<tr><td><code>/members/mypage/**</code>, <code>/inquiries/**</code>, <code>/book-requests/**</code></td><td>USER, ADMIN</td></tr>
+<tr><td><code>/records/reactions/**</code></td><td><span lang="ko">로그인 필요</span><span lang="ja">要ログイン</span></td></tr>
+<tr><td><code>/notices/**</code></td><td><span lang="ko">모두 허용</span><span lang="ja">全員許可</span></td></tr>
+</table>
+</section>
+
+<section id="demo">
+<h2><span lang="ko">시연 영상</span><span lang="ja">デモ動画</span></h2>
+<p class="lead"><span lang="ko">주요 기능을 화면별로 시연합니다.</span><span lang="ja">主な機能を画面ごとにデモします。</span></p>
+<div class="tabs"><button class="tab on" data-video="https://youtu.be/ixwyYLXPi3E"><span lang="ko">메인페이지</span><span lang="ja">メインページ</span></button><button class="tab" data-video="https://youtu.be/Rp_xRcy8Y6E"><span lang="ko">도서 목록 · 도서 상세</span><span lang="ja">図書一覧・図書詳細</span></button><button class="tab" data-video="https://youtu.be/rim9w0x4YBQ"><span lang="ko">내 서재 · 독서 캘린더 · 독서 기록</span><span lang="ja">マイライブラリ・読書カレンダー・読書記録</span></button><button class="tab" data-video="https://youtu.be/IZ2ray0gNSU"><span lang="ko">공개 기록</span><span lang="ja">公開記録</span></button><button class="tab" data-video="https://youtu.be/OcqlqsC7Cv4
+"><span lang="ko">도서 신청 · 태그 제안 · 문의</span><span lang="ja">図書申請・タグ提案・問い合わせ</span></button><button class="tab" data-video="https://youtu.be/-3j-kSrV8OE"><span lang="ko">마이페이지</span><span lang="ja">マイページ</span></button><button class="tab" data-video="https://youtu.be/z1iuBJYV514"><span lang="ko">관리자 페이지</span><span lang="ja">管理者ページ</span></button></div>
+<div class="video" id="player"><p><span lang="ko">영상이 아직 등록되지 않았습니다</span><span lang="ja">動画はまだ登録されていません</span></p></div>
+</section>
+
+<section id="run">
+<h2><span lang="ko">실행 방법</span><span lang="ja">実行方法</span></h2>
+<pre>git clone https://github.com/JSH6799/AfterThePage.git
+# 1) MySQL: afterThePage DB 생성 / create the database
+# 2) application-example.properties → application.properties (DB 접속 정보)
+gradlew.bat bootRun        # http://localhost:8084</pre>
+<h2 style="margin-top:36px"><span lang="ko">향후 개선</span><span lang="ja">今後の改善</span></h2>
+<div class="row"><h3><span lang="ko">비공개 사진 보호</span><span lang="ja">非公開写真の保護</span></h3><p><span lang="ko">현재는 로그인한 회원이 URL을 알면 볼 수 있어, 소유자 확인을 추가할 예정입니다.</span><span lang="ja">現在はログイン済みの会員がURLを知っていれば閲覧できるため、所有者の確認を追加します。</span></p></div>
+<div class="row"><h3><span lang="ko">설정 분리</span><span lang="ja">設定の分離</span></h3><p><span lang="ko">코드에 고정된 업로드 경로를 설정 파일로 옮깁니다.</span><span lang="ja">コードに固定されたアップロード先を設定ファイルに移します。</span></p></div>
+<div class="row"><h3><span lang="ko">테스트와 배포</span><span lang="ja">テストとデプロイ</span></h3><p><span lang="ko">권한 관련 테스트를 보강하고 AWS 배포를 준비합니다.</span><span lang="ja">権限まわりのテストを追加し、AWSへのデプロイを準備します。</span></p></div>
+</section>
+</main>
+
+<footer><b>AfterThePage</b><br><span lang="ko">책을 읽은 뒤에도, 나만의 기록은 계속됩니다.</span><span lang="ja">本を読み終えた後も、自分だけの記録は続きます。</span><br><a href="https://github.com/JSH6799/AfterThePage" target="_blank" rel="noopener">github.com/JSH6799/AfterThePage</a></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+function setLang(l){
+  document.documentElement.lang=l;
+  document.title=l==='ja'?'AfterThePage | 読書記録Webアプリ':'AfterThePage | 독서 기록 웹 애플리케이션';
+  $('lang').textContent=l==='ja'?'한국어':'日本語';
+  try{localStorage.setItem('atp_lang',l)}catch(e){}
+  if(window.galReady){renderGal();if(!$('lb').hidden)lb(cur)}
+}
+let saved;try{saved=localStorage.getItem('atp_lang')}catch(e){}
+setLang(saved||(navigator.language.startsWith('ja')?'ja':'ko'));
+$('lang').onclick=()=>setLang(document.documentElement.lang==='ja'?'ko':'ja');
+// 시연 영상: 선택한 탭의 영상만 불러옵니다. data-video에 YouTube 주소 또는 영상 ID
+const player=$('player'),empty=player.innerHTML;
+function playTab(b){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));
+  const v=(b.dataset.video||'').trim();
+  if(!v){player.innerHTML=empty;return}
+  const id=(v.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/)||[])[1]||v;
+  const f=document.createElement('iframe');
+  f.src='https://www.youtube.com/embed/'+id;f.title='YouTube';f.allowFullscreen=true;
+  f.referrerPolicy='strict-origin-when-cross-origin';
+  player.replaceChildren(f);
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>playTab(b));
+
+// 화면 갤러리 (이미지: images/shot_번호_언어.jpg)
+const GR=[["메인", "メイン"], ["도서", "図書"], ["내 서재", "マイライブラリ"], ["독서 기록", "読書記録"], ["공개 기록·공감", "公開記録・リアクション"], ["마이페이지", "マイページ"], ["관리자", "管理者"]],SH=[[0, 0, "메인 · 검색", "メイン・検索"], [0, 1, "추천 도서", "おすすめの本"], [0, 2, "인기 도서", "人気の本"], [0, 3, "공개 독서 기록 · 인기 태그", "公開読書記録・人気タグ"], [1, 4, "도서 목록 · 태그 검색", "図書一覧・タグ検索"], [1, 5, "도서 목록 · 필터와 페이징", "図書一覧・絞り込みとページング"], [1, 6, "도서 상세 · 판본과 구매 링크", "図書詳細・版と購入リンク"], [2, 7, "내 서재", "マイライブラリ"], [2, 8, "내 서재 · 읽기 상태 필터", "マイライブラリ・状態で絞り込み"], [3, 9, "독서 기록 목록", "読書記録一覧"], [3, 10, "독서 캘린더", "読書カレンダー"], [3, 11, "독서 상세 · 나의 독서 기록", "読書詳細・私の読書記録"], [3, 12, "인상 깊은 문장", "印象に残った文章"], [3, 13, "인상 깊은 장면", "印象に残った場面"], [4, 14, "공개 독서 기록", "公開読書記録"], [4, 15, "공개 기록 상세", "公開記録の詳細"], [4, 16, "이모지 공감", "絵文字リアクション"], [5, 17, "마이페이지", "マイページ"], [5, 18, "독서 목표 · 받은 반응", "読書目標・受けた反応"], [6, 19, "관리자 대시보드", "管理者ダッシュボード"], [6, 20, "회원 관리", "会員管理"], [6, 21, "도서 관리", "図書管理"], [6, 22, "도서 신청 관리", "図書申請管理"], [6, 23, "태그 관리", "タグ管理"], [6, 24, "문의 관리", "お問い合わせ管理"], [6, 25, "공지사항 관리", "お知らせ管理"]];
+let cur=0;const L=()=>document.documentElement.lang==='ja'?'ja':'ko';
+const src=n=>'images/shot_'+String(n).padStart(2,'0')+'_'+L()+'.jpg';
+function renderGal(){
+  const l=L(),k=l==='ja'?1:0,REP=[0,4,7,10,14,17,19];let h='<div class="shots">';
+  GR.forEach((g,gi)=>{const n=SH.filter(x=>x[0]===gi).length,r=SH[REP[gi]];
+    h+='<button data-i="'+REP[gi]+'"><div class="rep"><img loading="lazy" src="'+src(r[1])+'" alt="'+g[k]+'"><em>+'+n+(k?'枚':'장')+'</em></div><b>'+g[k]+'</b></button>'});
+  $('gal').innerHTML=h+'</div>';
+}
+function lb(i){cur=(i+SH.length)%SH.length;const x=SH[cur],k=L()==='ja'?1:0;
+  $('lbi').src=src(x[1]);$('lbi').alt=x[2+k];$('lbc').textContent=(cur+1)+' / '+SH.length+' · '+x[2+k];$('lb').hidden=false}
+$('gal').onclick=e=>{const b=e.target.closest('button');if(b)lb(+b.dataset.i)};
+$('lbp').onclick=()=>lb(cur-1);$('lbn').onclick=()=>lb(cur+1);$('lbx').onclick=()=>$('lb').hidden=true;
+$('lb').onclick=e=>{if(e.target===$('lb'))$('lb').hidden=true};
+addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')$('lb').hidden=true;else if(e.key==='ArrowRight')lb(cur+1);else if(e.key==='ArrowLeft')lb(cur-1)});
+let tx=0;$('lb').addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+$('lb').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)lb(cur+(d<0?1:-1))});
+renderGal();window.galReady=true;
+</script>
+</body>
+</html>
